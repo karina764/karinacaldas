@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descubre tu talento</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Manual de marca Karina Caldas Senin (dic 2026): paleta Eucalipto–lavanda, Cormorant Garamond + Inter,
+   botones píldora, tarjetas de 16 px sin bordes ni sombras, 60 % claros · 30 % medios · 10 % oscuros. */
+:root{color-scheme:light;
+--bg:#F5F8F7;--agua:#E0EEEB;--euca:#C6E0DB;--eucaAz:#B3D0D2;--perv:#B4BEDC;--lav:#9A95C6;--lavP:#726BA3;--noche:#4E4878;
+--ink:#3B355A;--soft:#5F5984;--card:#FFFFFF;--line:#E0EEEB;
+--salvia:#4E4878;--salviaBg:#C6E0DB;--terra:#726BA3;--terraBg:#B4BEDC}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;line-height:1.15;text-wrap:balance;margin:0;color:var(--ink)}
+b,strong{font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.nota:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:clamp(20px,4vw,44px) 18px 120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.marca{display:flex;flex-direction:column;align-items:center;gap:10px;margin:4px 0 26px}
+.marca img{width:84px;height:auto}
+.ante{font-size:11.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--noche)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 18px 8px}
+.bar .in{max-width:680px;margin:0 auto;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--soft)}
+.track{flex:1;height:6px;border-radius:999px;background:var(--agua);overflow:hidden}
+.fill{height:100%;width:0;background:var(--lavP);border-radius:999px;transition:width .3s}
+.intro h1{font-size:clamp(32px,7.5vw,45px);margin-bottom:16px;text-align:center}
+.intro p{margin:0 0 14px;max-width:60ch}
+.how{background:var(--euca);border-radius:16px;padding:18px 20px;margin:20px 0}
+.how b{color:var(--ink)}
+.qn{font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--noche);margin-bottom:10px}
+.q h2{font-size:clamp(27px,6vw,34px);font-weight:400;margin-bottom:8px}
+.hint{font-size:14px;color:var(--soft);margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:56px;padding:14px 16px;background:var(--card);border:0;border-radius:16px;transition:background .15s}
+.opt:hover{background:var(--agua)}
+.opt .mk{flex:none;width:30px;height:30px;border-radius:50%;background:var(--agua);display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--noche)}
+.opt.s1{background:var(--perv)}.opt.s1 .mk{background:var(--lavP);color:#fff}
+.opt.s2{background:var(--eucaAz)}.opt.s2 .mk{background:var(--noche);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.nav .in{max-width:680px;margin:0 auto;display:flex;gap:10px}
+.btn{min-height:50px;padding:0 24px;border-radius:999px;border:0;background:var(--eucaAz);color:var(--ink);font-weight:500;transition:background .15s}
+.btn.main{flex:1;background:var(--lavP);color:#fff}
+.btn.main:hover:not(:disabled){background:var(--noche)}
+.btn:disabled{opacity:.4;cursor:default}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 24px}
+.scale button{min-height:50px;border-radius:999px;border:0;background:var(--card);font-size:14px;font-weight:500;padding:6px 8px;line-height:1.2}
+.scale button.on{background:var(--lavP);color:#fff}
+.ctx p{font-weight:500;margin:0}
+.lk{display:grid;gap:10px}
+.ret h2{font-size:clamp(25px,5.4vw,31px);line-height:1.25;font-weight:400}
+.nlab{display:block;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--noche);margin:24px 0 8px}
+.nota{width:100%;min-height:84px;padding:12px 14px;border-radius:16px;border:0;background:var(--card);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;resize:vertical}
+.opt.nn{background:transparent;outline:1.5px dashed var(--lav);outline-offset:-1.5px;color:var(--soft)}.opt.nn.s1{background:var(--perv);outline:0;color:var(--ink)}
+.res h1{font-size:clamp(32px,7vw,45px);margin-bottom:8px}
+.res .lead{color:var(--soft);margin:0 0 24px}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:28px}
+.top div{background:var(--card);border-radius:16px;padding:16px}
+.top div:first-child{background:var(--perv)}
+.top small{display:block;font-size:11.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--noche)}
+.top strong{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:32px;display:block;line-height:1.15}
+.top span{font-size:14px;color:var(--soft)}
+.top div:first-child span{color:var(--ink)}
+.sec{background:var(--card);border-radius:16px;padding:20px;margin-bottom:16px}
+.sec h3{font-size:clamp(24px,5vw,28px);margin-bottom:12px}
+.row{display:grid;grid-template-columns:8.6em minmax(0,1fr) 3.2em;align-items:center;gap:10px;margin:7px 0;font-size:15px}
+.row .tr{height:10px;border-radius:999px;background:var(--agua);overflow:hidden}
+.row .tr i{display:block;height:100%;border-radius:999px;background:var(--lav)}
+.row.hi .tr i{background:var(--lavP)}
+.row b{text-align:right;white-space:nowrap;font-weight:500}
+.note{font-size:15px;color:var(--soft);margin:10px 0 0}
+.estado{background:var(--eucaAz);border-radius:16px;padding:16px 18px}
+.copy{width:100%;margin-top:6px}
+.cover{min-height:calc(100dvh - 80px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;padding:20px 4px}
+.cover h1{font-size:clamp(38px,9vw,52px)}
+.cover p{margin:0;max-width:34ch;font-size:17px}
+.cover .big{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:var(--lavP);font-size:clamp(24px,6vw,30px);line-height:1.3;max-width:22ch}
+.cover .btn{flex:none;width:100%;max-width:360px}
+.cover .lnk{background:none;border:0;color:var(--soft);font-size:15px;text-decoration:underline;padding:6px}
+.card-img{display:block;width:100%;border-radius:16px;margin:4px 0 8px}
+.cap{font-size:13px;color:var(--soft);text-align:center;margin:0 0 14px}
+.fld{width:100%;min-height:50px;padding:0 18px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font:16px Inter,system-ui,sans-serif;margin:0 0 14px}
+.fld:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.btns{display:grid;gap:10px}
+.pasos{display:grid;gap:8px;margin:20px 0 10px;scroll-margin-top:14px}
+.paso{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:64px;padding:12px 16px;border:0;border-radius:16px;background:var(--card);line-height:1.35}
+.paso span{display:block}.paso b{display:block;font-weight:500}.paso small{display:block;font-size:13.5px;color:var(--soft)}
+.paso i{background:var(--agua);color:var(--noche)}div.paso{background:var(--euca)}div.paso i{background:var(--noche);color:#fff}
+
+.paso i,.fase>i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:500;flex:none}.fase>i{background:var(--lavP);color:#fff}
+.fila{display:flex;align-items:center;gap:6px;color:inherit;text-decoration:none;border-radius:14px;background:var(--bg);padding:0 8px 0 14px;margin-bottom:6px}.fila:hover{background:var(--agua)}.fila .row{flex:1;min-width:0;min-height:48px;margin:0;grid-template-columns:6.4em minmax(0,1fr) 2.9em}.fila .row span{font-weight:500}.ir{flex:none;width:20px;fill:none;stroke:var(--lavP);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button.paso i{background:var(--noche);color:#fff}button.paso small{color:var(--ink)}
+[data-p="1"]{background:var(--euca)}[data-p="2"]{background:var(--eucaAz)}[data-p="3"]{background:var(--perv)}button.paso[data-p="4"]{background:var(--noche);color:#F5F8F7}[data-p="4"] small,[data-p="4"] b{color:#F5F8F7!important}button.paso[data-p="4"] i{background:var(--bg);color:var(--noche)}[data-p="4"] .chev{stroke:#F5F8F7!important}
+.paso[aria-expanded=true]{border-radius:16px 16px 0 0}
+#v1{--ft:var(--euca);--fp:#E6F0EE}.resp summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;list-style:none;min-height:36px}.resp summary::-webkit-details-marker{display:none}.resp summary h3{margin:0}.resp summary span{min-width:34px;padding:4px 8px;border-radius:999px;background:var(--euca);text-align:center;font-size:14px;font-weight:500}.resp ol{margin:14px 0 0;padding:0;list-style:none}.resp li{padding:0 0 18px;line-height:1.5}.resp li:last-child{padding-bottom:0}.resp li b{display:block;font-weight:500;color:var(--noche);background:var(--agua);border-radius:14px;padding:9px 14px;margin-bottom:8px}.resp li>.el,.resp li>.nt,.resp li>.tx{display:block;padding:0 14px}.resp li>.el+.el{margin-top:4px}.resp .el,.resp .nt{display:block}.resp .el i{font-style:normal;font-size:13px;color:var(--soft);margin-right:6px}.resp .nt{font-style:italic;margin-top:4px}
+#v2{--ft:var(--eucaAz);--fp:#DCE9E9}#v3{--ft:var(--perv);--fp:#E0E5F1}#v4{--ft:#CFCCE3;--fp:#E2E0EE}
+.contraer{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border:0;background:none;font-weight:500;color:var(--noche)}
+.paso{scroll-margin-top:12px}.paso span{flex:1}.chev{flex:none;width:22px;fill:none;stroke:var(--noche);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.paso[aria-expanded=true] .chev{transform:rotate(180deg)}@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+.cont{margin-top:-8px;padding:14px 12px 6px;border-radius:0 0 16px 16px;background:var(--fp)}.cont .abre a:first-child{background:var(--ft)}.cont .notas{background:none}.cont[hidden]{display:none}.prof{margin:0;padding-left:20px;display:grid;gap:10px}.prof li::marker{color:var(--lavP)}.cita{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;box-sizing:border-box}
+.autores{background:var(--card);margin-top:22px;border:1.5px solid var(--noche);padding:12px 16px}.autores summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;cursor:pointer;list-style:none}.autores summary::-webkit-details-marker{display:none}.autores summary h3{margin:0;font:500 16px/1.35 Inter,system-ui,sans-serif;letter-spacing:normal;color:var(--ink)}.autores[open] .chev{transform:rotate(180deg)}.au{margin-top:14px}
+.dos{display:grid;gap:10px;margin-top:18px}.dos .btn{display:flex;align-items:center;justify-content:flex-start;gap:14px;width:100%;min-height:64px;padding:10px 18px 10px 14px;border-radius:16px;line-height:1.35;text-align:left}.dos i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--bg);color:var(--noche)}
+.seguir{width:100%;margin:4px 0 18px}.det .sec:last-child{margin-bottom:20px}
+.desde{padding:12px 0}.desde h4{font:400 25px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 8px}.desde>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.desde button{border:0;border-radius:16px;background:var(--agua);min-height:72px;padding:12px 14px;line-height:1.4;text-align:left}.desde button[aria-pressed=true]{background:var(--lavP);color:#fff}
+#cierra{flex:none}#imp{display:none}@media print{@page{margin:14mm}html,body{background:#fff!important}body>*:not(#imp){display:none!important}#imp{display:block;color:#3B355A;font:10.5pt/1.5 Inter,system-ui,sans-serif}#imp img{display:block;width:100%;max-height:262mm;object-fit:contain;break-after:page}#imp h2{font:400 22pt/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 4mm;break-after:avoid}#imp .tx{white-space:pre-wrap;margin:0 0 9mm;overflow-wrap:anywhere}}
+.firmaweb{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:6px 14px calc(6px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--euca);font-size:clamp(11.5px,3.2vw,13px);color:var(--noche)}.firmaweb[hidden]{display:none}.firmaweb span{text-transform:uppercase;letter-spacing:.16em;font-weight:500}.firmaweb i{width:1px;height:14px;background:var(--lav)}.firmaweb a{color:var(--noche);display:flex;align-items:center;min-height:36px;text-decoration:none}.firmaweb a:hover{text-decoration:underline}
+#guia:not([hidden]){padding-bottom:90px}
+#dlg{border:0;border-radius:16px;background:var(--bg);color:var(--ink);width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px}#dlg::backdrop{background:rgb(59 53 90/.55)}
+#dlg .cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}#dlg h2{font-size:30px}
+.fase{display:flex;align-items:center;gap:14px;margin:34px 0 16px;scroll-margin-top:16px}
+.fase>i{width:44px;height:44px;font-size:19px}
+.fase h2{font-size:clamp(28px,6.5vw,36px);margin-top:2px}
+.notas{margin:30px 0 22px;border-top:1px solid var(--lav);border-bottom:1px solid var(--lav)}
+.notas summary{cursor:pointer;list-style:none;padding:16px 2px;font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--noche);display:flex;justify-content:space-between;gap:10px}
+.notas summary::-webkit-details-marker{display:none}.notas summary::after{content:'+';font-size:20px;line-height:1;letter-spacing:0}.notas[open] summary::after{content:'–'}
+.notas .nb{padding:0 2px 18px;font-size:14.5px}.notas h4{font:500 11.5px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--noche);margin:16px 0 8px}
+.notas p{margin:0 0 10px}.notas .mut{color:var(--soft);font-size:13px}
+.firma{text-align:center;margin:34px 0 0;color:var(--noche)}
+.firma img{width:56px;display:block;margin:0 auto 8px}
+
+#avisoN{background:var(--noche);color:#F5F8F7;padding:20px 22px;margin-bottom:18px}
+#avisoN b{display:block;font:400 26px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--euca);margin-bottom:10px}
+.how{margin:14px 0}.how.osc,.how.osc b,.osc h2,.osc blockquote,.osc cite{color:#F5F8F7}.osc h2,.osc blockquote{color:var(--euca)!important}.osc cite{color:#F5F8F7!important}.lnk0{display:block;margin:10px auto 0;background:none;border:0;color:var(--soft);font-size:15px;text-decoration:underline;padding:10px 20px}
+.orden h2{font-size:clamp(27px,6vw,34px);margin-bottom:10px}.sht{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1.6vw,12px);margin:18px 0 20px}.sht b{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase}.sht .ser,.how .sht .ser{background:var(--noche);color:#F5F8F7}.how .sht .hacer{background:var(--lavP);color:#F5F8F7}.how .sht .tener{background:var(--bg);color:var(--ink)}.sht svg{flex:none;width:22px;fill:none;stroke:var(--noche);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}.orden blockquote{margin:26px 0 0;padding-top:20px;border-top:1px solid var(--lav);text-align:center;font:italic 400 clamp(25px,6vw,32px)/1.3 'Cormorant Garamond',Georgia,serif;color:var(--noche)}.orden cite{display:block;margin-top:8px;font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+.intro .marca{margin-bottom:48px}.intro .marca+h1{margin-bottom:32px}.intro .marca+h1+.how{margin-top:0}.intro h1 .test{display:block;font:500 15px/1.4 Inter,system-ui,sans-serif;letter-spacing:.22em;text-indent:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.aviso{display:flex;align-items:center;gap:12px;background:var(--bg);border-radius:16px;padding:14px 16px;margin:14px 0 0!important;font-weight:500}.aviso svg{flex:none;width:26px;fill:none;stroke:var(--lavP);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:375px){.sht b{width:66px;height:66px;font-size:11px;letter-spacing:.1em;text-indent:.1em}.sht svg{width:14px}}
+.exito{margin-top:0}.exito p:last-child,.intro .how>p:last-child{margin-bottom:0}.exito h2{font-size:clamp(27px,6vw,34px);margin-bottom:10px}.exito blockquote{margin:16px 0 0;font:italic 400 clamp(23px,5.6vw,28px)/1.3 'Cormorant Garamond',Georgia,serif;color:var(--noche)}.exito cite{display:block;margin-top:6px;font:400 14px/1.5 Inter,system-ui,sans-serif;color:var(--soft)}
+.ikq{display:block;font-weight:500;margin:0 0 10px}.ikl{margin:0 0 14px;padding-left:20px}.ikl li::marker{color:var(--lav)}.sec .nota.ik{background:var(--bg)}
+.autores ul{margin:0;padding:0;list-style:none}.autores li{padding:8px 0;border-bottom:1px solid var(--line)}.autores li:last-child{border:0}
+.pr{padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700}.prn{width:100%;margin:4px 0 0;font-size:15px;color:#4E4878}
+/* ---- Guía e infografías ---- */
+[hidden]{display:none!important}
+#guia{line-height:1.6}
+#guia h1{font-weight:300!important;font-size:88px!important;letter-spacing:-.01em}
+#guia .h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;font-size:38px;line-height:1.15;margin:0 0 14px}
+#guia .h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:23px;margin:0 0 8px}
+#guia .tag{font-weight:500;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+#guia .hdr h1,#guia .hdr p{color:#F5F8F7!important}#guia .hdr .tag,#guia .hdr b,#guia .hdr div[style*=italic]{color:#C6E0DB!important}#guia .hdr svg *{stroke:#B4BEDC!important}
+#guia .card{background:#fff;border-radius:16px;padding:28px 30px}
+#guia .ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px}#guia .ul li::marker{color:#9A95C6}
+.gbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--euca)}
+.gbar .in{max-width:1080px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 16px}
+.gbar .in::-webkit-scrollbar{display:none}
+.gbar a{flex:none;min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--agua);font-size:14px;font-weight:500;text-decoration:none;color:var(--ink)}
+.gbar a.volver{background:var(--lavP);color:#fff}.gbar a[aria-current]{background:var(--perv)}
+.mis{text-align:center}.mis>p{font:italic 400 26px/1.3 'Cormorant Garamond',Georgia,serif;color:var(--lavP);margin:0 0 14px}
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pills a{min-height:48px;display:flex;align-items:center;justify-content:center;padding:8px 10px;border-radius:999px;background:var(--perv);color:var(--ink);font-size:15px;font-weight:500;text-decoration:none}
+.pills a:hover{background:var(--eucaAz)}.pills a[aria-current]{background:var(--noche);color:#fff}
+.mis .volver{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:0 24px;border-radius:999px;background:var(--lavP);color:#fff;font-weight:500;text-decoration:none}
+.otros{margin-top:14px}.otros summary{cursor:pointer;padding:12px;color:var(--soft);font-size:15px;text-decoration:underline;text-align:center}.otros .pills{margin-top:8px}
+.otros .pills a{background:var(--agua)}
+.abre{display:grid;gap:10px;margin:0 0 12px}
+.abre a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px;padding:12px 20px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none}
+.abre a:first-child{background:var(--perv)}.abre a:hover{background:var(--eucaAz)}
+.abre small{display:block;font-size:13px;color:var(--soft)}.abre a:first-child small{color:var(--ink)}
+.abre strong{font:400 30px/1.1 'Cormorant Garamond',Georgia,serif}.abre span:last-child{font-size:14px;font-weight:500;white-space:nowrap}
+.leer{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:999px;background:var(--lavP);color:#fff;text-decoration:none;font-weight:500}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.ver{margin:12px 0 0}.ver summary{cursor:pointer;padding:10px 0;font-size:14px;text-decoration:underline}.ver pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card);border-radius:16px;padding:14px;font:13px/1.55 Inter,system-ui,sans-serif;max-height:300px;overflow:auto;margin:6px 0 0}
+@media (max-width:760px){
+ #guia section>div[style*="padding:64px"]{padding:24px 14px 28px!important;gap:22px!important}
+ #guia [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+ #guia [style*="display:flex"]:not([style*="column"]){flex-wrap:wrap}
+ #guia .hdr{flex-direction:column!important;align-items:flex-start!important;padding:26px 20px!important;gap:18px!important}
+ #guia .hdr svg{width:96px!important;height:auto!important}
+ #guia h1{font-size:clamp(46px,13vw,64px)!important}#guia .h2{font-size:32px}
+ #guia .card{padding:22px 18px!important}
+ #guia [style*="padding:40px 40px 36px"]{padding:24px 16px!important}
+ #guia .pills{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<div class="bar" id="bar" hidden><div class="in"><span id="count"></span><div class="track"><div class="fill" id="fill"></div></div></div></div>
+<main class="wrap" id="app"></main>
+<div id="guia" hidden>
+<nav class="gbar" aria-label="Tus talentos"><div class="in" id="gnav"></div></nav>
+<section data-p="infinito" hidden>
+
+
+<div style="width:100%;max-width:1080px;margin:0 auto;box-sizing:border-box;padding:64px 64px 56px;background:#F5F8F7;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#3B355A;display:flex;flex-direction:column;gap:32px">
+
+<!-- CABECERA -->
+<div class="hdr" style="display:flex;align-items:center;gap:36px;padding:36px 40px;border-radius:16px;background:#4E4878;">
+<svg width="170" height="86" viewBox="0 0 100 50" aria-hidden="true"><path d="M50 25 C36 6 6 6 6 25 C6 44 36 44 50 25 C64 6 94 6 94 25 C94 44 64 44 50 25 Z" fill="none" stroke="#726BA3" stroke-width="5.5" stroke-linecap="round"></path></svg>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="tag" style="color:#726BA3">N.º 1 · Perfil de talento</div>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:76px;line-height:1;color:#3B355A">Infinito</h1>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:32px;color:#726BA3">Mostrar nuevos caminos</div>
+<p style="margin:6px 0 0;font-size:18px;max-width:640px">Su propósito es <b style="color:#726BA3">educar y abrir caminos</b>, acompañando a cada persona para que despliegue lo mejor de sí. El símbolo del infinito habla del aprendizaje sin fin y del vaivén entre dos personas que se encuentran.</p>
+</div>
+</div>
+
+<!-- ARQUETIPOS -->
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<h2 class="h2" style="color:#4E4878;width:100%;margin:0 0 4px">Dónde puede expresarse</h2>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el sabio</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el instructor</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el filósofo</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el profesor</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el rector</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el maestro de vida</span>
+<span class="pr">mentoría</span>
+<span class="pr">orientación</span>
+<span class="pr">formación</span>
+<span class="pr">divulgación</span>
+<p class="prn">Son ejemplos, no un límite. Importa menos el oficio que la manera en que lo vives: puedes llevar tu talento a casi cualquier trabajo.</p>
+</div>
+
+<!-- CAPACIDADES + CUALIDADES -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<h2 class="h2" style="color:#4E4878">Capacidades innatas</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Aprende siempre</b> y nunca se cansa, para luego compartirlo con los demás.</li>
+<li><b style="color:#4E4878">Transmite la sabiduría</b> de forma atractiva y al alcance de todos: el gran divulgador.</li>
+<li><b style="color:#4E4878">Inspira y empodera:</b> a su lado, las personas sienten que crece su valor.</li>
+<li><b style="color:#4E4878">Une mente y corazón:</b> ordena y adapta contenidos, movido por el amor al conocimiento y al otro.</li>
+</ul>
+</div>
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Cualidades que le hacen brillar</h2>
+<ul class="ul">
+<li><b style="color:#726BA3">Don de gentes</b> y dominio de la comunicación.</li>
+<li><b style="color:#726BA3">Sentido común e introspección:</b> logra sus metas y aconseja con tino.</li>
+<li><b style="color:#726BA3">Compasión, altruismo y empatía.</b></li>
+<li><b style="color:#726BA3">Contagia entusiasmo</b> y le encanta filosofar.</li>
+<li><b style="color:#726BA3">Fluye con el Tao:</b> en la incertidumbre, sigue el curso de la vida sin dramatizar.</li>
+</ul>
+</div>
+</div>
+
+<!-- PIGMALIÓN -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">Su superpoder</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">El efecto Pigmalión positivo</h2>
+<p style="margin:0 0 18px;font-size:17px">Las expectativas que tenemos sobre alguien influyen de forma decisiva en su rendimiento, sobre todo cuando tenemos cierto poder sobre esa persona. También se llama <b>profecía autocumplida</b>. Infinito sabe <b style="color:#726BA3">hacer creer a los demás que pueden hacerlo</b>.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px">
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Pigmalión negativo</div>Un jefe que descalifica una y otra vez: el empleado se vuelve inseguro y acaba confirmando las etiquetas que le pusieron.</div>
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Pigmalión positivo</div>Rosenthal y Jacobson (años 60): alumnos señalados al azar como «genios» rindieron más, impulsados por la confianza de sus profesores.</div>
+</div>
+<div class="tag" style="color:#726BA3;margin-bottom:10px">Cuatro beneficios</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">1 · Clima cercano</b><br>La persona se siente arropada, también por gestos, mirada y tono.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">2 · Más aprendizaje</b><br>Si confiamos en alguien, le damos más y mejores contenidos.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">3 · Participación</b><br>Se le pregunta y se le invita a opinar: se empodera.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">4 · Elogio</b><br>Al ver reconocidos sus logros, se crece para estar a la altura.</div>
+</div>
+</div>
+
+<!-- CLAVE DE DESARROLLO -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<div class="tag" style="color:#4E4878">La clave de su desarrollo</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Más que enseñar: acompañar y potenciar</h2>
+<ul class="ul">
+<li>Su mayor valor no está en el intelecto, sino en la <b style="color:#4E4878">inteligencia emocional</b>.</li>
+<li>Su talento nace en las <b style="color:#4E4878">preguntas de la mente</b> y llega a las <b style="color:#4E4878">respuestas del corazón</b>.</li>
+<li>Reto: no perderse en la teoría y <b style="color:#4E4878">practicar con el ejemplo</b>.</li>
+<li>Puede cuestionarlo todo sin sentirse «un bicho raro»: es parte de su don.</li>
+</ul>
+</div>
+<div class="card">
+<div class="tag" style="color:#4E4878">Para florecer necesita</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Sus tres nutrientes</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Condiciones óptimas</b> para enseñar y acompañar.</li>
+<li><b style="color:#4E4878">Aprender en doble dirección:</b> nuevos saberes hacia fuera y profundidad hacia dentro.</li>
+<li><b style="color:#4E4878">Coherencia:</b> llevar lo descubierto a su vida y alinear actos con ideas.</li>
+</ul>
+<p style="margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#B3D0D2"><b style="color:#4E4878">Talón de Aquiles:</b> la resignación y la monotonía. Necesita sentir que sigue creciendo.</p>
+</div>
+</div>
+
+<!-- SOMBRA -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">La sombra</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">«Yo sé»</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<div><b style="color:#726BA3">Riesgos</b><br>Prepotencia, egocentrismo y alarde de conocimientos; sentirse por encima o retirarse del mundo como un ermitaño.</div>
+<div><b style="color:#726BA3">Lo que se pierde</b><br>Si se vuelve erudito, no deja lugar a la duda ni al misterio y apaga su introspección.</div>
+<div><b style="color:#4E4878">El remedio: humildad</b><br>El conocimiento es infinito; cada persona tiene su propia sabiduría. «Solo sé que no sé nada».</div>
+</div>
+</div>
+
+<!-- CÉLEBRES -->
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Infinitos célebres</h2>
+<ul class="ul" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px">
+<li><b style="color:#726BA3">Buda</b> · dedicó su vida a enseñar y aliviar el sufrimiento.</li>
+<li><b style="color:#726BA3">Sócrates, Platón y Aristóteles</b> · la Academia y la filosofía clásica.</li>
+<li><b style="color:#726BA3">Rousseau</b> · defendió el desarrollo natural del niño.</li>
+<li><b style="color:#726BA3">María Montessori</b> · «Ayúdame a hacerlo solo».</li>
+<li><b style="color:#726BA3">Carl G. Jung</b> · arquetipos, inconsciente colectivo, sincronicidad.</li>
+</ul>
+</div>
+
+<div class="mis"></div>
+<!-- PIE -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:1px solid #C6E0DB;font-size:13px;color:#4E4878"><span>Síntesis de Karina Caldas Senin. Autores y fuentes, al final de tu resultado.</span><span style="display:flex;align-items:center;gap:12px;font-size:14px;color:#726BA3;letter-spacing:.04em">karinacaldas.com</span></div>
+
+</div>
+
+
+</section><section data-p="cuadrado" hidden>
+
+
+<div style="width:100%;max-width:1080px;margin:0 auto;box-sizing:border-box;padding:64px 64px 56px;background:#F5F8F7;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#3B355A;display:flex;flex-direction:column;gap:32px">
+
+<!-- CABECERA -->
+<div class="hdr" style="display:flex;align-items:center;gap:40px;padding:36px 44px;border-radius:16px;background:#4E4878;">
+<svg width="120" height="120" viewBox="0 0 50 50" aria-hidden="true" style="flex:none"><path d="M44 36 V6 H6 V44 H38" fill="none" stroke="#726BA3" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="tag" style="color:#726BA3">N.º 2 · Perfil de talento</div>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:76px;line-height:1;color:#3B355A">Cuadrado</h1>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:32px;color:#726BA3">Pragmatismo y lógica</div>
+<p style="margin:6px 0 0;font-size:18px;max-width:640px">Su propósito es <b style="color:#726BA3">hacer correctamente las cosas correctas</b>. Muy mental y de ideas fijas, si se identifica con su labor es el profesional perfecto: hace cada día lo que toca, de forma metódica y organizada. El cuadrado habla de estructura, base firme y orden.</p>
+</div>
+</div>
+
+<!-- ARQUETIPOS -->
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<h2 class="h2" style="color:#4E4878;width:100%;margin:0 0 4px">Dónde puede expresarse</h2>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el gestor</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el administrador</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el contable</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el economista</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el bibliotecario</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el juez</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el capitán de barco</span>
+<span class="pr">gestión de proyectos</span>
+<span class="pr">derecho</span>
+<span class="pr">auditoría</span>
+<span class="pr">recursos humanos</span>
+<p class="prn">Son ejemplos, no un límite. Importa menos el oficio que la manera en que lo vives: puedes llevar tu talento a casi cualquier trabajo.</p>
+</div>
+
+<!-- CAPACIDADES + CUALIDADES -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<h2 class="h2" style="color:#4E4878">Capacidades innatas</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Sabe formar equipo</b> cuando las jerarquías son claras y las tareas están bien repartidas; no soporta decepcionar.</li>
+<li><b style="color:#4E4878">Pragmático:</b> con los pies en la tierra, sus soluciones devuelven la cuestión a la realidad.</li>
+<li><b style="color:#4E4878">Antídoto contra la dispersión:</b> se guía por la lógica y el raciocinio.</li>
+<li><b style="color:#4E4878">Constante y tenaz:</b> garantiza resultados porque no se sale de la línea trazada, incluso en tareas repetitivas.</li>
+</ul>
+</div>
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Cualidades que le hacen brillar</h2>
+<ul class="ul">
+<li><b style="color:#726BA3">Nobleza y sinceridad:</b> recto en su pensamiento y en sus valores.</li>
+<li><b style="color:#726BA3">Fiel</b> a sus creencias e ideas.</li>
+<li><b style="color:#726BA3">Ahorrador y austero:</b> necesita una base sólida para sentirse bien.</li>
+<li><b style="color:#726BA3">No necesita destacar:</b> sigue con gusto órdenes claras y sabe darlas.</li>
+<li><b style="color:#726BA3">Moral casi indestructible:</b> aguanta mucho y, al mando, se vuelve un líder sólido.</li>
+</ul>
+</div>
+</div>
+
+<!-- ORDEN Y PROGRESO -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">Su superpoder</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">Orden y progreso</h2>
+<p style="margin:0 0 18px;font-size:17px">Se rige por la frase de Auguste Comte, padre del Positivismo, que luce la bandera de Brasil. Su evolución y su prosperidad nacen de <b style="color:#726BA3">avanzar de forma sistemática</b>. No necesita la fantasía si está a gusto con lo que tiene y cumple las metas que se ha propuesto.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px">
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Cómo lo ven otros</div>Los perfiles más intuitivos lo tachan de rígido: la imaginación artística y la ciencia ficción no le atraen porque las encuentra poco plausibles.</div>
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Lo que realmente es</div>Tiene una creatividad conceptual eminentemente práctica: su talento es hacer lo que toca y cuando toca.</div>
+</div>
+<div class="tag" style="color:#726BA3;margin-bottom:10px">Cuatro rasgos</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">1 · Lógica cartesiana</b><br>No deja nada al azar; decide desde la razón.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">2 · Control</b><br>Nunca entra en terreno desconocido si no controla el resultado.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">3 · Zona de confort</b><br>No fuerza cambios mientras sus expectativas estén cubiertas.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">4 · Deber cumplido</b><br>Su bienestar es cumplir y hacer las cosas bien.</div>
+</div>
+</div>
+
+<!-- CLAVE DE DESARROLLO -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<div class="tag" style="color:#4E4878">La clave de su desarrollo</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Soltar un poco el control</h2>
+<ul class="ul">
+<li>Reconocer que sus capacidades son imprescindibles, con la <b style="color:#4E4878">humildad</b> de saber que siempre le quedará algo por aprender.</li>
+<li><b style="color:#4E4878">Delegar y confiar</b>, como Andrew Carnegie: rodearse de personas mejores que uno.</li>
+<li>Entender que no hay aliados ni enemigos, sino <b style="color:#4E4878">posiciones distintas</b>, todas respetables.</li>
+<li>Atreverse a comprender y gestionar <b style="color:#4E4878">sus emociones y las de los demás</b>: mejora su relación con colaboradores, pareja, hijos y amigos.</li>
+</ul>
+</div>
+<div class="card">
+<div class="tag" style="color:#4E4878">Para florecer necesita</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Sus cuatro nutrientes</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Un trabajo</b> donde se aprecie su habilidad para seguir órdenes o darlas.</li>
+<li><b style="color:#4E4878">Personas de mente estructurada</b> que no desconcierten su visión del mundo.</li>
+<li><b style="color:#4E4878">Asumir que la verdad absoluta no existe:</b> es mejor vivir en paz que tener razón.</li>
+<li><b style="color:#4E4878">Valentía</b> para familiarizarse, poco a poco, con el mundo de las emociones.</li>
+</ul>
+<p style="margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#B3D0D2"><b style="color:#4E4878">Talón de Aquiles:</b> ir más allá de los patrones que considera válidos y aceptar que podría no tener razón.</p>
+</div>
+</div>
+
+<!-- SOMBRA -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">La sombra</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">La tiranía del intelecto</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<div><b style="color:#726BA3">Riesgos</b><br>Testarudez y poca flexibilidad en los conflictos: nunca da el brazo a torcer. Insatisfecho se vuelve gruñón e insaciable; satisfecho, bonachón y relajado.</div>
+<div><b style="color:#726BA3">Lo que se pierde</b><br>Lo filtra todo por la mente. Reprime la emoción que choca con su lógica y llena el vacío con más materialidad y control.</div>
+<div><b style="color:#4E4878">El remedio: abrir el corazón</b><br>Retarse, cuestionar lo que piensa y renunciar al pensamiento único: todo son opiniones, también las suyas.</div>
+</div>
+</div>
+
+<!-- CÉLEBRES -->
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Cuadrados célebres</h2>
+<ul class="ul" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px">
+<li><b style="color:#726BA3">Ernesto «Che» Guevara</b> · personalidad estricta, fiel a sus ideales hasta el final.</li>
+<li><b style="color:#726BA3">Margaret Thatcher</b> · la Dama de Hierro y su liderazgo férreo.</li>
+<li><b style="color:#726BA3">Louis van Gaal</b> · su libreta y un sistema de juego inamovible.</li>
+<li><b style="color:#726BA3">Bill Gates</b> · supo gestionar ideas existentes hasta popularizar un sistema operativo.</li>
+</ul>
+</div>
+
+<div class="mis"></div>
+<!-- PIE -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:1px solid #C6E0DB;font-size:13px;color:#4E4878"><span>Síntesis de Karina Caldas Senin. Autores y fuentes, al final de tu resultado.</span><span style="display:flex;align-items:center;gap:12px;font-size:14px;color:#726BA3;letter-spacing:.04em">karinacaldas.com</span></div>
+
+</div>
+
+
+</section><section data-p="elipse" hidden>
+
+
+<div style="width:100%;max-width:1080px;margin:0 auto;box-sizing:border-box;padding:64px 64px 56px;background:#F5F8F7;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#3B355A;display:flex;flex-direction:column;gap:32px">
+
+<!-- CABECERA -->
+<div class="hdr" style="display:flex;align-items:center;gap:36px;padding:36px 40px;border-radius:16px;background:#4E4878;">
+<svg width="170" height="110" viewBox="0 0 100 64" aria-hidden="true"><ellipse cx="50" cy="32" rx="42" ry="25" transform="rotate(-8 50 32)" fill="none" stroke="#726BA3" stroke-width="6" stroke-linecap="round" stroke-dasharray="196 14"></ellipse></svg>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="tag" style="color:#726BA3">N.º 3 · Perfil de talento</div>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:76px;line-height:1;color:#3B355A">Elipse</h1>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:32px;color:#726BA3">Creador de sueños</div>
+<p style="margin:6px 0 0;font-size:18px;max-width:640px">Su propósito es <b style="color:#726BA3">generar sueños que iluminen la vida de los demás</b>, desde una creatividad que nace del corazón. Su figura evoca una galaxia o un huevo: el nacimiento y la expansión de la creatividad artística.</p>
+</div>
+</div>
+
+<!-- ARQUETIPOS -->
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<h2 class="h2" style="color:#4E4878;width:100%;margin:0 0 4px">Dónde puede expresarse</h2>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el pintor</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el músico</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el escritor</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el creativo publicitario</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el inventor</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el coreógrafo</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el innovador</span>
+<span class="pr">diseño</span>
+<span class="pr">artes escénicas</span>
+<span class="pr">cocina creativa</span>
+<span class="pr">audiovisual</span>
+<p class="prn">Son ejemplos, no un límite. Importa menos el oficio que la manera en que lo vives: puedes llevar tu talento a casi cualquier trabajo.</p>
+</div>
+
+<!-- CAPACIDADES + CUALIDADES -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<h2 class="h2" style="color:#4E4878">Capacidades innatas</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Genera ideas sin descanso:</b> su estado natural es la ebullición creativa (a veces agota a quien no vibra en su misma onda).</li>
+<li><b style="color:#4E4878">Inspirado, inspira:</b> su fertilidad es contagiosa y tiene la capacidad de conmover al mundo.</li>
+<li><b style="color:#4E4878">Crea su propio universo</b> al margen del <i>establishment</i>; a veces ese mundo alternativo rompe barreras y se vuelve <i>mainstream</i>.</li>
+<li><b style="color:#4E4878">Sensibilidad por encima de la media:</b> capta el mundo lleno de matices y lo traduce en creación.</li>
+</ul>
+</div>
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Cualidades que le hacen brillar</h2>
+<ul class="ul">
+<li><b style="color:#726BA3">Fe en sí mismo:</b> no renuncia a sus sueños aunque le digan que son imposibles.</li>
+<li><b style="color:#726BA3">Muy eficaz cuando le apasiona</b> lo que hace; nada que ver con la irresponsabilidad.</li>
+<li><b style="color:#726BA3">Capaz de sostener lo incómodo</b> y vivir con poco para alcanzar su meta.</li>
+<li><b style="color:#726BA3">Sin miedo a lo nuevo:</b> su arte puede adelantarse a su época y a lo políticamente correcto.</li>
+<li><b style="color:#726BA3">Imaginación antes que lógica:</b> la inspiración del corazón rompe las barreras de la mente.</li>
+</ul>
+</div>
+</div>
+
+<!-- CONCILIAR AMBOS MUNDOS -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">Su gran batalla</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">Conciliar ambos mundos</h2>
+<p style="margin:0 0 18px;font-size:17px">Por un lado necesita <b style="color:#726BA3">expresar su creatividad en libertad</b>; por otro, debe cubrir sus gastos, por pequeños que sean. Al principio, crear rara vez da dinero, y ahí aparece la tensión.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px">
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Lo que le apaga</div>Papeles, oficinas, leyes y tareas burocráticas, propias de Cuadrado. Y la voz de los padres: «déjate de tonterías, eso no da dinero», en un sistema educativo que no invita a mostrar el mundo interior.</div>
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Lo que le enciende</div>La creatividad artística, la inspiración y trabajar a su aire el máximo tiempo posible. Necesita sentir lo que hace; vivir encorsetado le resulta insoportable.</div>
+</div>
+<div class="tag" style="color:#726BA3;margin-bottom:10px">Tres claves para vivir de su talento</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">1 · Encontrar un sherpa</b><br>Un mentor que ya haya recorrido la senda y le ayude a apartar obstáculos cuando se siente «un bicho raro».</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">2 · Reducir necesidades</b><br>Una vida sencilla, con pocas obligaciones y gastos, que le libere tiempo para crear.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">3 · Buscar una base afín</b><br>Un empleo cercano a su mundo: el escritor como traductor o profesor, el músico dando clases.</div>
+</div>
+</div>
+
+<!-- CLAVE DE DESARROLLO -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<div class="tag" style="color:#4E4878">La clave de su desarrollo</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">El éxito es sentirse realizado</h2>
+<ul class="ul">
+<li>No le mueve la abundancia económica: <b style="color:#4E4878">vivir de lo suyo, aunque sea con humildad</b>, ya es recompensa.</li>
+<li>Para no perderse, suelta los resultados y los <b style="color:#4E4878">cantos de sirena</b> de la fama y el dinero.</li>
+<li>Su gran baza: <b style="color:#4E4878">casi nunca se rinde</b> cuando siente que tiene algo que aportar.</li>
+<li>Riesgo: el autoengaño del ego («la vida es injusta, otros con menos talento sí llegaron»). Sin comparaciones, es feliz.</li>
+</ul>
+</div>
+<div class="card">
+<div class="tag" style="color:#4E4878">Para florecer necesita</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Mente y corazón a partes iguales</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Si la razón manda:</b> pierde su chispa y su frescura, crear se vuelve rutina y se marchita.</li>
+<li><b style="color:#4E4878">Si la inspiración manda:</b> aparece el talento desubicado, con «más Cielo que Tierra», al que tachan de loco.</li>
+<li><b style="color:#4E4878">Para reconectar:</b> juntarse con otras Elipses, formarse en algo nuevo, meditar o buscar su musa.</li>
+</ul>
+<p style="margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#B3D0D2"><b style="color:#4E4878">Talón de Aquiles:</b> perder el rumbo y olvidar a qué ha venido al mundo. Crear le es tan necesario como el aire.</p>
+</div>
+</div>
+
+<!-- SOMBRA -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">La sombra</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">Vértigo y desequilibrio</h2>
+<p style="margin:0 0 16px">La adolescencia es su etapa más inestable: se siente frustrado e incomprendido, como si no encajara en el mundo «real».</p>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<div><b style="color:#726BA3">Riesgos</b><br>Estudios que no le dicen nada, discusiones en casa y búsqueda de evasión; renunciar a lo que siente y vivir «de cualquier cosa».</div>
+<div><b style="color:#726BA3">Lo que se pierde</b><br>Su identidad y su fuego. Resignado a la mediocridad, se apaga como una vela: monotonía, resentimiento y autocompasión, o bien desenfreno y excesos.</div>
+<div><b style="color:#4E4878">El remedio: volver a lo suyo</b><br>Escuchar esa vocecilla interna que le recuerda que tiene mucho que aportar y poner su talento en el centro de su vida.</div>
+</div>
+</div>
+
+<!-- CÉLEBRES -->
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Elipses célebres</h2>
+<ul class="ul" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px">
+<li><b style="color:#726BA3">Miguel Ángel</b> · «el Divino»: escultura, la bóveda de la Capilla Sixtina y la arquitectura de San Pedro.</li>
+<li><b style="color:#726BA3">Salvador Dalí</b> · el Elipse excéntrico, maestro en captar la atención del público.</li>
+<li><b style="color:#726BA3">J. K. Rowling</b> · imaginó Harry Potter en un tren y escribió en cafés antes de llegar a su meta.</li>
+<li><b style="color:#726BA3">Quincy Jones</b> · del jazz a coproducir <i>Thriller</i>; triunfó en muchos campos creativos.</li>
+<li><b style="color:#726BA3">Walt Disney</b> · despedido «por falta de imaginación», acabó creando su propia compañía.</li>
+</ul>
+</div>
+
+<div class="mis"></div>
+<!-- PIE -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:1px solid #C6E0DB;font-size:13px;color:#4E4878"><span>Síntesis de Karina Caldas Senin. Autores y fuentes, al final de tu resultado.</span><span style="display:flex;align-items:center;gap:12px;font-size:14px;color:#726BA3;letter-spacing:.04em">karinacaldas.com</span></div>
+
+</div>
+
+
+</section><section data-p="triangulo" hidden>
+
+
+<div style="width:100%;max-width:1080px;margin:0 auto;box-sizing:border-box;padding:64px 64px 56px;background:#F5F8F7;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#3B355A;display:flex;flex-direction:column;gap:32px">
+
+<!-- CABECERA -->
+<div class="hdr" style="display:flex;align-items:center;gap:36px;padding:36px 40px;border-radius:16px;background:#4E4878;">
+<svg width="150" height="132" viewBox="0 0 100 88" aria-hidden="true"><path d="M50 8 L92 80 L8 80 Z" fill="none" stroke="#726BA3" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="tag" style="color:#726BA3">N.º 4 · Perfil de talento</div>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:76px;line-height:1;color:#3B355A">Triángulo</h1>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:32px;color:#726BA3">El arte de la venta y la empatía</div>
+<p style="margin:6px 0 0;font-size:18px;max-width:640px">Su propósito es <b style="color:#726BA3">vender</b>, ya sea un artículo, un servicio o una idea. Tiene un instinto comercial muy afinado, tanto si ofrece un producto como si comunica algo para el bien del mundo.</p>
+</div>
+</div>
+
+<!-- ARQUETIPOS -->
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<h2 class="h2" style="color:#4E4878;width:100%;margin:0 0 4px">Dónde puede expresarse</h2>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el agente comercial</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el jefe de marketing</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el mánager</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el negociador</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el orador motivacional</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el publicista</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el emprendedor</span>
+<span class="pr">comunicación</span>
+<span class="pr">relaciones públicas</span>
+<span class="pr">inmobiliaria</span>
+<span class="pr">captación de fondos</span>
+<p class="prn">Son ejemplos, no un límite. Importa menos el oficio que la manera en que lo vives: puedes llevar tu talento a casi cualquier trabajo.</p>
+</div>
+
+<!-- CAPACIDADES + CUALIDADES -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<h2 class="h2" style="color:#4E4878">Capacidades innatas</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Gran adaptación:</b> siempre está en el lugar justo y en el momento adecuado.</li>
+<li><b style="color:#4E4878">Intuitivo, listo y ávido:</b> descubre oportunidades donde otros no las ven.</li>
+<li><b style="color:#4E4878">Facilidad para emprender:</b> crea negocios y empresas con naturalidad.</li>
+<li><b style="color:#4E4878">Inteligencia emocional y social</b> para llegar a los demás y lograr su objetivo.</li>
+</ul>
+</div>
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Cualidades que le hacen brillar</h2>
+<ul class="ul">
+<li><b style="color:#726BA3">Optimista por naturaleza:</b> donde otros ven límites, ve posibilidades. «Imposible» no está en su vocabulario.</li>
+<li><b style="color:#726BA3">Perseverante:</b> se esfuerza si la meta lo merece; su determinación es clave.</li>
+<li><b style="color:#726BA3">Empatía:</b> entiende a quien tiene delante y encuentra la manera de convencer.</li>
+<li><b style="color:#726BA3">Originalidad:</b> nace del corazón y le lleva lejos.</li>
+</ul>
+</div>
+</div>
+
+<!-- ASERTIVIDAD -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">Su gran valor</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">El valor de la asertividad</h2>
+<p style="margin:0 0 18px;font-size:17px">Capacidad de <b style="color:#726BA3">comunicar y defender sus derechos e ideas respetando los de los demás</b>, sin caer en la pasividad ni en la agresividad. Su comunicación gana fuerza cuando siente que lo que hace es <b>imprescindible</b> para el mundo, y no solo un medio para pagar facturas.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px">
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Sin convicción</div>Lluís Bassat, gran publicista y favorito en las elecciones del FC Barcelona (2000 y 2003), no supo vender su mensaje y perdió las dos veces.</div>
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Con convicción</div>Quizá su rival estaba más seguro de que su visión era indispensable para el club. Esa certeza le dio la ventaja.</div>
+</div>
+<div class="tag" style="color:#726BA3;margin-bottom:10px">Cuatro claves del buen vendedor</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">1 · Confianza</b><br>El 55 % de una venta depende de ella, y se asienta en la integridad y la honestidad.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">2 · Negociación</b><br>Observar las necesidades reales de quien tiene delante.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">3 · Creatividad</b><br>Mente abierta e innovar el discurso para no aburrir ni aburrirse.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">4 · Empatía</b><br>Escuchar y atender al cliente, de un ser humano a otro.</div>
+</div>
+</div>
+
+<!-- CLAVE DE DESARROLLO -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<div class="tag" style="color:#4E4878">La clave de su desarrollo</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Vender desde el propósito</h2>
+<ul class="ul">
+<li>Necesita un producto, servicio o idea <b style="color:#4E4878">afinado con el vendedor que lleva dentro</b>.</li>
+<li>Cuando se identifica con su significado, brota una fuerza que le lleva a la <b style="color:#4E4878">excelencia</b>: trabaja desde la autoestima, la confianza y la empatía.</li>
+<li>Crece al romper con el comercial a comisión y sin alma de <i>Muerte de un viajante</i>.</li>
+<li>Su poder no es cumplir objetivos, sino <b style="color:#4E4878">mejorar la sociedad</b> dándole lo que necesita.</li>
+</ul>
+</div>
+<div class="card">
+<div class="tag" style="color:#4E4878">Para florecer necesita</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Sus tres nutrientes</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Creer en el valor</b> de lo que ofrece al mundo.</li>
+<li><b style="color:#4E4878">Entusiasmo:</b> ser buen comercial es un don que nace de la ilusión por lo que se ofrece, no de vender por necesidad.</li>
+<li><b style="color:#4E4878">Actuar desde el corazón,</b> lejos de la avaricia y la manipulación.</li>
+</ul>
+<p style="margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#B3D0D2"><b style="color:#4E4878">Talón de Aquiles:</b> trabajar solo por un sueldo. Sin pasión, su vida se vuelve monótona y acaba gris, cansado y resignado.</p>
+</div>
+</div>
+
+<!-- SOMBRA -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">La sombra</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">La manipulación del superviviente</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<div><b style="color:#726BA3">Riesgos</b><br>Vender por vender: su talento negociador se cambia por manipulación, astucia, mentira y picaresca, sin tener en cuenta al prójimo.</div>
+<div><b style="color:#726BA3">Lo que se pierde</b><br>La confianza. Los demás piensan: «A ver qué me quiere vender este ahora».</div>
+<div><b style="color:#4E4878">El remedio: integridad</b><br>Honestidad y propósito auténtico. Usar la empatía para servir al otro, no para darle la vuelta a las cosas.</div>
+</div>
+</div>
+
+<!-- CÉLEBRES -->
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Triángulos célebres</h2>
+<ul class="ul" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px">
+<li><b style="color:#726BA3">Cristóbal Colón</b> · tras el rechazo de Portugal, vendió a Castilla un proyecto que casi todos veían descabellado.</li>
+<li><b style="color:#726BA3">Dale Carnegie</b> · de ordeñar vacas a escribir <i>Cómo ganar amigos e influir sobre las personas</i>.</li>
+<li><b style="color:#726BA3">Steve Jobs</b> · su gran don era la venta; presentaciones míticas.</li>
+<li><b style="color:#726BA3">Mary Kay</b> · de vender enciclopedias a liderar 500.000 consultoras de belleza.</li>
+<li><b style="color:#726BA3">Jeff Bezos y Jack Ma</b> · vieron las necesidades de la sociedad: Amazon y Alibaba.</li>
+</ul>
+</div>
+
+<div class="mis"></div>
+<!-- PIE -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:1px solid #C6E0DB;font-size:13px;color:#4E4878"><span>Síntesis de Karina Caldas Senin. Autores y fuentes, al final de tu resultado.</span><span style="display:flex;align-items:center;gap:12px;font-size:14px;color:#726BA3;letter-spacing:.04em">karinacaldas.com</span></div>
+
+</div>
+
+
+</section><section data-p="circulo" hidden>
+
+
+<div style="width:100%;max-width:1080px;margin:0 auto;box-sizing:border-box;padding:64px 64px 56px;background:#F5F8F7;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#3B355A;display:flex;flex-direction:column;gap:32px">
+
+<!-- CABECERA -->
+<div class="hdr" style="display:flex;align-items:center;gap:36px;padding:36px 40px;border-radius:16px;background:#4E4878;">
+<svg width="150" height="150" viewBox="0 0 100 100" aria-hidden="true" style="flex-shrink:0"><path d="M15.2 40.7 A36 36 0 1 1 15.2 59.3" fill="none" stroke="#726BA3" stroke-width="7.5" stroke-linecap="round"></path><path d="M19.5 36 A32 32 0 0 1 34 21" fill="none" stroke="#726BA3" stroke-width="2.5" stroke-linecap="round" opacity=".55"></path></svg>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="tag" style="color:#726BA3">N.º 5 · Perfil de talento</div>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:76px;line-height:1;color:#3B355A">Círculo</h1>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:32px;color:#726BA3">Amor incondicional</div>
+<p style="margin:6px 0 0;font-size:18px;max-width:660px">Su propósito es <b style="color:#726BA3">amar sin límites</b>, con una paradoja: esa energía universal llega a todos, pero rara vez a sí mismo. El círculo es el amor que todo lo comprende y que no deja de girar para abrazarlo todo.</p>
+</div>
+</div>
+
+<!-- ARQUETIPOS -->
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<h2 class="h2" style="color:#4E4878;width:100%;margin:0 0 4px">Dónde puede expresarse</h2>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el cooperante</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el misionero</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el asistente social</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el sanitario</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el líder espiritual</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el impulsor de ONG</span>
+<span class="pr">cuidados</span>
+<span class="pr">mediación</span>
+<span class="pr">integración social</span>
+<span class="pr">educación infantil</span>
+<p class="prn">Son ejemplos, no un límite. Importa menos el oficio que la manera en que lo vives: puedes llevar tu talento a casi cualquier trabajo.</p>
+</div>
+<p style="margin:-24px 0 0;font-size:15px;color:#4E4878">No tiene una profesión definida: puede ejercer cualquier actividad con una condición, <b style="color:#726BA3">crear su propia forma de ejercerla</b>. Ese es su talento.</p>
+
+<!-- CAPACIDADES + CUALIDADES -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<h2 class="h2" style="color:#4E4878">Capacidades innatas</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Bondad indiscriminada:</b> no solo cuida a sus allegados; su corazón abarca a la humanidad entera.</li>
+<li><b style="color:#4E4878">Vive los puntos de vista ajenos</b> como si fueran propios. Ramana Maharshi lo resumía así: «No existen los demás».</li>
+<li><b style="color:#4E4878">Para él no existen los imposibles:</b> ayuda desde la distancia corta y, a la vez, puede generar una revolución.</li>
+<li><b style="color:#4E4878">Conectado a la fuente:</b> llega al origen y crea lo que aún no existe.</li>
+</ul>
+</div>
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Cualidades que le hacen brillar</h2>
+<ul class="ul">
+<li><b style="color:#726BA3">Empatía profunda</b> y una fuente inagotable de amor: el perfil más «divino».</li>
+<li><b style="color:#726BA3">Intuición:</b> un sexto sentido que lee las situaciones más allá de lo racional.</li>
+<li><b style="color:#726BA3">Creatividad intuitiva</b> para mejorar la vida de los demás.</li>
+<li><b style="color:#726BA3">La revolución de lo pequeño y cotidiano,</b> absolutamente necesaria.</li>
+<li><b style="color:#726BA3">No sabe odiar.</b> No le sale (otra cosa es la rabia puntual).</li>
+</ul>
+</div>
+</div>
+
+<!-- SUPERPODER -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">Su gran talento oculto</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">La compasión</h2>
+<p style="margin:0 0 18px;font-size:17px">Si Círculo la saca desde el fondo del alma, es <b style="color:#726BA3">imparable</b>. Para él es innato comprender la vida desde el amor: siente tal compasión que pone su amor y su vida a disposición de los demás. Su criptonita es el miedo, porque desactiva ese superpoder.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px">
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#726BA3">Un caso de libro: Nelson Mandela</div>Tras veintisiete años en prisión eligió la reconciliación en lugar del rencor. Usó el amor como arma y la palabra como fuerza, y sintió compasión incluso por quienes lo encarcelaron.</div>
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Lo contrario del amor es el miedo</div><span style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:23px;color:#4E4878">«El amor es nuestra naturaleza, el miedo nuestra creación».</span><br>Un mensaje de Mandela para toda la humanidad.</div>
+</div>
+<div class="tag" style="color:#726BA3;margin-bottom:10px">No seas un felpudo · cuatro trampas del Círculo no empoderado</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">1 · Baja autoestima</b><br>Pese a su poder, a menudo cree que vale poco y no se siente especial.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">2 · En deuda</b><br>Se siente siempre en deuda con el mundo; es más de dar que de recibir.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">3 · Malinterpretado</b><br>Actúa con buena intención y otros sospechan un beneficio oculto.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">4 · Adicto a complacer</b><br>Su generosidad se da por hecha y otros se aprovechan de ella.</div>
+</div>
+<p style="margin:16px 0 0;font-size:15px">Adam Grant (<i>Dar y recibir</i>) llama «felpudos» a quienes aceptan este rol. Sus dos frases favoritas: <b style="color:#726BA3">«Yo he venido al mundo a servir»</b> y <b style="color:#726BA3">«Es que me sabe mal»</b>.</p>
+</div>
+
+<!-- CLAVE DE DESARROLLO -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<div class="tag" style="color:#4E4878">La clave de su desarrollo</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Cumplir su misión sin renunciar a sí mismo</h2>
+<ul class="ul">
+<li>Aplicar el <b style="color:#4E4878">autocuidado en el día a día</b>, como la mascarilla de oxígeno del avión: primero uno, luego el de al lado.</li>
+<li>Antoni Bolinches: <b style="color:#4E4878">casarse con el otro sin divorciarse de uno mismo</b>. Vale para cualquier ámbito.</li>
+<li>Un <b style="color:#4E4878">egoísmo positivo</b>: al cuidarse y respetarse, atiende mucho mejor a los demás. Un Win-Win.</li>
+</ul>
+</div>
+<div class="card">
+<div class="tag" style="color:#4E4878">Para florecer necesita</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Sus dos tareas</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Reconocer su grandeza</b> y sentirse orgulloso, sin vanidad, de todo lo que entrega al mundo.</li>
+<li><b style="color:#4E4878">Amarse a sí mismo:</b> atender sus propias necesidades, por su bien y por el del mundo.</li>
+</ul>
+<p style="margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#B3D0D2"><b style="color:#4E4878">Talón de Aquiles:</b> la baja autoestima. Asume el dolor del prójimo como propio y hace suya la responsabilidad de aliviarlo.</p>
+</div>
+</div>
+
+<!-- SOMBRA -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">La sombra</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">El victimismo y el «pobre de mí»</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<div><b style="color:#726BA3">Cómo se pierde</b><br>Al imitar una conducta mental y alejarse de su intuición, se siente inferior. Sirve a los demás para hallar sentido y abandona el autocuidado. O vuela tanto que nunca concreta nada.</div>
+<div><b style="color:#726BA3">En qué se convierte</b><br>Se muestra desvalido y sufridor, y reclama compensación por todo lo dado. El amor deja de ser incondicional: se vuelve resentido y manipulador (James Redfield).</div>
+<div><b style="color:#4E4878">El antídoto: el corazón</b><br>Seguir lo que dicta su corazón, origen de su creatividad, y reinterpretar su <i>mindset</i> para materializar su talento altruista.</div>
+</div>
+<p style="margin:16px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:23px;color:#4E4878">«Los pájaros nacidos en jaula piensan que volar es una enfermedad». <span style="font-family:Inter,sans-serif;font-style:normal;font-size:14px;color:#4E4878">Alejandro Jodorowsky</span></p>
+</div>
+
+<!-- CÉLEBRES -->
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Círculos célebres</h2>
+<ul class="ul" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px">
+<li><b style="color:#726BA3">Charles Chaplin</b> · llevó la risa a una época de llanto con Charlot.</li>
+<li><b style="color:#726BA3">Gandhi</b> · la no violencia (<i>ahimsa</i>) y la marcha de la sal.</li>
+<li><b style="color:#726BA3">Martin Luther King</b> · un Círculo combativo movido por el amor: «Tengo un sueño».</li>
+<li><b style="color:#726BA3">Teresa de Calcuta</b> · «cosas pequeñas con gran amor».</li>
+<li><b style="color:#726BA3">Nelson Mandela</b> · la reconciliación como camino.</li>
+</ul>
+</div>
+
+<div class="mis"></div>
+<!-- PIE -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:1px solid #C6E0DB;font-size:13px;color:#4E4878"><span>Síntesis de Karina Caldas Senin. Autores y fuentes, al final de tu resultado.</span><span style="display:flex;align-items:center;gap:12px;font-size:14px;color:#726BA3;letter-spacing:.04em">karinacaldas.com</span></div>
+
+</div>
+
+
+</section><section data-p="rectangulo" hidden>
+
+
+<div style="width:100%;max-width:1080px;margin:0 auto;box-sizing:border-box;padding:64px 64px 56px;background:#F5F8F7;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#3B355A;display:flex;flex-direction:column;gap:32px">
+
+<!-- CABECERA -->
+<div class="hdr" style="display:flex;align-items:center;gap:36px;padding:36px 40px;border-radius:16px;background:#4E4878;">
+<svg width="150" height="110" viewBox="0 0 100 74" aria-hidden="true"><polyline points="14,30 14,8 86,8 86,66 14,66 14,48" fill="none" stroke="#726BA3" stroke-width="7" stroke-linejoin="round"></polyline></svg>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="tag" style="color:#726BA3">N.º 6 · Perfil de talento</div>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:76px;line-height:1;color:#3B355A">Rectángulo</h1>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:32px;color:#726BA3">Esfuerzo y constancia</div>
+<p style="margin:6px 0 0;font-size:18px;max-width:640px">Su talento está <b style="color:#726BA3">muy asentado en la tierra</b>. Su propósito es el trabajo pesado, sostenido con <b style="color:#726BA3">constancia y austeridad</b>. Tiene el don del pragmatismo: no se complica la vida y, con su labor, se la facilita a los demás.</p>
+</div>
+</div>
+
+<!-- ARQUETIPOS -->
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<h2 class="h2" style="color:#4E4878;width:100%;margin:0 0 4px">Dónde puede expresarse</h2>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el obrero</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el artesano</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el campesino</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el mecánico</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el pescador</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el transportista</span>
+<span class="pr">logística</span>
+<span class="pr">jardinería</span>
+<span class="pr">panadería</span>
+<span class="pr">mantenimiento</span>
+<p class="prn">Son ejemplos, no un límite. Importa menos el oficio que la manera en que lo vives: puedes llevar tu talento a casi cualquier trabajo.</p>
+</div>
+
+<!-- CAPACIDADES + CUALIDADES -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<h2 class="h2" style="color:#4E4878">Capacidades innatas</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">El valor del esfuerzo:</b> bien dirigido, es capaz de levantar una catedral. Sigue adelante cuando otros desfallecen.</li>
+<li><b style="color:#4E4878">La constancia:</b> no le reconocen por ideas geniales, pero perseverando llega más lejos. Es la tortuga que gana a la liebre.</li>
+<li><b style="color:#4E4878">Tareas repetitivas o minuciosas</b> sin cansarse, en trabajos que a la mayoría no motivan.</li>
+<li><b style="color:#4E4878">Sabe ser austero:</b> una gran ventaja en tiempos de crisis.</li>
+</ul>
+</div>
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Cualidades que le hacen brillar</h2>
+<ul class="ul">
+<li><b style="color:#726BA3">Pragmatismo:</b> ante un contratiempo, lo resuelve de forma práctica y sin estridencias.</li>
+<li><b style="color:#726BA3">Ideas claras</b> que no necesita imponer: le basta con ser dueño de su verdad.</li>
+<li><b style="color:#726BA3">Esencia bondadosa y noble,</b> aunque a veces su aspecto intimide.</li>
+<li><b style="color:#726BA3">Se adapta a cualquier circunstancia:</b> no se le caen los anillos.</li>
+<li><b style="color:#726BA3">Duerme tranquilo:</b> su mirada práctica le protege a menudo de la ansiedad.</li>
+</ul>
+</div>
+</div>
+
+<!-- SUPERPODER -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">Su superpoder</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">La felicidad de lo simple</h2>
+<p style="margin:0 0 18px;font-size:17px">Su grandeza es que <b style="color:#726BA3">no aspira a destacar</b>: es feliz con lo que tiene y con lo que hace. Está conforme con su tarea y no necesita ir más allá. Su espíritu austero y minimalista conecta con el <b>downshifting</b> o «reducción de marcha» que propone Tracey Smith, con dos claves:</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px">
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#726BA3">Dinero</div>Vivir con los ingresos que se tienen. Cuanto más gastamos, más horas de vida tenemos que trabajar para pagarlo; y lo mejor de la vida es gratis.</div>
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Tiempo</div>De poco sirve acumular si no hay tiempo para vivirlo. Ninguna moneda vale más que el tiempo compartido con quienes amamos.</div>
+</div>
+<p style="margin:0;padding:12px 18px;border-radius:12px;background:#fff;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:23px;color:#726BA3;text-align:center">«Necesito poco, y lo poco que necesito, lo necesito poco» · Francisco de Asís</p>
+</div>
+
+<!-- CLAVE DE DESARROLLO -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<div class="tag" style="color:#4E4878">La clave de su desarrollo</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Cruzar la frontera de la comodidad</h2>
+<ul class="ul">
+<li>En su <b style="color:#4E4878">zona de confort</b> despliega todo su pragmatismo; para crecer, necesita adentrarse en terreno desconocido.</li>
+<li>Al principio puede sentir <b style="color:#4E4878">miedo</b> y querer volver a su burbuja.</li>
+<li>Si se queda el tiempo suficiente, le sorprenderá <b style="color:#4E4878">todo lo que se estaba perdiendo</b>, como el protagonista de <i>El show de Truman</i>.</li>
+<li>Es normal no dar el salto de golpe: bastan <b style="color:#4E4878">pequeños pasos</b>.</li>
+</ul>
+</div>
+<div class="card">
+<div class="tag" style="color:#4E4878">Pequeñas acciones</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Para ampliar su mundo</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Leer</b> un libro de un autor o tema desconocido.</li>
+<li><b style="color:#4E4878">Aprender algo nuevo:</b> un instrumento, un idioma, algo que le atraiga y nunca pensó que fuera con él.</li>
+<li><b style="color:#4E4878">Frecuentar a personas</b> fuera de su círculo habitual.</li>
+</ul>
+<p style="margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#B3D0D2"><b style="color:#4E4878">En resumen:</b> si hace algo que nunca haría, sus líneas rígidas se abren a nuevos ámbitos que le enriquecen y traen magia a su vida.</p>
+</div>
+</div>
+
+<!-- SOMBRA -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">La sombra</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">La monotonía de la comodidad</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<div><b style="color:#726BA3">Riesgos</b><br>Quedar encerrado en un marco rígido donde solo existen el trabajo y las obligaciones, con mantras como «La vida es así», «Hay que trabajar» o «Esto es lo que hay».</div>
+<div><b style="color:#726BA3">Lo que se pierde</b><br>Puede desaprovechar su vida y apagar la luz de una persona creativa a su lado, arrastrándola a la resignación.</div>
+<div><b style="color:#4E4878">El remedio: mirar fuera</b><br>Darse cuenta de que hay vida más allá de sus cuatro paredes.</div>
+</div>
+</div>
+
+<!-- ALGUNOS RECTÁNGULOS -->
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Algunos Rectángulos</h2>
+<p style="margin:0 0 14px">Por su austeridad y discreción rara vez son célebres, pero su excelencia deja huella:</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px">
+<ul class="ul"><li><b style="color:#726BA3">Los artesanos del Taj Mahal</b> · más de veinte mil albañiles, canteros, calígrafos y carpinteros levantaron, con constancia y amor por el trabajo bien hecho, uno de los edificios más bellos del mundo.</li></ul>
+<ul class="ul"><li><b style="color:#726BA3">Elzeard Bouffier</b> · el pastor de <i>El hombre que plantaba árboles</i> (Jean Giono), que convirtió un valle desierto en un bosque, bellota a bellota.</li></ul>
+</div>
+</div>
+
+<div class="mis"></div>
+<!-- PIE -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:1px solid #C6E0DB;font-size:13px;color:#4E4878"><span>Síntesis de Karina Caldas Senin. Autores y fuentes, al final de tu resultado.</span><span style="display:flex;align-items:center;gap:12px;font-size:14px;color:#726BA3;letter-spacing:.04em">karinacaldas.com</span></div>
+
+</div>
+
+
+</section><section data-p="pentagono" hidden>
+
+
+<div style="width:100%;max-width:1080px;margin:0 auto;box-sizing:border-box;padding:64px 64px 56px;background:#F5F8F7;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#3B355A;display:flex;flex-direction:column;gap:32px">
+
+<!-- CABECERA -->
+<div class="hdr" style="display:flex;align-items:center;gap:36px;padding:36px 40px;border-radius:16px;background:#4E4878;">
+<svg width="150" height="144" viewBox="0 0 100 96" aria-hidden="true" style="flex-shrink:0"><path d="M50 6 L93 37 L76 88 L24 88 L7 37 Z" fill="none" stroke="#726BA3" stroke-width="7" stroke-linejoin="round"></path></svg>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="tag" style="color:#726BA3">N.º 7 · Perfil de talento</div>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:76px;line-height:1;color:#3B355A">Pentágono</h1>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:32px;color:#726BA3">Cuidar y sanar</div>
+<p style="margin:6px 0 0;font-size:18px;max-width:660px">Su propósito es <b style="color:#726BA3">curar a los demás o mejorar su vida</b> a través de avances técnicos y científicos. Los pitagóricos, en el siglo VI a. C., eligieron el pentágono como símbolo de la salud.</p>
+</div>
+</div>
+
+<!-- ARQUETIPOS -->
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<h2 class="h2" style="color:#4E4878;width:100%;margin:0 0 4px">Dónde puede expresarse</h2>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el médico</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el terapeuta</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el sanador</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el científico</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el inventor</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el investigador</span>
+<span class="pr">ingeniería</span>
+<span class="pr">tecnología</span>
+<span class="pr">farmacia</span>
+<span class="pr">medio ambiente</span>
+<p class="prn">Son ejemplos, no un límite. Importa menos el oficio que la manera en que lo vives: puedes llevar tu talento a casi cualquier trabajo.</p>
+</div>
+
+<!-- CAPACIDADES + CUALIDADES -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<h2 class="h2" style="color:#4E4878">Capacidades innatas</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Compasión</b> hacia los demás y sus dificultades: le hace proactivo y siempre busca nuevas soluciones.</li>
+<li><b style="color:#4E4878">Espíritu visionario:</b> no se conforma con lo que ya se sabe y quiere ir más allá, aunque le tachen de loco.</li>
+<li><b style="color:#4E4878">Equilibrio dinámico entre corazón y mente:</b> une lo racional y lo intuitivo, abierto a nuevos paradigmas.</li>
+<li><b style="color:#4E4878">Detecta problemas</b> y sus causas con facilidad, y razona hasta dar con ideas ingeniosas.</li>
+</ul>
+</div>
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Cualidades que le hacen brillar</h2>
+<ul class="ul">
+<li><b style="color:#726BA3">Vocación:</b> no es un capricho, es un propósito que lleva en el ADN.</li>
+<li><b style="color:#726BA3">Faro de compasión:</b> cuida y mima para mejorar la calidad de vida de la gente.</li>
+<li><b style="color:#726BA3">Empatía, voluntad y curiosidad</b> insaciables.</li>
+<li><b style="color:#726BA3">Argumenta con eficacia</b> sin cerrar la mente a nuevas posibilidades.</li>
+<li><b style="color:#726BA3">Mirada de arqueólogo:</b> ve una historia nueva donde otros solo ven piedras.</li>
+</ul>
+</div>
+</div>
+
+<!-- SUPERPODER -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">Su superpoder</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">Hacer visible lo que ya existe</h2>
+<p style="margin:0 0 18px;font-size:17px">El átomo y los agujeros negros siempre estuvieron ahí; faltaba quien pudiera verlos. Leonardo y Einstein <b style="color:#726BA3">intuían en el corazón</b> lo que su época aún no podía demostrar. Como decía Julio Verne, lo que un ser humano imagina, otro puede hacerlo realidad.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px">
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#726BA3">El corazón intuye</div>Una corazonada le indica la dirección: siente que algo es posible antes de poder probarlo.</div>
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">La mente recorre el camino</div>Su conocimiento racional le permite hacer el resto: investigar, comprobar y hacerlo posible.</div>
+</div>
+<div class="tag" style="color:#726BA3;margin-bottom:10px">Su fuego</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">1 · Entrega plena</b><br>Se da sin horarios ni límites cuando algo le apasiona.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">2 · Ignición</b><br>La actividad se vuelve el centro de su universo.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">3 · Ejemplos</b><br>Los sanitarios en la COVID-19 o Ramón y Cajal y su pasión investigadora.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">4 · Plenitud</b><br>Solo se le entiende desde la pasión: ahí se siente realizado.</div>
+</div>
+</div>
+
+<!-- CLAVE DE DESARROLLO -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<div class="tag" style="color:#4E4878">La clave de su desarrollo</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Corazón y mente a partes iguales</h2>
+<ul class="ul">
+<li>La <b style="color:#4E4878">mente pregunta</b> qué hay detrás de lo evidente; el <b style="color:#4E4878">corazón crea opciones</b> para llegar al cielo.</li>
+<li>Necesita <b style="color:#4E4878">innovar y romper moldes</b>: su propósito es romper las reglas.</li>
+<li>Su talento se hereda a menudo, pero <b style="color:#4E4878">desde la admiración</b>, nunca por imposición. No puede obligar a otros a ser como él.</li>
+<li>Equilibrado, tiene la inteligencia emocional para resolver sus próximos retos.</li>
+</ul>
+</div>
+<div class="card">
+<div class="tag" style="color:#4E4878">Para florecer necesita</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Sus tres nutrientes</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Cierto orden:</b> armonizar su pasión con hábitos saludables en el día a día.</li>
+<li><b style="color:#4E4878">Una persona pragmática</b> a su lado que le recuerde tener los pies en la tierra.</li>
+<li><b style="color:#4E4878">Retos que investigar:</b> preguntas abiertas donde aún falta mucho por descubrir.</li>
+</ul>
+<p style="margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#B3D0D2"><b style="color:#4E4878">Talón de Aquiles:</b> cuando entra en ignición, se olvida de comer y de descansar.</p>
+</div>
+</div>
+
+<!-- SOMBRA -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">La sombra</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">Desatención de la vida</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<div><b style="color:#726BA3">Riesgos</b><br>La trampa de la intelectualidad le vuelve rígido y arrogante; la pasión desbordada, caótico y obsesivo. Puede volverse prepotente, déspota y autoritario.</div>
+<div><b style="color:#726BA3">Lo que se pierde</b><br>El desorden le aleja de sus seres queridos y la soberbia le cierra puertas: se aleja de su propósito, facilitar la vida a los demás.</div>
+<div><b style="color:#4E4878">El remedio: equilibrio</b><br>Orden, hábitos que cuiden el cuerpo y alguien con los pies en la tierra que le devuelva a la vida cotidiana.</div>
+</div>
+</div>
+
+<!-- CÉLEBRES -->
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Pentágonos célebres</h2>
+<ul class="ul" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px">
+<li><b style="color:#726BA3">Leonardo da Vinci</b> · artista e inventor que anticipó el helicóptero y el submarino.</li>
+<li><b style="color:#726BA3">Marie Curie</b> · dos Nobel (física y química); pionera de la radiología.</li>
+<li><b style="color:#726BA3">Nikola Tesla</b> · genio incomprendido; se adelantó a la radio y al control remoto.</li>
+<li><b style="color:#726BA3">Albert Einstein</b> · la relatividad, ideada desde una oficina de patentes.</li>
+<li><b style="color:#726BA3">Santiago Ramón y Cajal</b> · médico y científico apasionado por investigar.</li>
+</ul>
+</div>
+
+<div class="mis"></div>
+<!-- PIE -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:1px solid #C6E0DB;font-size:13px;color:#4E4878"><span>Síntesis de Karina Caldas Senin. Autores y fuentes, al final de tu resultado.</span><span style="display:flex;align-items:center;gap:12px;font-size:14px;color:#726BA3;letter-spacing:.04em">karinacaldas.com</span></div>
+
+</div>
+
+
+</section><section data-p="rombo" hidden>
+
+
+<div style="width:100%;max-width:1080px;margin:0 auto;box-sizing:border-box;padding:64px 64px 56px;background:#F5F8F7;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#3B355A;display:flex;flex-direction:column;gap:32px">
+
+<!-- CABECERA -->
+<div class="hdr" style="display:flex;align-items:center;gap:40px;padding:36px 44px;border-radius:16px;background:#4E4878;">
+<svg width="120" height="168" viewBox="0 0 100 140" aria-hidden="true" style="flex:none"><path d="M78 80 L88 68 L50 10 L12 68 L50 128 L60 114" fill="none" stroke="#726BA3" stroke-width="9" stroke-linecap="round" stroke-linejoin="miter"></path></svg>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="tag" style="color:#726BA3">N.º 8 · Perfil de talento</div>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:76px;line-height:1;color:#3B355A">Rombo</h1>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:32px;color:#726BA3">Abrazar lo trascendente</div>
+<p style="margin:6px 0 0;font-size:18px;max-width:680px">Su figura une dos triángulos, uno hacia arriba y otro hacia abajo: <b style="color:#726BA3">lo que es arriba, es abajo</b>. Cielo e infierno, vida y muerte. Su propósito es <b style="color:#726BA3">conectar esos extremos</b> y ayudar a los demás a comprender ese tránsito. Todo su potencial reside en el corazón, no en la mente.</p>
+</div>
+</div>
+
+<!-- ARQUETIPOS -->
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<h2 class="h2" style="color:#4E4878;width:100%;margin:0 0 4px">Dónde puede expresarse</h2>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">quien acompaña el último viaje</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el místico</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el médium y el vidente</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el artista de lo oculto</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el terapeuta de paliativos</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el barquero entre dos orillas</span>
+<span class="pr">acompañamiento al duelo</span>
+<span class="pr">arteterapia</span>
+<span class="pr">terapias transpersonales</span>
+<p class="prn">Son ejemplos, no un límite. Importa menos el oficio que la manera en que lo vives: puedes llevar tu talento a casi cualquier trabajo.</p>
+</div>
+
+<!-- CAPACIDADES + CUALIDADES -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<h2 class="h2" style="color:#4E4878">Capacidades innatas</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Compasión poderosa</b> para acompañar allí donde reinan el dolor, el miedo o la incertidumbre.</li>
+<li><b style="color:#4E4878">Conoce los rincones oscuros</b> del alma humana y alumbra zonas que otros no se atreven a mirar.</li>
+<li><b style="color:#4E4878">Percibe más allá de lo visible:</b> su «ancho de banda» es mucho más sensible.</li>
+<li><b style="color:#4E4878">Encuentra belleza</b> donde otros no la ven.</li>
+</ul>
+</div>
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Cualidades que le hacen brillar</h2>
+<ul class="ul">
+<li><b style="color:#726BA3">Mira de frente las emociones</b> que otros evitan (rabia, ira, odio) sin miedo ni rechazo.</li>
+<li><b style="color:#726BA3">Extremadamente creativo y sensible:</b> lo siente todo a un nivel muy profundo.</li>
+<li><b style="color:#726BA3">Comprende que la vida es un ciclo</b> y que el último viaje pide más amor que nunca.</li>
+<li><b style="color:#726BA3">Intuición:</b> el hilo conductor de todo su fluir vital.</li>
+<li><b style="color:#726BA3">Un amor silencioso,</b> profundo y compasivo.</li>
+</ul>
+</div>
+</div>
+
+<!-- SUPERPODER -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">Su superpoder</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">La compasión que no huye</h2>
+<p style="margin:0 0 18px;font-size:17px">Sabe acompañar en los momentos de dolor que el resto de las personas suele rehuir, desde el grado más alto de amor: <b>la compasión</b>. Su influencia es infinita porque <b style="color:#726BA3">la mente le aporta conocimiento y el corazón, trascendencia</b>. Y como seguramente se sintió incomprendido, entiende las situaciones más difíciles y ayuda a superarlas.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px">
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Un niño distinto</div>Desde muy pequeño capta lo que pasa desapercibido. Guarda sus percepciones para no ser el raro del grupo y, sin saberlo, reprime su talento: libra una batalla entre lo que siente y lo que le dicen que no puede ser.</div>
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Rombo en estado puro</div>Quien, en un centro de mayores, se queda una o dos horas junto a la persona que acaba de fallecer, hablándole y cuidándola. O la enfermera que, al reconocerse Rombo, eligió los cuidados paliativos.</div>
+</div>
+<div class="tag" style="color:#726BA3;margin-bottom:10px">Dónde despliega su don</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">1 · Arte</b><br>Estéticas poco usuales que, llevadas a lo popular, se vuelven obras maestras.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">2 · Mente</b><br>Psicología y psiquiatría: se adentra en los laberintos de la mente.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">3 · Desintoxicación</b><br>Conoce la atracción por los excesos y ayuda a otros a dejarlos.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">4 · Salud</b><br>Forenses brillantes y enfermería de cuidados paliativos.</div>
+</div>
+</div>
+
+<!-- CLAVE DE DESARROLLO -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<div class="tag" style="color:#4E4878">La clave de su desarrollo</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Desde el corazón, no desde la mente</h2>
+<ul class="ul">
+<li>Todo su potencial reside en el <b style="color:#4E4878">corazón</b>: desde ahí su don se ordena.</li>
+<li>Comprender que sus habilidades son <b style="color:#4E4878">extraordinarias</b> e importantes para los demás.</li>
+<li>Vivir su atracción por lo oscuro <b style="color:#4E4878">con sana naturalidad</b>.</li>
+<li>Su misión: <b style="color:#4E4878">proyectar su don a la humanidad</b>, en vez de encerrarse en su cripta.</li>
+</ul>
+</div>
+<div class="card">
+<div class="tag" style="color:#4E4878">Para florecer necesita</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Sus tres nutrientes</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Libertad</b> para escuchar a su corazón, percibir y crear.</li>
+<li><b style="color:#4E4878">Confianza</b> para aceptar su don y entregarlo al mundo.</li>
+<li><b style="color:#4E4878">Autoestima:</b> no sentirse raro ni pensar que está loco.</li>
+</ul>
+<p style="margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#B3D0D2"><b style="color:#4E4878">Talón de Aquiles:</b> la superstición. Si todo es mal de ojo, envidias o conjuros, sitúa el poder fuera de sí y se desempodera.</p>
+</div>
+</div>
+
+<!-- SOMBRA -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">La sombra</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">Dificultad para encajar</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<div><b style="color:#726BA3">Riesgos</b><br>Se aísla antes de ser rechazado y se vuelve muy mental. Puede sentir que algo en su cabeza no funciona porque le atrae lo trascendente.</div>
+<div><b style="color:#726BA3">Lo que se pierde</b><br>Si lucha contra sus pensamientos oscuros en vez de comprenderlos, se pierde en su mente y deja de compartir lo que percibe.</div>
+<div><b style="color:#4E4878">El remedio: aceptación</b><br>«Lo que aceptas te transforma; lo que niegas te somete» (C. G. Jung). Su esencia es trascender la muerte con valentía, creatividad y amor.</div>
+</div>
+</div>
+
+<!-- CÉLEBRES -->
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Rombos célebres</h2>
+<ul class="ul" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 40px">
+<li><b style="color:#726BA3">Bela Lugosi</b> · el eterno Drácula; fue enterrado vestido de vampiro.</li>
+<li><b style="color:#726BA3">Elisabeth Kübler-Ross</b> · acompañó a moribundos y definió las cinco etapas del duelo.</li>
+<li><b style="color:#726BA3">Madame Blavatsky</b> · pionera del ocultismo y fundadora de la Sociedad Teosófica.</li>
+<li><b style="color:#726BA3">Stephen King</b> · acerca a todos los públicos los parajes más oscuros del alma.</li>
+</ul>
+</div>
+
+<div class="mis"></div>
+<!-- PIE -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:1px solid #C6E0DB;font-size:13px;color:#4E4878"><span>Síntesis de Karina Caldas Senin. Autores y fuentes, al final de tu resultado.</span><span style="display:flex;align-items:center;gap:12px;font-size:14px;color:#726BA3;letter-spacing:.04em">karinacaldas.com</span></div>
+
+</div>
+
+
+</section><section data-p="estrella" hidden>
+
+
+<div style="width:100%;max-width:1080px;margin:0 auto;box-sizing:border-box;padding:64px 64px 56px;background:#F5F8F7;font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.65;color:#3B355A;display:flex;flex-direction:column;gap:32px">
+
+<!-- CABECERA -->
+<div class="hdr" style="display:flex;align-items:center;gap:36px;padding:36px 40px;border-radius:16px;background:#4E4878;">
+<svg width="150" height="150" viewBox="0 0 100 100" aria-hidden="true" style="flex:none"><path d="M50 6 L61.17 36.63 L93.75 37.79 L68.07 57.87 L77.04 89.21 L50 71 L22.96 89.21 L31.93 57.87 L6.25 37.79 L38.83 36.63 Z" fill="none" stroke="#726BA3" stroke-width="5.5" stroke-linejoin="round"></path></svg>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div class="tag" style="color:#726BA3">N.º 9 · Perfil de talento</div>
+<h1 style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:76px;line-height:1;color:#3B355A">Estrella</h1>
+<div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:32px;color:#726BA3">Talento superlativo</div>
+<p style="margin:6px 0 0;font-size:18px;max-width:660px">Su propósito es <b style="color:#726BA3">brillar con luz propia</b>, y su misión, dejar huella y llegar a ser un referente universal. Para los hebreos, la estrella de cinco puntas era el Sello de Salomón, símbolo de la verdad; en la antigua Grecia se llamaba <i>pentalpha</i>: cinco ases que expresan la excelencia.</p>
+</div>
+</div>
+
+<!-- ARQUETIPOS -->
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+<h2 class="h2" style="color:#4E4878;width:100%;margin:0 0 4px">Dónde puede expresarse</h2>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el talento innato</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el niño prodigio</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el faro de ilusión</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el líder</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el referente</span>
+<span style="padding:8px 18px;border-radius:999px;background:#C6E0DB;color:#3B355A;font-weight:700">el modelo para otros</span>
+<span class="pr">cualquier campo: lo define la excelencia, no la profesión</span>
+<p class="prn">Importa menos el oficio que la manera en que lo vives: puedes llevar tu talento a casi cualquier trabajo.</p>
+</div>
+
+<!-- CAPACIDADES + CUALIDADES -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<h2 class="h2" style="color:#4E4878">Capacidades innatas</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Su talento fluye:</b> en apariencia nada le cuesta. Da la impresión, y así es, de haber nacido para eso.</li>
+<li><b style="color:#4E4878">Lo muestra desde niño:</b> no necesita buscar su don; su propósito aparece de forma natural y muy temprano.</li>
+<li><b style="color:#4E4878">Irradia luz:</b> disipa las sombras del ánimo de quienes le rodean. Es un faro de ilusión.</li>
+<li><b style="color:#4E4878">Hace mejores a los demás:</b> en grupo, su talento despierta las capacidades de todos hacia un fin común.</li>
+</ul>
+</div>
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Cualidades que le hacen brillar</h2>
+<ul class="ul">
+<li><b style="color:#726BA3">Entrega absoluta</b> a lo que le apasiona: horas y horas en busca de la perfección.</li>
+<li><b style="color:#726BA3">Un deseo inquebrantable</b> de triunfar en lo suyo.</li>
+<li><b style="color:#726BA3">Resiliencia:</b> atraviesa fracasos y frustraciones sin perder de vista su talento.</li>
+<li><b style="color:#726BA3">Ante la multitud</b> se mueve como pez en el agua.</li>
+<li><b style="color:#726BA3">Generosidad:</b> suele repartir su prosperidad sin ponerse a contar.</li>
+<li><b style="color:#726BA3">Ilusiona a los demás</b> con aquello que ama.</li>
+</ul>
+</div>
+</div>
+
+<!-- SUPERPODER -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">Su superpoder</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">Encenderse, digan lo que digan</h2>
+<p style="margin:0 0 18px;font-size:17px">En sus comienzos, muchas Estrellas se cruzan con personas que intentan convencerlas de que no sirven. Su clave está en <b style="color:#726BA3">seguir brillando al otro lado del miedo</b>, hasta que su luz es tan clara que ya nadie se atreve a negarla.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px">
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">Los personajes castradores</div>A los dieciséis años, Iker Casillas ganó un campeonato con la Selección juvenil. Su maestra hizo aplaudir a la clase y luego cortó el aplauso: «esto no da de comer».</div>
+<div style="background:#fff;border-radius:16px;padding:16px 20px;"><div class="h3" style="color:#4E4878">La luz que se abre paso</div>Para llegar al éxito, la mayoría superó muchos fracasos, pero nunca perdió de vista su talento. Como dijo Jack Canfield: «Todo lo que deseas se encuentra al otro lado del miedo».</div>
+</div>
+<div class="tag" style="color:#726BA3;margin-bottom:10px">Luces que otros no supieron ver</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">Isaac Newton</b><br>Expulsado de la escuela: según la nota a sus padres, solo valdría para una granja.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">Fred Astaire</b><br>En una de sus primeras pruebas: «No sabe cantar… quizá pueda bailar».</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">Steven Spielberg</b><br>Rechazado tres veces por la escuela de cine de la Universidad del Sur de California.</div>
+<div style="background:#fff;border-radius:16px;padding:14px 16px;"><b style="color:#726BA3">Oprah Winfrey</b><br>Despedida de su primer empleo en televisión: su imagen «no era adecuada».</div>
+</div>
+</div>
+
+<!-- CLAVE DE DESARROLLO -->
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px">
+<div class="card">
+<div class="tag" style="color:#4E4878">La clave de su desarrollo</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Brillar con mirada crítica</h2>
+<ul class="ul">
+<li>Su luz es tan evidente que todos ven en ella una oportunidad: su gran reto es <b style="color:#4E4878">detectar a los «buitres» y alejarse</b>.</li>
+<li>Protegerse de los <b style="color:#4E4878">aduladores</b> que quieren vivir a su costa.</li>
+<li><b style="color:#4E4878">Centrarse en su talento</b> y dejarlo fluir: no se puede contener.</li>
+<li>No perder de vista el <b style="color:#4E4878">orden de la vida cotidiana</b>; a menudo es mal estudiante porque su motor vital está en otro lugar.</li>
+</ul>
+</div>
+<div class="card">
+<div class="tag" style="color:#4E4878">Para florecer necesita</div>
+<h2 class="h2" style="color:#4E4878;margin-top:4px">Sus tres nutrientes</h2>
+<ul class="ul">
+<li><b style="color:#4E4878">Ser querido por quien es,</b> y no por lo que genera su talento.</li>
+<li><b style="color:#4E4878">Un refugio íntimo:</b> el abrazo de los padres, la pareja o los amigos de toda la vida.</li>
+<li><b style="color:#4E4878">Educación emocional</b> para sostener la exigencia y la idolatría.</li>
+</ul>
+<p style="margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#B3D0D2"><b style="color:#4E4878">Talón de Aquiles:</b> el endiosamiento, padre de todos los excesos.</p>
+</div>
+</div>
+
+<!-- SOMBRA -->
+<div class="card" style="background:#E0EEEB">
+<div class="tag" style="color:#726BA3">La sombra</div>
+<h2 class="h2" style="color:#726BA3;margin-top:4px">Ser Estrella o acabar estrellado</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px">
+<div><b style="color:#726BA3">Riesgos</b><br>Éxito y abundancia muy rápidos, idolatría y presión constante. Deja la infancia atrás demasiado pronto y quema etapas. Brilla ante miles de personas y en la intimidad es tímido.</div>
+<div><b style="color:#726BA3">Lo que se pierde</b><br>La perspectiva. Puede volverse egocéntrico y entrar en un bucle de autodestrucción y paranoia que lleva a la soledad y a una rápida decadencia.</div>
+<div><b style="color:#4E4878">El remedio: ser humano</b><br>Estrella no ha nacido para ser un dios ni un demonio. Es una persona más que, por su talento, ocupa un lugar destacado en el firmamento.</div>
+</div>
+</div>
+
+<!-- CÉLEBRES -->
+<div class="card">
+<h2 class="h2" style="color:#726BA3">Estrellas célebres</h2>
+<ul class="ul" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 32px">
+<li><b style="color:#726BA3">Mozart</b> · tocaba minuetos a los cuatro años y componía a los cinco.</li>
+<li><b style="color:#726BA3">Marilyn vos Savant</b> · récord Guinness de cociente intelectual; para ella, saber relacionarse importa más que ser inteligente.</li>
+<li><b style="color:#726BA3">Freddie Mercury</b> · superó la incomprensión paterna y se abrió paso entre una constelación de estrellas.</li>
+<li><b style="color:#726BA3">Bobby Fischer</b> · prodigio del ajedrez, gran maestro siendo adolescente.</li>
+<li><b style="color:#726BA3">Michael Jackson y Leo Messi</b> · entrega absoluta a su pasión desde niños.</li>
+</ul>
+</div>
+
+<div class="mis"></div>
+<!-- PIE -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:18px;border-top:1px solid #C6E0DB;font-size:13px;color:#4E4878"><span>Síntesis de Karina Caldas Senin. Autores y fuentes, al final de tu resultado.</span><span style="display:flex;align-items:center;gap:12px;font-size:14px;color:#726BA3;letter-spacing:.04em">karinacaldas.com</span></div>
+
+</div>
+
+
+</section>
+</div>
+<footer class="firmaweb" id="share" hidden><span>Karina Caldas Senin</span><i aria-hidden="true"></i><a href="https://karinacaldas.com" target="_blank" rel="noopener">karinacaldas.com</a></footer>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<div class="nav" id="nav" hidden><div class="in"><button class="btn" id="back">Atrás</button><button class="btn main" id="next">Siguiente</button></div></div>
+
+
+
+<div id="imp" aria-hidden="true"></div>
+<script>
+
+const LOGO='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACPCAYAAAB9NdDOAAAyeklEQVR4Xu2dCXxV1bX/11p7n3uTkDCjKIgTWudi1Q72tbbVVlt91dqCMjuCQAIkAbU+3z+mrVUfhDlBcGCMtGCtw7M+29fBtvZ1HqzWWuc6YBlEQqZ7z95r/T/r3ARCTHJvBiKa+235EMM9w93nd/Zee+211kbI0qtcP+e7lcx8rK83ExbfM+7tXr34QQgdhPd0EFBGZTM35/f0jRRP3zzCM18S2Nj5EEvO7enzvx/JCrAVZeeU2XlFJ5Q3BvhUSVH1N4suWBrvqQcrNvnvBvFwzw6I4DPFxZtze+rc71eyAmzF7g8deRoCXocIRxuyN8WOHnx1Tzzc4rEVuQbhYkQEANE/3BPnfb+TFWAryASfJMKhybBRNUJk6abrZ6w7sbsPWoYNOYbQnOrZN51KqK5ul6qxT5MVYGsBBnY0RL0UADOrIEd4NF/trkrIxD4mAIfrOQEQWGDXrl2DEt097/udrABbMHbsZiMso1O/wkYW3sHaYxFeO2/mmuHdediEeL4xBlPDL4II/GvLlnHN3WGfxfbZb94GgwbtIoR+Q0QiG41E4Jfs3ReNjY1ihq8AwMp07SUAOOe69ScHMRPP3518pnzdlY3Tpq0a6r37hKoukjYAEGH25dd2SNegfYnDDnvTA5jX9DsbE4uRMc8L4h+NsSAIE+dfdXdBuvaYV1g9LxYEv0HB/6stCL6nPWeeyfuIIXO4NM07JDUJ6fM+wKwAW1FeXs6C8obOVNUMJMSRILLJew9kzJncL35+RwIsLdx8NArMR4Q8EQ4Cm/MlMPGVRDAJAE2qZ1WiYfitdGLuC2R7wFYIy8s6VAp7YO/ORG78FbN72dogDoxXjx071rQnDIHkOWTtMO8dqNiSYYP+fYkIjGd2+w4T0N+3+EXfJSvAVnj2r3r2XjsrRBrFHHfM/Kjo7JXoMyOHXvRv7QpQ/GkpC6+F1oQBEVvY2joBYU+CL/Zd2e0jK8DWPSDwSwi4TXVExsQhwE8yyBrnkg2BDXKAzLU6W259XNk5P1VD8ViMhtd3n3U/UWoHSCbZxgf7HFkBtiIP6l8TgX/qJBWj/9Fnzt4W/4uI/EJ7N0P0+cOGhmNaH1d7xGtxQhqUmmC0j9qXIpz0wtv7nNraICvAVty+cuYuz+GTTUIBg3Tqb4Y0DmHgNd47Z21wiDV8TevjggITI8RYJqIS7504n50FZ90wbWMJH3TehbpqISDHesSz4lz7uIh/NjWRpUtKZ248suXRCawfAkRNPsSOEaDQoPR5J3RWgO2wO1n/awF40hgDxtjAWnOB9ozM/JDOkAMbDAeE61oebn0eIlLatV0iAjT4xtuNL+9Mo9M+QXYIboPVq6eH4v16daXo7JfZf6asbE0OAG8IfWK3ihCJLim6ZsPI5sNtrPEdFv+OWo3p0E/07z+4Y2Oxj5AVYDuQwKPM/CfRaQjRibXb4ucuqpz6D0T6vk5GCOmEWA6ObT48VkN7xPua9PqLpjYNb731dlaAWRuwfSrunLINWB7QQdWYwHj0uhYM7ML1zL5Ol0oY8Tpd59Xfl6+7IuFFtmKad1qHYEB8ZcuW8rCDy/cZsj1gB3Ciocr58AXts6yhs2fNuvtwZ3f/Stj/TA+LGXt8fpA3MXUKFAJ8NZ0bJvokUHYC0kRWgK2YNm1VcP3M+06eV7jxCsrJmy2CSQ0iRaTRccz51PLlcxICuJGZo6VdBBo3Y0bVoKh3NPBHSQX8dYhoaEOWiKwAW1BcWP3RgTkDN3uU3xEFa2wQlCHCSd6HQGQCg6SBqcix4CFm/9uoNyP6eJ4UfFl/TvrE7zy73ZiNtMqYrACbKJ6+9qMGaQsRXYIEuTqZ0C7OmEBdMaAiZObPz599/+jFi8c1ION6XfSI4voCnKkJRsOGvfYGAj6jn8+SGVkBAkBR0dI4xYJbrbGjwjChXpZG58LNLgxvCV1ig4j8RScXsVjuQOfqL9NjvOfvM7u/6s8GzUclmRhXXl7uhPBn2R4wc7IC1MkEDj0FRD6tiUjGBmqYPF7w9PMTF1VNKl9cOXkKMnyJObyR2b9trL1Ebb4lqydvFZA1qegXBAPm2pkzV+R75h97l2zIijAzsgKMZg8yhsjsXcdFwZ+VP1G+N15vQeWENysqp9zBzp0PgrsDyf2cHhb4gWu9c8+pSwYRPpaDAz+Ty/QXRPM8Ubthg1lakBVgJEAcnIqCxigQNXTujbZUsqBywu+RZXIQ2GdFBG9fedEuJr5TI5wpMvxk5u0rJ+5i9n/MpnxkRlaA0VTW71CvSnOTEVHQXvNFveHyyX9DxOjzHhs3eeY/6s9E9IV5M9adx8APM/v2Vzqak0OyZAWoJBmeE2GnEiRjwRg6LlNtLFt27b88hEtUU0SBEWOKXOifEuHtbdmB+jlBOWTz5s3Zlz/rB0zhwOiQ+rouk2nwgXg595yysox9KbtqeIv3/ieayGTQfN4YOgkEf2XbcMdEAQ7Chz7zDGSNxKwAU6xcOXGXMfRD9fk57wAJzxrz1uh2cz9as27dlY1Mcgd7X0fW5hpDVwLynzWQoTXR8onI4D1bd/XPtJf9IJMdBprgZPIh78KETkSMsTnW0typUzUEKzMWL5v0IxZXnfo0ns/eazJ6TaoY0T5SqZk0GDHvkMzO/MEmK8AmksHuJwX41zqZdS6p4VYXDM0zUzJ9/DopCSl+azJMvmhNkCeA5wFwbdtZciYHrXS74NEHgawAm1i+fE6Nc+4OER+FSQlKnILgWyVF68/O9EEvWzbunyhwMwg3kKEPMfPwtia8xhhiwHclNvVFsgJswcBDX35cvKy3Nq5R0BoBM8yArSwprD4hU3Hkb/vHA867TYGNo8bot3mcRlQjntmZIf6DSlaALdDSHN6FZd65PwVBPBqKkewYg7SptGjDSZmIoHxLedKHcnMYJp+y+xZX9oMlEveHB+dLxu6eDypZAbZi8aor3vDOzWTmV6JZsUvorHiMoeDBeYXfOS8TIeg6MaAvFuGdht7tzdHeldAMJ4xldL4PMtnAyHYomb3hXBK7BREHaSiW1SAFgZ2e/S17krWrNHEpnTDmzlp3XWBjy9hz0NoWTIV4+ee9Db+wdOmVr6Q71weVrADbB0tnrb8Mya5GpALvk0BkNf4vFIaN9XV1N1fee82bHQmjrKyMancet4CMLeGmgkUtifJDBJ4GhO8A8O8axb8TZ3UBBaMchHERkoDIhUl5IQb8rK4zf9CEmBVgGkoKN14WGLtIAA+PbEJEiCYp3j/FEH6zYvnk+zs6RXFxRS6Fh91mjJ2jIlY/oAqP0Gg0dRTwqjknzie1R0ydX38XfYaiWoLJRIPGvj6H4n/CwPfvSTb8IpMe+P1AVoAZML9ww6eA7J1E5iQVYXOkNIDUC+NGFqlYVDn+H+2dqnjs5lw8xC20hmZqfokIbwOAVwDxJYPmOSf+DfZ+J2pek55VkC3hAAB7NACfKgAnWxuMjgVxTCYb61j8r1nkrhB3Pqg5Khl8hYOWrAAzZO7c6mMCj7cK4Dh1r6hdqF4Wa2PgvXtTxC8MPK5tb5hUl8uQ/OAb1toSce7uBZWT9qus0BFz5qwZaHygxTHPN2gujsfzBieSDTqZeSj0fOuylZN/l+HXOOjICrATRCLql3M5Gr7ekD1RZ7NaeFJtwyZ+C0KV9bzjgaqqwtrWpy4r+6mt3f7GTBPEbhL2Dztbe+Pixdd2qkhRyXX3nU4GrgGCK2KxvLxk2LCdvbu9Nqxf/n4clrMC7ALzZ913uEe+1pC9hohG6rCsRloUzq9Wm8j/gk8uzdv20g/VL9j6EsUzqs8JYkEVgOhwes3CZROe6uxtzC/a+FkhM8+g/ZI+RO/dOqiru2lBmonRwUZWgN3g+hmbTmQr01n4KgQoSE0wjCYvgXONOn/4OQMut6H/Seuhueia1SNz8vrfCCKfYnDfzB/8wgPqCO/M7WgyVZwHzxCk/2dtbBB793+ek1doCZHOnOe9JCvAblJctO4cC7FNgHCYzmwdu7dI5M9AmCC0gaAMc8lwDxi83yfpsaWrxu/n85s/e9O5gDienfv9nrD/+tWrv1zf0S0VFf0gHqN3xkjoRovQKBuYEd65L5ExR+vsOfTJP4ahn7rszilPd/Or9QpZAXaDkmvWHY9x+wNj7bEi3rPgJgjDO/K54aWtAOFhuwZhcvieAQ0cO8IInswEOZaSP1uw7KrnW15WK2/t2R47M4FuW2U7vVdR0T3DYpIzFhAmEJoPgchQXS7UHlddOFEgbbTGTDocP43Gf23B0snPdePr9QpZAXaRGTOqB+WS3J8Tz/tc6JOh93zzH/763KInWmTTtQGmRJLKJ8mUG2ZX/xujXYGAH6am5Kmka6xHpD+wd38HgBCEco01J4jnj+TkFsQTjXueSnp3+dKVU5/N9DrvBVkBdgnBkln3VcRisWLv3DsewpsKBr+4qrM2XCaUFq7/HFFwLxEdqeL1zLtB+D7wyTUuhs8vXXrlO83nmTVr3ZCc0JxMOXQ5opkqIi97L5d25KN8r8kKsAsUz1o3IWZz14twow8TUypWTn2gC6dJy/wZ1edgYKqRcISKz3n3OwYpXbJi8i/SHVwyY9PZNma+JezzxDdesrDqyoNyY5ysADvJvJkbx2BgHySkw8MwceOiysmLOnmKjJg7a8NHYja2GQGP1UAGx/77IfLs5csnv57RCaKSIxv656D9Jns/MF9is8qrxr3LN/lekxVgJygtXd8PEvaR3Jz8zzY01Hy7onLSf3Ti8IwpmXHvEWhzHrbGjkntmSOVNYk9N6xePb3DGXJ7lMxcPwOB8vJd/5XlaWbZvU02HjBzUBro+ngs57MNDXt+7Wy4IPNDM+fGGdWD0MZXBMaO0d6Bgdf1q0nM76r4lEVVU1Z69E/U2HcOz/xOeodsD5ghJdetuyiW06/acxiyCy+sqJrymwwP7Qw4b9bGZSaIFWrYfujcoxDWXrFo9fQdnTnJ+4mMk6/7Ml+ffd+hIcttRNg/dO76AyQ+nfFeBUQztK0d+996lyxc+gEWn5IdgtNQNrYsFjJ8Iyc3/5SGRMOPOdi2It0xXaF4xrpzkILbrBZEZ/c6oLt66aoPfqR0tgdMQ+0hx080xlyZTDS8RcL/UbG4tCHdMZ1Fi58btIutscOcD2vBu7kVle+PpbTuku0BOyDKhCP8tjVBELKrPBBDb9nMzfm5mLM0COKn6xZy6OXmhZVTvtfdB/t+ISvAdiiauLS/MCwMbHx4Iln/ili5p6cfapQzAu5GouBSrzsyCd+9O6yt6unrHMxkh+B2iA0YOt1Y80V1hCDR2iVLJmzt6QdZu+24K8nS18lYcsnEY642ef3qdemz7T5IZAXYBrNnVJ8BhDdospB34RueuceX2ubO2PAFDOgOawIKw8anQ5ecuXTdvnXdvkJWgK3QIM9A4D8CGwxhYWDv7l9cNSWqht9TlM7YcBYFwerAxoYkko0vOfbX9IUZb1tkbcBWxJKDL0bAC0OXBM/eCeAjPSU8pXjaxlPBUlUQxI9MhomXgN2EpQfGqf2+INsDtqC4+K7BGNJ/EmGMgTTr7OlG2N1jKx5zCzd+0qLdGIvlHJVI1v/dh4krF995ZY+d//1IVoAtMImcWRTYUzTJSNMtgeiBqhXvzm7rLLr/XEEsdwqhvdUGwaGJsP5x713h4juvfKGz5/qgkRVgEzNm3HMMGLpSQ9s1zF2Yd4jjH3T3gWtpNwK8KQjikz2H9Y2Jhm86koXLq6bUdPfcHwSyAmwiF+OTiezRqd4vAPb8N8gbquHunUZ7vP458ROBYxMA8Gpj7UDH7hEfJv5rcdXUX3b6hB9gsgLUicH0tSOQ4FrdpEbRfeFE3C8rKs6vy/TZ62aFMYDRLgzPMcaeByJfAMJAQH7kk4lVr34m9t9bxk3N7hPciqwAFWuuNSYY0Vx8yPmwHox9sCPxaXpkgWkY3BgmTgGUMyAZnuQIjxL2AYN9kUCud5h4Umzu3xcvm9QAfWp9I3P6vABvKl47IhHS5c31+7RalffuN//c+r1o96P2IPpXbqOLDXDM7yDxE64hWB8bUNfYf/Dr7xyI5KQPKn1egIkw/hVDeLxL1SZvQh7ZsmVLh8NlUzba3oy0LF2jTzuip01bNUCEZwhIFBmus19m3hF69/OuNWeWztKnBZgf63eBITzJ+9TOrNFWXcL/GGTNfpULshw4+qwAy8ZujiHgZS339dXgAwZ+qnz55KyPrpfoszbgO8PqTophzie0YmkzzAwG6P8OdNuXlW2O1bxVP6b/8Jd/39cnLH22ByQTO5/IDNcik0rU+4mvFzIdzn57gsO37hIw+KmammOP6YnzvZ/pkwIsKyuzJHC+FvBrRouCs/DbXEcdVr7vCaavnh4aExxFLvhqT5zv/UyfFGBNzbFHAYjmYOx9dmoLEtoX+78wrFfsP2tjSAhTxhZvzn0/C6i79EkBYhK/aIwd2HLzGN0egRBfKn/is/tUeQBJhsnthuxJIxN15xzAyxz09DkBasQzovmC2nytYfYZF/7pLhImXtdtvBDthLFjN/fZ3dP7nABzaPBRhHiqhtu3JNpHGrnXdiLSrTR100JD9tMjhzUe3V1Bv1/pcwIMQ/iwAI/SXYn2TkAQdf1X2PP23nqQIlrU1wEgjrLGfrq3rnuw0ecEaIjOMibAaF+FFoiwsIOdvfaArC3QBUBCQgG5tK8Ow31KgPqQReAjWm20LUgLMPcShuworaqvOy6xyFkjR9YP76VLH1T0KQGOPswNFeFTdOfK95rmQuVqixoyh5Dvm3sH9ykBJkM/yhAN4HZ6wN6EwUd7tSq6KyZ7/5nevP7BQp8SIACehkTx1vZfbxPZe4Kjm02Bpi1cT9Eq9719L+81fUuABEfqRi7tIcK9YgOeN2gXIUB+84ugQRAIeEwM5dj3WhC9TR8SoKAIj2rLAd20/y+hsUf2xgP4jTM5zH6UCk9ROxARBxPYU3vj+gcTfUaARUXLYgR0RMsAhJaoLxCQe2VdNt8GgxBg4L7ZeGqTQ0Jz1sEkjt6gzwjQJgcMBWuGtVz/3V+AoAlJR2Ta6GrHlV63/pBMP9+SeNweDUj9W9qi2huy+NPGji2LdeWc71f6jADRYj8E6NfRBBgBDoem/JB0HD204XiwZmNJyaaMRduMEz7BGGNb+iP1xRCWI4fnjxqQ7tofJNJGRJdOWt8vslPiiXgijgX6c+ANBjn9BjrXsN/xzB4NBSORKE8/h841hECvEbEAaLUBanRUu8e6QDDBNXaoCSsqpmSc/N0d2PEwRB7W3jmaeqDjyqaujZevg8Z01/LGXJCT0+/zjY21c8vKyuZ3JrKZAD7Suj581DMTDqU8OxoAem1JsC20soO1YVz/zdp4v8Dl5jSkb5K95EIOhJYag7ddbUP/mmhiF48f4hcvHveu+tq29Lr1p4C1hwC6fp5pBLHEPcJIA5AviDEiM0K9VRaDfGIZjggazUvsw0MNWNvSporsGENxwpQuJUCwnhMABqLDLDcEkLcT48iQA29iCI0lszZsE8BXUHgrC7wexPAfbOX1nhYmG113aH9fFI2MFoEja/sFhwLAqx0JcOrUNTkIOD61lksTanYctxYAMqohqC80QrTd6n6XSLlirDbcKAA44GkBGhWUC4OHAQQjvedRgv5QEB4hQAMM0VAk0z96hiBD0cqAPMnLeIdP3dAzBlgDg4Jt/XBoJEBxPiyeuX4rIYWsNq/Qyx79bguBudMYe7owGiSIo0GweoboWaXklfJNaAM1tZk0/Q6l6XP7YO/Vybr3F4jqd0sdjwhxRBoY9Y5Ix0W9aRCPGj/Kx0BsZPZ13Mjb5s3e9EcSecZ5/1vv3Yscq9m6fPmcRLqeqas0+eL6M8MJ6QQ4uH/wCRE4PZlshCCIDXeSvBYA5kRfMg08wB1jKDhOI2FaQ4TkHfdomH5Z2U9t3fbtQ0NIDg8Qj0XE0xlYt3U93hEOI5I8spgLYAN1UaWeegua/qOzi5SRgtTZ1IRO8kyzFKJ/I4AwudqK53sZ3GoQMZEQmsSSOR23eUujP2XztLcrPeqXzAHAHEt2CJE5MfoSwhAzuS8xxv5aUrju1xZjP3/5rb//fsuW8mTm95gJAoYCI5z8GAA83uERnr9iYzk2DBPRWi4IjC+dubGiompShz1n9OJJ7AwQOKzZBbM/BMDYaZuyNWXTHs6ri9Wc7lnOrt355lnGmOOswGhEyjfGAmnlV5Imu1P7I/1Zz9I7S5REFsC7fwL6pXZbjXx3+AC+hGzw71ob5b2juREEvDB4TjVG5B4BOcagPQaMuZhZ9ow69Ljn5s/Z9Ejokj8YEA76WyYb8DETigbhdbBXdOpVwk/o8NReb6urFQbtx7WMm6JCsjY21PvwawBQ0XH7lREY+ndDBrnp++2PABkcsXnzZjNu3LiMCxlpL1e/6+WjnY+fZsl8sVZqzkY0IwOLBVGuizq6BaM2bW7X9xJjCFwY3lexYvLfaOPGKXUsspSFw9TDPrhIbdLsQF8O50J9awuMsWcS2nJD9n/rc+q+VzqreppuTdrRnQciNYawpqOAF31QZOzJ5Aa2OwxawdGAOLplDxa1GsOn1Xjv6B6uLzrtcGT+dNRrts+AR5+p6/A8zRQVbR5WXFg9pe7trRsB8n5sjbmfDF2to4e2k/MOmnvp1gG47xU6T/DebfOMd+k9RLOFPzzzwhNnnnr8D4wJLn5ve8H0RHvnOu19Ql3EH4BkLiCC8+OC0+cX3VfprN3U1mxLKNwDGNsDAIe1dxUtz4bGjCSyHweANre6D4BORIRBuq9HM/pwydCpA3z+UQDQblUFx3UXGxP1lm3egr5siDR48Fuoa8JvtPWhmdHGNokzjYld6nx4kTE4itDq9l7RRKpFnO1BCRkDPgzvXbJy0kt6g9G04oknyp04txKE6zpaKz3Y0AfvXEIduIhEHwGke6xz60qL7jmp9b2GZHcL+90d9fJqCyFGIaKXaepmm98X8ZRUNYV9tm9q4gUjQ8Lj22ujqIdGM67jUSa6flzIN03c9qHHlxTeNz6PwgcQ6TEiKiKio5nZhNoGLRLsD1bU9vPsX0+E4brme9zriC7YmftTz/6HWp4sU6JZUzRsv7dDdzRMa2AnOx1CxyLkPlpauPFqrUDQ/F2GDn1pDwvvTnevTb3TZ+t2HqeTkf2IolgQT2wd0KrCtcYGgZUz2mu7QOBCQjo7zfAbOa9EZO9DmDttw2Hziu6blcPmSYO4noz9vADkJMPG6Pu2F1x7MGKi0sdSvWL1lXsrz+4VYPmWcUlhqRR2GdqCWkmAd4hAnYpQi3oHNh65VfRv/e/ojwk0+jca+/cJ9sCgD0NtHkQ6ChFX1b3tV5cWbo4SfsrLy5Ps4bV0V9ZzWBuLseDU1p8dCRBjliOaJyDvQuhU0IlGK6JMPKBCItxv9aM1el5mGSJI/bVyV8ms+4qCHKu93QowdAqLt2oitbec2BPos4xSVNWnSwZ01qzPsPl5Rs+3+Y+NRc80E1K2X7jNG7qz5ef3G2Ze2x7/2ZHD3aPGxC7Roa0jVFSe/e8F/Y3ApiAEd4xFE/PgjgeGfgB8NAtaQjiUyOYTUj6LL0A0uWQ1FlNd0yn/n4g6gTt253QG7WUQ0VhrpnoXfnJ+UfUdHPqH2UiqDlsa1MFMRBfNnbXuzCWVU3/f/PHcEWZgfdh4WFtNHg3D4k8tm3lyXnkV1La8ROAHjUdDn9BJVEekvK5CgY1dHdicjxmkMfqbdMd1hWahIWoQBKUMisj74PVHtWm09mGDCNd68fr3Di1dzCI7DOF2EdlDiC+C4CWG7MXpZtdGbT/v7166dPwr7Qpwy5Zxfvas9VU5SOciUkFHb5pekMic5x2fumjlxI0A0Gbx7TlT1wzEgvgg7xJDnfihCGYEeBlhbTCSAEcByBEicqQ1QZ6+TSmflIoy6g0y8e22SXNvaMiOFpC7MLDTUPhInRmmQ+2pIMg5TMTPBYBJzZ8PITHCAA1o62WJHMsoI+ptYgQAPNd8TOnMjUeipRs01ibddZvOm28pmK7tkLrX7r+Y2q5aeq55BNK29c55AdmOIK8x8GvMslV8+E9mfAUBQo7x1sDZ3ZzndoZJbFy+4t1V/cfCZnNEYXJaOi81GQvOuX8617C+dRu8y9AeNPTFH9duP+67Nohdo8Zt+0QrG9YG9hvFs+79y+LKq9pcimra/0zfppdbnQuLiyty4o3Dc5KGDvXsTkJR+wpPF5QPGWNGGCOD9O3UClZdNbJTbyaqjXYWsxedhWk/mO580QiA9NW5M9ZsWrLyykf13tnDMWTItkzpbCYVU2j7eeYzmwWodaRR3rmd0JyQzruQMlFS6aHOh2nFmg4Vmw6f6mFm4FoWeU188hVBesYC/pHRvSjWvEY1dbW7rW9cvbrzmySOLEyMJ7QfS2fXpgo/8dKld16z98Vsps0vOmfmxjGW8OcAUpBuaAyCmKr7v3fsSY5dt+7KtIv4maDO3rixJ6J3pxgTP5vZfwYQj9BhX4WjvU26+2pNVP3Uu5cQ6EEyNMGYYLiW5e1IiMbEVHV/EE5ctLDqyreKZ629IbA5t7c3JKqdlEwmK5asnDxPr186a/0NZILbvPfvSgNtRmeGKhT27g0W/11mudwYOrztlZKO0V4uWmXQMdS5tw2a37NP/ogD/BM594x+h0zaPxOKizcPptA9Ygyd3ZGJoN/Ns3++Nolnr149cUfrc7f7ppUWVq+yNpimRn06tOG9D0sqVkxanO6znaWsTGj79rWH5FLO6YD+YkJ7nggfq4JK16u0JLX5jH9lT/jCyQU5xx4jbEsM4UWERncpb9ewtyYGzMnv9BsycnLt9jcW2SAo0n3k2kLbwbnwh69te+hLI4d9+RpjzCIAyGtL5PpgUgUx5VUW2cxG7hxQX/vWnqDfM0R0VLoeer/v1tTbeeFd7PkPiPB9AP9Y/h6/tbyHOoXWlMzaUGJNbKHzyQ5662jkEfZhycLKyUvaarP2BTij+gw0+BggDEvXGNEbzPwvL/ylJZWTD2h9vRvmbDqKnVwghiaAyKf0rdchIF2P2FT/+Z8FJKc2V0Atnbn+Y0J2OgGM0+GzbSHqjJDEO3eHEI6JmeCC/Qua76Op2uqr3rn1xgRzAKX//m2HkTGeuhf3rDCsReMfWrB0cjQ0lRUt7b+Hh/yViEala3NFz6MzVOfdLkTY4IG3fHxr8H/jtmS+jNcVZs9eNyrG5pdIdERb5kgzuuGPeHkqTNZcsGT19Db3W+7I1sCSwg23Bjb+9Ux6QZ2a69u/J1n7ldWrp9d35Yt1hpkzV+Tnm8EXCNAsAf43RLQty621plmAQVh32h2rp+9u/ncRwXmzqj8FRCWI+DkiLGg9pEQzxpQdowZlhzGUutiszmx9IVpO4iJ7TKcUIk8z8Lo4xNbdtnzcfnF/N0xbNSAM+j2ViQCjvexYdojIJiZcXbHs8qc7035dRX2rtTvDldYEV3U8R9AIcyuO3ZTFKybrJLXtUaODGxGI2ZU+EV6uW1i1vXi+DxWpNcEX8oO8YgC4tatfMFOqqqJNBO+fOXPz//RDfzkSXh/Y+HHOq58s85ljU3TCz8eO3fzkiKGJc4PAztedjtSIb+5ZIzFFN6aBjumif6Lkp72zV7XJUsO/e1YI7/aJ5HcXr7qizWW2TEj55tT88P8tHm9btHL8rzI5rqfYsz3x1cAG49sbBZrRBQ327jd1YX2Hm32nnW2VFm6cbUyw2LlwbyJ1e+hwCGj2eOcvX1w1sdsb/XUGdXcQ4rfAmAnMnlq7kNrrAVszbdqqvAJbcBEYKCXEj6qW0718bRO5CHTPuddF+J4YBZWte7zWpOsBUxMM2S0gi/IHB7eXl4/r1fClG6ZvOsoF8mMiPKaj0Sbl7qFG7/mr6XSQ1o3NDQ0b2bvfaWOmI4omASggA9/WSI10n+9JNBaPd/vrvPffJiKvhnlXUPOhomrC5iQ0XMTs5yHia0GQk7HHX2leQfDO/0Ao/GJF5cRb0okvHdqjEMLbgO7qiuUTv9Hb4istXd8vDHiBMbZD8SlqHgjII7D9rZ+m+15pn9Lie659GwTv4KigStoOU/dZ06H4wzEJb9clqHQ30JNUbJxSt6hy4n965puJTDLTZaK2WL786u0VKyZVGJP8nAuTdxkye5rtuI6IAj6R3mF2JUnafmnFsindts1S6/OyLSnJqxYum/K9nmyzTMGEKTFkvpbO8xD5bX24O3Ryx+Itpe/KAWlNWgEq/YaOfwhBvq8+v0zQmzTGTA54yDWZfL6nWbRi4h1e/G1IpDGo3Tr97YunvFBROXGa8+EkYXi+o5FAZ6T6Gc9ugrqkeiKFIDWzxl3ey7VLlk99qFtfpouUzFr7ZSS6XpdM09nAJjVSrl62cuIfMrlcRgIsL0cO2f0XO7ej5cYu7dGU4xEYMt8qmbX+85ncSA8jO2qStzP776ooeoJFlZMfdpKc4D1vbasNNOWJ2e8MhadWrJj0WE9cM7VeS0nvk2WLKic83BPn7CzFRevOIYotB8D8dM5xfTmd90+xa1ye6XUyEqCii/Ie/F2ZDEOK+rGQaKCl2H/Nmb5GAzV7FV2VMYT/j71/K5OXJhOiwASRW7SEQsueNVVVgdizfGNp5cQey2iLbCn2D8q2bXdncn89zbyiTceSBKuIzKi0y22aLhlVffULF628Km3UUTMZC1CRhvhC75K/y7RXifbfJRpjY/G7bpi2udcTrhcsm/g8iyzZJ0CB+njm6YVtcXgs2MDMjxva17NGLgd2P+zv6npMKOpRcC7cmgzh5kxsqZ6mpLD6BASoNsZ8KJ3dp0Tmh/f/Xe/qvtOZe+mUABffM+5tFviGANRnauCrs9KQOS+MJW5vN8r4ACJh8iEv/Hrki0N1Iie7NTEqXTyuAZkrGbxvDmny7J0Tv7y8Bx3w6nJhkHuXrZrY6xsnzpmz6SgE2UBkPpaJ+KLQPM9bHSRv6WxQQ9rKCK1ZVDnx0ZJZ1fdaGytMFzPYTBRfh+a6mh3HbS8rK7ulM1UEWlNUtGFkADIKffINqInt0JlvR/qtWH3Fc6WF1b9Eay5HwcF5EtdSuN2qPMA58Z9QGP7ZGHuGega8d//7l2de+mF336P6ukaxA/MkFTjhX3co93V0zmnTHs7Lg90DDMIgDHAQcOzFhVXjuhVwMH362hExDyuNjZ2ZzCAOIAI1ltbfuqTyqk4vw3ZagBr0RrLmVu/xXGOCE9PZBtHQreXHQDMSzdf3bD9Ok1G0kkCX4ER4iM3tt4FMbsINCt8snrnxb0TwFzTwh37vhH9vvfiumcXFvP5JEblcc6Odl5wuXbgFmvRUWnjfJkQ6g8V7FNmgeTXdPa8f0D/PiuSoKyOUxC/e+lfOfuFLN86oHuStGSPAH/bOjSFbO4IoGIICh2gFAyf14wE0EKFrFM9cP9oYew8gfjoZZubj1iVY7/0PdtaG93Tlql0QIICG9cybsWGuEG4hMq0W3NsmyhxDtMbapfNmboKFVeO7JMLK1Vf9aX7hpnswZm8lMScSmXOFWf9fW1cQvFo6e9NP0fMTDO6vH9+W+6IuzAvir5wLnTUm8Cgaov+7rjRWS5Jhw2NE/a73zK9KY8P/dPd8SpxyDyUIB3l2ImIf1ABhrcCFRJ8QY76WFP4EAYwgpByK6Xuk682aS6xLc+GzyLw3eruzzJu99jRgc7cxwVlhmFlUndq+3rtXBN2NXQ3F65QN2JIFKyf9SEKuynRCoqTqr3B/Cmjp/KLqiZ1tpCakjncuSyYTT2iAgNoonr0OAgVI5hRLtggI7zcm/vhvD/PfKS7ceDWx5IjwO6g+NWGNWO42g/9+zD9E/G+9+O9HzvoewEqo5WvIs9vNIi+WFFXPwFjsUSD8njV2EiEeK+Jy1Nmv5o9+d10mVPeI966qM7PPlhQXVZ8jHDxAxmQsvmjmL8KO/S3dcbZ3WYA6tEEef8u55I80OSVTmkWIZKpKZ1VfmelxLdFAhNAnZ7Pwi1FUSFNPoLamvr0pf5UcRUhfM2juQqIHATE/9RLwh7tyzdbonnIhw7cD8Wt64nyKJzrRkLUiSNZItUGqQoAzBcSkvtf+gbhRvZVo0Z/vrXMNqzp7H5pIX1K0cZYFesAYe2zGuSfYtNzG/s4llS9s6Ox1W9K9ZQIAmDtz7cmGgocM2WM1EiVTohB0ohp27ob8oc+v7srEpHTmxk+TNdUINLL9a0ebEGoyjQZHatDmkw3eXlBVNW6/xKH3HInC39ZZG5ucSqqKYgbbva1UJmJclz7X24SdfcfqcXtDzDJh9uy7Do1x3i1IdI2O95nEHzYT2X0u/Bkna8cuWj39XVHOnaHLPWAzS6queIbZF7LwnigaJkOit5m5PxFV1b99/G3z598d1R7sDBVVk37Ozk9k9q+kesK2kKayFJqB5/XBnRrjxo925jq9wdzCdWcQ2guae7mOxacTOg3jD9fsSeyZ0TnxCerqVBwKHiMTXMfsOyW+yO5z/iXHYWF3xadkrpgOWFw15X9E/M1a+60zUSip/A6N37TXS0PuvXPmdH7FJBIhh5NF+AXNR+6IaFMYpP6WSMupHTSUQZlG+c0lQ2mjz9XmRsSkZ3drnbezOxP8e33RhpGlhd9ZZGxsCwCcrnZkZ2InVfQAsFPAzdaOpycasNtD8D4E5xVV30EUzPM+jCKCM0UnEzbQ1QR5FjhZ9tshL37/ifLOuTVKplWfYHJoORGdlypi1Pb1U/sCm5A5nFJROaVTXvuWaHgSNNBQxmR/QlsLcdjW1aKaxYXrpxgM1mgcY3uL/dpGJoqC9s97LzdVVE24P9P21dRYWxCbgIhzDNnjPWsyVntl8tomSnjCoMH7xrkVlVNWZ3rtdPSgAAHKpq7JqSuwi8nEr0t50DMXoRIt54A0CuD6Rm5YvGLFvhIOmVBSUj0UkrCQiCYK+3arEOgwIuxfd0m+eMnqzuWwFF9912DI6zeFBL5MZIaDuEGApkZEXgeRn/vQ3r141biMI55LZ3/nFBB+BAGPam/YTa07EyPCwxj6GxfcmcohScesyeuG5Aygy4DsOAKINsbuKJC0PXRUI2MS3vPXK1ZM6NHEsx4VoKIPiHJz77Ym9pVU9ljnRJjKZ9WZXbhdgKod+3UDh414urw8853MS4s2fh0EviUi7ZoYqUw+/4eQ4MJlyyb8K93DVOYXbvoUECxEpMiGTCXQa350FLXSFAvnn3HgZy1ePvGJdOcsmVY9lGLwCBn78X1LXqnSGM0ze0WHXAC4SeMT052ztHT9IdJgjifCiwT4UmPscbpUkZrhdu5ZpK6deh7eheUaWJvu+p2lxwWoRA0bh7XGxC7srJ3RTCrVMNAc4G0s/CQKPhZA7Be1+MbLy5fP2U/ZZWVlVF9/ej/fWD+a2J0LaC9AwnObatFpw/smnTT5bW1UqCAWxKGhse57bs+/rlm6rliT59tl7nUbPmUCs9kaO7yjJC11SXl2rwHDZQs7iIzRSRc3xO/MySmY0FzvhZlZRJjZ1xNigGRztaBP02rTzz27P1mgp4Ds8x6lFp2QWGQENxLBaNnf0wwFpwjzCcYG/TRjrWvpBClSe5eQlk1e2m9P8pYDkeJ5QASofL3onmEh5C4npMu0OkFnbMKWNBfJiWIMva8BhJcQ6RVEfk3EsIDkAcrR4v3RhDTcBvF++qJ7n/yzZ/mpRfmloN/pnJC1gT7hPCB7tPhQi1AejUCHeuTblqyYHFU/aIs5c9YMDDj4kTGxMzuRIfhX8XThopXj2wxNKi3ceKkOGCzwGghstRafC0N+JWZtbYLgTSthPrE50Xv+vAnsJ40JTtK2UH+gsCSiQi7NIAZERkt7R+VMmnytne2M3t3uSA3sfOnCqokru3WyDujSUlwm3Lb86u1FRRumxVi2GWOLom0QulDDLpopNx2HSOq2GYOof5pvPbUcBVaHQK1BknwBmJckDd2/rHJi2qFV7dbaoUbDjtslCINLKLAZiU8Jw6ROqk71FJXtbdtmig97PH/Hmz9I06toOP8Wnb0mQn8+kZmIIp8lY+IpW65pSGUB14W2bY9UHCK/7T3/R0XVxP2qWfU0B6wHbEbzQgIcWmzF3Cwo/bpiBKdD3QMIWAcs60KX+HZ30h5bo/WX9+x4/f4giF2swsoUfYjswp+8ui32BV3TzfS4jhg7dnNs1GHhpSRYgkhnqVupKy91hy9b5Nx2LzK7QnWv9cR9d8QBF2Az8wurxwrS7dbYYzRGsKtD8v5gZHOx8EvA/sYFK9Q10UEV8i4we/Z9h8YF/wcQx2QS+dNMU/WDrehhTMWdU7Z14dLtogEKZO00Bim0Nji0qXZ2ty4RZfJpXJ/4xwNxJbctn/y3bp0wQ3rEEZ0JC1ZM3BK65EXeu+8hEqtx3R10dtZk8D/u2V+o5+9p8SkmYS3pulgnSSWzY4HHMFqD7klU0AtWTPgWhPw57/m7hkxDZ4JCWqO9NaHZ4VyivKax5tLeEp/SawJUlq6c+uzuRM0UL74IEN/QNcXOLN81o8kvUbIO+2Wc2DNp0YqJe0u+9jSEjSF3YQONlMMbdoVU36k12s5QsWry3xLQfyr7cKKI/CXVnpm/K+pl0OJL4PmnzOElFZWTNaL5gJdVaUmvDcGtKSm8/wSU5FwyOJ7Q9M/EOx8twJuYLsC/JAA3Lop6vQONYMnMjfcFsdjlnbEBowX7MHz01W3BxT1lA3bE7KvvOzSeB7MQ8VpEE5Wea6/AaAvPwgve8zKTV792wYJrdAeBXuc9E2AzxTPWftaa2DUCcKGxdkBqtry/22Zvg7HzwLjWQ/hfiyqn/qO3WquksPoSQ/iA97qjenpnbnOYlDg3fUHlxB5btsqE0tnVZxjAaZ5hvDW2QGsppiYqqcpc+jez/yeI3O3Zb1pcNeWFTM57oHjPBdgEFs/aeAqhvQxRviwsJ9tAC0mnVhuA4W1mp87oOxf0cs0ZRStC7dmefCCIxS7MzA+Yo37In3ACLlvURlHG3mD+3O98hL2bZin4nPf+SF0MAZG/smC1uOQDPekp6A4HiwD3Mn/WfYd7lI8S4fEoMsQDP0dMzyZoxx97otJAVykt2nASCt1vg/iJKsK2hrfUxCgOnsM/+8bG8YtabEfwXjGvaO2xzMFoIZOMO//n21dO3PVe3UtbHHQCPJiZM2PdiTEbfBMAv4SIuc2lgpsibLQWcwIBf+i58fpFnQyk6KtkBdhJdL9fKYDPkw2mCvtTBfgQANpJJviz+MR3IQce6WpYVl/k/wM/ZaR9AHq6mAAAAABJRU5ErkJggg==';
+{
+const T={P:'Pentágono',Q:'Cuadrado',R:'Rectángulo',E:'Elipse',I:'Infinito',S:'Estrella',C:'Círculo',O:'Rombo',A:'Triángulo'};
+const SL={P:'pentagono',Q:'cuadrado',R:'rectangulo',E:'elipse',I:'infinito',S:'estrella',C:'circulo',O:'rombo',A:'triangulo'};
+let RANK=null;
+const ORDER=['E','I','A','O','C','S','P','Q','R'];
+const KANJI={'Mente racional':['P','Q','R'],'Mente + corazón':['E','I','A'],'Mundo interior':['S','C','O']};
+const CREA={P:{Conceptual:1},Q:{Conceptual:1},R:{Conceptual:1},E:{Artística:1},I:{Intuitiva:1},A:{Conceptual:.5,Intuitiva:.5},S:{Conceptual:1/3,Artística:1/3,Intuitiva:1/3},C:{Intuitiva:.5,Artística:.5},O:{Intuitiva:.5,Artística:.5}};
+const FLUYE={'Mente racional':'Fluyes al comprender, ordenar y construir.','Mente + corazón':'Fluyes cuando idea y emoción van en la misma dirección y se comparten.','Mundo interior':'Fluyes desde la intuición, la sensibilidad y la vocación profunda.'};
+const WE=0.6,WA=0.4;
+const RET=[
+['E','Imaginar algo que todavía no existe y darle forma a tu manera'],
+['E','Inventar soluciones originales para cosas cotidianas'],
+['I','Aprender algo nuevo y compartirlo con otras personas'],
+['I','Acompañar a alguien a entenderse y a encontrar su camino'],
+['A','Dar a conocer una idea, un producto o un proyecto para que llegue lejos'],
+['A','Presentar, negociar y cerrar acuerdos'],
+['O','Explorar lo espiritual y lo que hay más allá de lo que se ve'],
+['O','Acompañar el dolor, una despedida o la muerte'],
+['C','Cuidar y dar amor sin esperar nada a cambio, también a desconocidos'],
+['C','Dedicarte a una causa que alivie el sufrimiento'],
+['S','Mostrar tu talento ante mucha gente'],
+['S','Perfeccionar eso en lo que destacas hasta la excelencia'],
+['P','Investigar el porqué de las cosas hasta llegar a la causa de fondo'],
+['P','Buscar una solución nueva a un problema que nadie ha resuelto'],
+['Q','Planificar y ordenar'],
+['Q','Gestionar recursos, plazos y cuentas'],
+['R','Hacer un trabajo práctico con las manos'],
+['R','Sostener una tarea constante, día tras día, aunque nadie la vea']
+];
+const OP=[['G','Me apasiona: lo haría a diario, fluye sin esfuerzo y pierdo la noción del tiempo.'],['D','Despertó en mí con el tiempo y hoy me apasiona.'],['L','Me atrae, pero aún no lo he desarrollado.'],['H','Me sale fácil de forma natural, pero no me apasiona.'],['C','Es una capacidad que fui adquiriendo a lo largo del tiempo: lo hago bien, pero no me apasiona.'],['N','Es algo que me da paz y me regula.'],['M','Lo hago para encajar o para que me acepten.'],['X','Me resulta indiferente: no es una prioridad.'],['B','Me aburre o me cuesta.']];
+const OPL={G:'talento vivo',D:'talento despertado con el tiempo',L:'talento por despertar',H:'facilidad (herramienta)',C:'capacidad adquirida (herramienta)',N:'me calma o me regula',M:'adaptación (máscara)',X:'indiferente',B:'no es lo mío'};
+const ALLQ=
+[
+['Si pudieras dedicar un año entero a lo que quisieras, sin preocuparte por el dinero ni por lo que piensen los demás, lo que más te llamaría sería…',
+ {P:'Investigar una pregunta que nadie ha resuelto todavía.',I:'Acompañar a otras personas a encontrar su propio camino.',R:'Hacer algo con mis manos, con calma, viendo crecer lo que hago.',E:'Imaginar algo que todavía no existe y darle forma a mi manera.',O:'Explorar lo invisible, lo que hay más allá de lo que se ve.',Q:'Poner orden en algo caótico y conseguir que funcione.',S:'Llevar a lo más alto eso que se me da bien desde siempre.',C:'Entregarme a una causa que alivie a quien lo necesita.',A:'Lanzar una idea y conseguir que mucha gente se sume a ella.'}],
+['Te dan una indicación que no termina de convencerte. Lo que te nace es…',
+ {P:'Preguntar por qué y proponer una forma mejor de hacerlo.',Q:'Cumplirla tal como está; las normas dan orden.',E:'Buscar una forma más creativa de hacerlo, que me inspire.',R:'Hacerla sin darle más vueltas; lo mío es hacer bien mi parte.'}],
+['Organizas un viaje con amigos. Tu papel natural es…',
+ {I:'Proponer lugares donde aprender algo de cada cultura.',C:'Cuidar que todos estén a gusto y nadie se quede fuera.',A:'Convencer al grupo del plan y conseguir buenas ofertas.',O:'Elegir lugares con una energía especial o un aire de misterio.'}],
+['Tienes un domingo entero libre, sin planes. Lo que más te apetece es…',
+ {E:'Ponerme a inventar algo, sin saber muy bien qué saldrá.',R:'Arreglar algo de casa o del jardín, con calma.',S:'Practicar eso que me apasiona hasta perder la noción del tiempo.',O:'Un rato a solas, en silencio, conectando con algo más grande.'}],
+['Te llega un dinero inesperado. Lo primero que sientes es…',
+ {R:'Tranquilidad: lo guardo, por si mañana hace falta.',A:'Ilusión por invertirlo en una oportunidad que ya tengo vista.',C:'Ganas de compartirlo con quien lo necesita.',S:'Ganas de invertirlo en mi don: formarme, crecer, llegar más lejos.'}],
+['Ante un problema que parece no tener solución…',
+ {P:'No paro hasta encontrar la causa de fondo.',Q:'Lo divido en partes y lo resuelvo paso a paso.',I:'Busco qué me está enseñando esa situación.',E:'Imagino una salida que nadie ha pensado.'}],
+['En una reunión con gente que no conoces…',
+ {A:'Enseguida conecto y capto qué le interesa a cada uno.',S:'Me resulta más fácil hablar ante todos que en la charla de tú a tú.',C:'Me acerco a quien veo fuera del grupo.',O:'Capto lo que nadie dice: tensiones, emociones de fondo.'}],
+['Se rompe algo en casa. Lo primero que haces es…',
+ {I:'Aprovechar para enseñar a alguien cómo se arregla.',P:'Investigar por qué se ha roto, hasta dar con la causa.',Q:'Organizar a quién llamar, cuánto costará y cuándo se hará.',R:'Coger las herramientas y arreglarlo con mis propias manos.'}],
+['De un proyecto, el momento que más te motiva es…',
+ {E:'Cuando nace la idea y todo es posible.',A:'Cuando lo presento y la gente se suma.',Q:'Cuando veo que todo encaja tal como lo planifiqué.',S:'Cuando siento que estoy dando lo mejor de mí, sin esfuerzo.'}],
+['A alguien de tu entorno se le muere un ser querido. Lo que te nace es…',
+ {O:'Estar ahí con naturalidad, sin miedo a hablar de la muerte.',C:'Sentirlo en el cuerpo y acompañarle en todo lo que necesite.',I:'Ayudarle a darle un sentido a lo que ha pasado.',R:'Ocuparme de lo concreto: comida, trámites, lo que haga falta.'}],
+['El agradecimiento que más te llega al corazón es…',
+ {P:'«Lo que descubriste me abrió los ojos.»',E:'«Lo que creaste no se parece a nada.»',C:'«Gracias por estar siempre.»',A:'«Me convenciste, y tenías razón.»'}],
+['Alguien te dice que algo es imposible. Lo que sientes es…',
+ {P:'Ganas de demostrar lo contrario.',A:'Curiosidad por encontrar quién o qué lo haría posible.',S:'Que en lo mío esa palabra no existe; simplemente lo hago.',Q:'Necesidad de analizar si de verdad merece la pena intentarlo.'}],
+['Tu casa ideal es…',
+ {R:'Sencilla y práctica, con lo justo y necesario.',E:'Llena de rincones y objetos que me inspiran.',O:'Con un rincón de silencio, velas y algo de misterio.',I:'Llena de libros y con una mesa grande para conversar.'}],
+['Hay que preparar el presupuesto del mes en casa. Lo que te sale es…',
+ {C:'Pensar primero en que a nadie le falte lo que necesita.',I:'Aprovechar para que todos entiendan cómo funciona el dinero.',Q:'Hacer una tabla con cada gasto y dejarlo todo cuadrado.',P:'Analizar a fondo en qué se va el dinero para encontrar dónde ahorrar.'}],
+['De niña o de niño, lo que más te absorbía era…',
+ {P:'Desmontar cosas o preguntar por qué funcionaban así.',I:'Explicar a otros lo que yo había aprendido.',R:'Ayudar en tareas de casa o del campo y ver el trabajo hecho.',E:'Inventar mundos, juegos e historias propias.',O:'Lo misterioso: la noche, los fantasmas, lo que los mayores callaban.',Q:'Ordenar mis cosas, hacer colecciones y listas.',S:'Algo que hacía mejor que los demás sin esfuerzo, y que todos notaban.',C:'Cuidar a quien estaba triste, a los animales, a los más pequeños.',A:'Negociar, intercambiar y convencer a los demás de mis planes.'}],
+['El viaje que más te atrae es…',
+ {E:'Un lugar que despierte mi imaginación, sin plan fijo.',O:'Lugares antiguos o sagrados, con una energía especial.',I:'Conocer otras culturas y su manera de pensar.',S:'Un lugar donde pueda vivir de lleno lo que me apasiona.'}],
+['Cometes un error en algo que te importa. Lo primero que haces es…',
+ {Q:'Repasar qué falló para que no vuelva a ocurrir.',R:'Arreglarlo enseguida y seguir adelante.',A:'Explicarlo de forma que se entienda y reconducir la situación.',C:'Pensar en a quién le ha afectado y cuidarle.'}],
+['Una historia que te atrapa es…',
+ {O:'Una que explora lo oscuro y lo que hay más allá.',P:'La de alguien cuyo descubrimiento cambió el mundo.',S:'La de alguien que llegó a lo más alto con su don.',E:'Una que transcurre en un mundo que nadie había imaginado.'}],
+['Al trabajar en equipo, tu lugar natural es…',
+ {Q:'Organizar y repartir las tareas.',R:'Hacer mi parte con constancia hasta el final.',I:'Ayudar a que cada uno saque lo mejor de sí.',A:'Motivar al grupo y convencerlo del rumbo.'}],
+['Te sientes en tu sitio cuando…',
+ {C:'Alguien está mejor gracias a mí.',O:'Percibo algo que después se confirma.',P:'Por fin entiendo cómo funciona algo.',S:'Hago lo mío y sale con naturalidad, como si no costara.'}],
+['Cuando se te ocurre una idea nueva…',
+ {E:'Me ilusiona tanto que se me ocurren diez más.',A:'Enseguida pienso a quién se la puedo contar y ofrecer.',Q:'Hago un plan antes de lanzarme.',I:'Busco el sentido que hay detrás de ella.'}],
+['En tu tiempo libre, lo que más te recarga es…',
+ {R:'Tener las manos ocupadas en algo concreto.',C:'Estar con la gente que quiero.',O:'Estar a solas y escuchar lo que pasa dentro.',P:'Investigar eso que me intriga.'}],
+['Ante alguien que piensa muy distinto a ti…',
+ {I:'Me interesa entender su forma de ver el mundo.',A:'Busco el punto en el que podemos entendernos.',Q:'Le expongo mis argumentos con claridad.',C:'Le acepto tal como es, sin necesidad de convencerle.'}],
+['Una tarea que se repite durante semanas…',
+ {R:'Me da calma: sé lo que tengo que hacer.',Q:'La hago bien y la mejoro con un sistema.',E:'Le busco una vuelta creativa para disfrutarla.',S:'La practico hasta hacerla perfecta.'}],
+['Te toca organizar una mudanza. Lo que más te llena es…',
+ {O:'Despedirme de la casa antigua y sentir la energía de la nueva.',P:'Encontrar la forma más ingeniosa de que todo quepa y funcione.',I:'Aprovechar para ayudar a los míos a soltar lo que ya no necesitan.',C:'Regalar lo que no me llevo a quien le hace falta.'}],
+['Al final de un buen día, lo que más te llena es…',
+ {S:'Sentir que hoy he brillado en lo mío.',A:'Haber conseguido un «sí» importante.',E:'Haber creado algo que ayer no existía.',O:'Un momento de conexión profunda con algo más grande.'}],
+['Cuando dominas algo…',
+ {S:'Siento el impulso de mostrarlo al mundo.',P:'Quiero ir más allá de lo que ya se sabe.',R:'Disfruto haciéndolo bien una y otra vez.',Q:'Lo convierto en un método que otros puedan seguir.'}],
+['Te hacen un reconocimiento en público…',
+ {S:'Lo disfruto: es un lugar donde me siento en casa.',C:'Me da algo de pudor; prefiero agradecer a los demás.',A:'Lo aprovecho para difundir aquello en lo que creo.',P:'Me alegra si sirve para seguir investigando.'}],
+['Encuentras un objeto viejo y roto…',
+ {E:'Lo transformo en algo distinto y nuevo.',R:'Lo reparo con paciencia hasta que funcione.',I:'Me pregunto qué historia tiene y qué me enseña.',O:'Siento la energía de quien lo tuvo antes.'}],
+['Al final de tu vida, te gustaría dejar…',
+ {P:'Un descubrimiento que mejore la vida de la gente.',I:'Personas que gracias a mí encontraron su camino.',R:'Algo sólido y bien hecho que siga en pie.',E:'Algo nacido de mi imaginación que inspire a otros.',O:'Un puente entre este mundo y lo que hay más allá.',Q:'Un orden, algo que funcione bien sin mí.',S:'Una huella que anime a muchos a brillar.',C:'Un mundo un poco más amable gracias a lo que di.',A:'Una idea que cambió la forma de pensar de mucha gente.'}]
+];
+const EXTRA={
+1:{I:'Entender qué hay detrás y explicarlo a quien tampoco lo ve claro.',A:'Buscar el momento de proponer otra opción y convencer de ella.',C:'Pensar en cómo afecta a las personas y cuidar que nadie salga perdiendo.',O:'Fiarme de mi intuición sobre si algo no encaja de fondo.',S:'Hacerlo a mi manera, porque sé que así me sale mejor.'},
+2:{P:'Investigar a fondo cada destino antes de decidir.',Q:'Hacer el itinerario, las reservas y el presupuesto.',E:'Imaginar un viaje distinto a todo lo que hemos hecho.',R:'Encargarme de lo práctico: el coche, el equipaje, lo que haga falta.',S:'Proponer un plan donde pueda hacer eso que me apasiona.'},
+3:{R:'Arreglar algo de casa o del jardín.',P:'Investigar a fondo algo que me intriga.',Q:'Organizar la semana y poner al día lo pendiente.',I:'Leer, aprender algo nuevo o tener una buena conversación.',A:'Mover un proyecto mío y contárselo a quien pueda interesarle.',C:'Pasarlo con la gente que quiero o ayudar a alguien.'},
+4:{R:'Ganas de guardarlo para lo que haga falta.',S:'Ganas de invertirlo en llevar mi talento más lejos.',P:'Ganas de dedicarlo a investigar o desarrollar una idea.',Q:'Ganas de hacer un plan para repartirlo bien.',E:'Ganas de usarlo para crear algo que tengo en la cabeza.',I:'Ganas de invertirlo en aprender algo nuevo.',O:'Ganas de dedicarlo a un retiro o a un viaje interior.'},
+5:{R:'Me pongo manos a la obra y lo voy resolviendo con constancia.',A:'Busco a la persona adecuada y la convenzo para que se sume.',C:'Pienso en quién está sufriendo por ese problema y empiezo por ahí.',O:'Escucho mi intuición: a veces la respuesta llega sola.',S:'Confío en mi talento: sé que daré con la salida.'},
+6:{P:'Me fijo en quién sabe algo interesante y le pregunto.',Q:'Me sitúo enseguida: quién es quién y cómo funciona el grupo.',E:'Me divierte imaginar la historia de cada persona.',R:'Ayudo en lo práctico: servir, recoger, lo que haga falta.',I:'Termino en una conversación profunda sobre la vida.'},
+7:{I:'Enseñar a alguien cómo se arregla mientras lo hago.',E:'Buscarle una solución original con lo que tengo a mano.',A:'Conseguir a alguien que lo arregle bien y a buen precio.',C:'Pensar en a quién le hacía falta y cómo ayudarle mientras tanto.',O:'Preguntarme qué significa que se haya roto justo ahora.',S:'Resolverlo con una habilidad que tengo y que a otros les cuesta.'},
+8:{P:'Cuando descubro algo que nadie había visto.',R:'Cuando me pongo manos a la obra día tras día.',I:'Cuando lo comparto y alguien aprende con él.',C:'Cuando veo que ayuda a alguien que lo necesitaba.',O:'Cuando siento que tiene un sentido más profundo.'},
+9:{P:'Querer entender qué pasó.',Q:'Organizar lo necesario para que todo esté en orden.',E:'Crear algo para recordarle: unas palabras, una imagen, un gesto.',A:'Mover a la gente para que la familia se sienta arropada.',S:'Ofrecer lo que mejor sé hacer para honrar su memoria.'},
+10:{Q:'«Gracias a ti, todo salió como estaba previsto.»',R:'«Gracias por tu esfuerzo de cada día.»',I:'«Gracias a ti encontré mi camino.»',O:'«Contigo pude atravesar lo más oscuro.»',S:'«Lo que haces me inspira.»'},
+11:{E:'Ganas de imaginar un camino que nadie ha pensado.',R:'Ganas de ponerme a trabajar paso a paso hasta lograrlo.',I:'Curiosidad por la pregunta que esconde ese «imposible».',C:'Ganas de intentarlo si con ello ayudo a alguien.',O:'La intuición de que hay algo más allá que no se ve.'},
+12:{P:'Con un espacio para investigar, experimentar o inventar.',Q:'Ordenada, con cada cosa en su sitio.',A:'Abierta, para recibir gente y hacer contactos.',C:'Acogedora, donde cualquiera se sienta bienvenido.',S:'Con un espacio dedicado a eso que me apasiona.'},
+13:{I:'Explicar a todos cómo funciona el dinero de la casa.',E:'Inventar maneras originales de ahorrar sin renunciar a nada.',R:'Recortar lo que sobra y vivir con lo justo.',A:'Buscar cómo generar más ingresos con alguna oportunidad.',O:'Decidir según lo que siento que de verdad importa.',S:'Reservar una parte para invertir en mi talento.'},
+15:{P:'Un lugar donde descubrir algo: un fenómeno natural, un museo de ciencia.',Q:'Un viaje bien organizado, con todo planificado.',R:'Un lugar sencillo en la naturaleza, para caminar y hacer cosas con las manos.',A:'Una ciudad llena de vida, gente y oportunidades.',C:'Un viaje para ayudar en un proyecto solidario.'},
+16:{P:'Investigar la causa para entender qué pasó.',E:'Buscar una solución creativa que lo convierta en algo mejor.',I:'Preguntarme qué me enseña y compartirlo.',O:'Escuchar qué me dice mi intuición sobre por qué pasó.',S:'Repetirlo hasta que salga perfecto.'},
+24:{I:'Ayudar a los míos a soltar lo que ya no necesitan.',Q:'Planificar cada paso para que todo llegue a tiempo y etiquetado.',E:'Imaginar cómo voy a transformar el nuevo espacio.',R:'Cargar, montar y dejarlo todo listo con mis manos.',A:'Conseguir el mejor precio y que todos se animen a ayudar.',S:'Preparar un espacio para lo que mejor sé hacer.'},
+25:{P:'Haber descubierto algo nuevo.',Q:'Haber cumplido todo lo que me propuse.',R:'Haber trabajado con constancia en algo útil.',I:'Que alguien haya aprendido o crecido gracias a mí.',C:'Haber ayudado a alguien que lo necesitaba.'},
+26:{E:'Busco una forma nueva y propia de hacerlo.',I:'Siento ganas de enseñarlo.',A:'Pienso cómo darlo a conocer.',C:'Lo pongo al servicio de quien lo necesita.',O:'Siento que me conecta con algo más grande.'}
+};
+for(const k in EXTRA)Object.assign(ALLQ[k][1],EXTRA[k]);
+const Qs=[0,1,2,3,4,5,6,7,8,9,14,10,11,12,13,15,16,24,25,26,29].map(k=>ALLQ[k]);
+const CTX=['Lo que hago hoy nace más de lo que siento que de lo que aprendí a hacer.','Mi forma de vida actual me deja espacio para ser quien soy.','Siento que hay algo mío esperando a salir.'];
+const IKQ=[['amo','Lo que amas','¿Qué añadirías?',['G','D']],['bueno','En lo que eres bueno','¿Qué añadirías?',['H','C']],['mundo','Lo que el mundo necesita','¿Quién está mejor gracias a lo que tú ofreces? ¿Qué ofreces con gusto, sin esperar nada a cambio?',null],['pago','Aquello por lo que pueden pagarte','¿De qué vives hoy? ¿De qué te gustaría vivir?<br><span style="font-weight:400;color:var(--soft)">No todo talento tiene que convertirse en trabajo. Si hoy no puedes vivir de él, ¿qué espacio puedes darle en tu semana?</span>',null]];
+// Hawkins: desde dónde vives tu talento. [desde la necesidad, desde lo que eres]
+const DESDE={I:['Enseño para que me necesiten','Acompaño para que vuelen'],Q:['Controlo para sentirme a salvo','Ordeno para que la vida fluya mejor'],E:['Creo para que me aprueben','Creo porque es mi manera de respirar'],A:['Convenzo para ganar','Comparto aquello en lo que creo'],C:['Doy para que me quieran','Doy porque el amor me sobra'],R:['Me esfuerzo porque toca','Trabajo en paz y dejo algo bien hecho'],P:['Investigo para tener razón','Descubro para mejorar la vida'],O:['Me escondo para que no me rechacen','Ofrezco lo que percibo con naturalidad'],S:['Brillo para que me admiren','Brillo, y mi luz anima a otros']};
+const SC=['Nada','Poco','Me identifico','Mucho'];
+const ND=['Sí','Lo sospecho','No','Prefiero no decirlo'];
+const NA=RET.length,NB=Qs.length,NT=NA+NB+1,KEY='talentos-v8';
+const blank=()=>({ik:{},de:{},fase:0,nd:null,i:-1,la:{},a:{},none:{},own:{},n:{},ctx:[null,null,null],ordA:null,ordB:{}});
+let st=blank();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ordA)st=Object.assign(blank(),s)}catch(e){}
+const shuf=o=>{o=o.slice();for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}return o};
+if(st.ver!==5){st.la={};st.ver=5}
+if(!st.v9){st.a={};st.none={};st.own={};st.n={};st.ordB={};if(st.i>RET.length)st.i=-1;st.v9=1;st.v6=1}
+if(st.ver===5&&!st.v6){[2,7,14,17].forEach(k=>{delete st.a[k];delete st.none[k];delete st.own[k];delete st.n[k];delete st.ordB[k]});if(st.i>RET.length)st.i=-1;st.v6=1}
+// Orden fijo, igual para todas las personas. En las situaciones, cada talento ocupa siempre la misma letra: a Infinito, b Cuadrado, c Elipse, d Triángulo, e Círculo, f Rectángulo, g Pentágono, h Rombo, i Estrella.
+const FIJO_A=[5, 8, 16, 14, 13, 6, 0, 11, 2, 15, 17, 7, 4, 1, 3, 9, 12, 10],FIJO_B='IQEACRPOS';
+const cambia=String(st.ordA)!==String(FIJO_A);
+st.ordA=FIJO_A.slice();st.ordB={};for(let k=0;k<NB;k++)st.ordB[k]=FIJO_B.split('');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const app=document.getElementById('app'),nav=document.getElementById('nav'),bar=document.getElementById('bar'),next=document.getElementById('next'),back=document.getElementById('back');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L='abcdefghi';
+const prog=lab=>{document.getElementById('count').textContent=lab;document.getElementById('fill').style.width=`${Math.max(st.i,0)/NT*100}%`};
+const done=()=>{let k=0;while(k<NA&&(st.la[st.ordA[k]]||[]).length)k++;if(k<NA)return k;let b=0;while(b<NB&&((st.a[b]||[]).length===2||(st.none[b]&&(st.own[b]||'').trim())))b++;return NA+b};
+
+if(cambia&&st.i>0&&st.i<NA)st.i=done();
+let impMsg='';
+function importTxt(t){
+  const invT={};for(const k in T)invT[T[k]]=k;const invO={};for(const k in OPL)invO[OPL[k]]=k;
+  const n=blank();n.ver=st.ver;n.v6=1;n.v9=1;n.ordA=st.ordA;n.ordB=st.ordB;let na=0,ns=0;
+  const act=(t.match(/Actividades: (.*)/)||[])[1];
+  if(act)act.split(' · ').forEach(x=>{const m=x.match(/«(.+?)»: (.+)$/);if(!m)return;const k=RET.findIndex(r=>r[1]===m[1]);const c=invO[m[2].split(' + ')[0].trim()];if(k>=0&&c){n.la[k]=[c];na++}});
+  const si=(t.match(/Situaciones: (.*)/)||[])[1];
+  if(false&&si)si.split(' · ').forEach(x=>{const m=x.match(/^(\d+):(.*)$/);if(!m)return;const k=+m[1]-1;if(k<0||k>=NB||[2,7,14,17].includes(k))return;const ts=m[2].split('+').map(y=>invT[y.trim()]).filter(Boolean);if(ts.length===2&&ts.every(z=>Qs[k][1][z])){n.a[k]=ts;ns++}});
+  const c=t.match(/Contexto \(0-3\): (\d), (\d), (\d)/);if(c)n.ctx=[+c[1],+c[2],+c[3]];
+  const d=(t.match(/Neurodivergencia: ([^\n·]+)/)||[])[1];if(d){const ix=ND.indexOf(d.trim());if(ix>=0)n.nd=ix}
+  if(!na)return 'No he encontrado respuestas en el texto pegado.';
+  st=n;save();const left=RET.filter((_,k)=>!(st.la[k]||[]).length).length+Qs.filter((_,k)=>!(st.a[k]||[]).length).length;
+  return `Respuestas recuperadas: ${na} actividades. Las situaciones son nuevas. Te quedan ${left} por responder.`}
+function render(){
+  document.getElementById('share').hidden=true;
+  window.scrollTo(0,0);
+  if(st.i<0){bar.hidden=true;nav.hidden=true;const started=Object.keys(st.la).length>0||Object.keys(st.a).length>0;
+    const entrar=()=>{st.i=done();if(st.i===0){st.cv0=0;st.cv1=0}st.p2=0;save();render()};
+    if(!st.p2){app.innerHTML=`<section class="intro"><div class="marca"><img src="${LOGO}" alt="Flor colibrí, logo de Karina Caldas Senin"><span class="ante">Karina Caldas Senin</span></div><h1><span class="test">Test</span>Descubre tu talento</h1>
+    <div class="how exito osc" style="background:var(--noche)"><h2>¿Por qué es necesario descubrir nuestros talentos innatos?</h2><p>Cuando vives desde lo que eres, desde lo que has venido a ofrecer al mundo, lo que haces tiene mucho sentido, aun cuando nadie lo aplauda.</p><p>Solemos buscar el éxito fuera: en lo que tenemos, en lo que logramos, en el reconocimiento externo. La experiencia del éxito comienza dentro de uno mismo, y el afuera se transforma como consecuencia de ello.</p></div>
+    <div class="how orden" style="background:var(--euca)"><h2>La clave del éxito</h2><p>Muchas personas buscan el éxito y no lo encuentran. Simplemente lo están buscando donde no está.</p>
+    <p>Solemos creer que es necesario hacer, para tener y luego ser esas personas importantes, reconocidas y exitosas que deseamos ser.</p>
+    <div class="sht" role="img" aria-label="Hacer, después Tener, después Ser"><b class="hacer">Hacer</b><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M21 1l5 5-5 5"/></svg><b class="tener">Tener</b><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M21 1l5 5-5 5"/></svg><b class="ser">Ser</b></div>
+    <p>En verdad, el éxito comienza dentro de nosotros. Es el pensamiento inverso al de la mayoría: primero descubrimos lo que somos, los talentos innatos; luego nos permitimos expresarlos a través de acciones alineadas con ellos, y todo lo demás (tener) vendrá por añadidura.</p>
+    <div class="sht" role="img" aria-label="Ser, después Hacer, después Tener"><b class="ser">Ser</b><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M21 1l5 5-5 5"/></svg><b class="hacer">Hacer</b><svg viewBox="0 0 28 12" aria-hidden="true"><path d="M1 6h25M21 1l5 5-5 5"/></svg><b class="tener">Tener</b></div>
+    <blockquote>«Lo que crea el éxito es lo que somos.»<cite>Dr. David R. Hawkins, <i>El éxito es para ti</i></cite></blockquote></div>
+    <button class="btn main" id="go0" style="width:100%">${started?'Continuar donde lo dejé':'Continuar'}</button></section>`;
+    document.getElementById('go0').onclick=()=>{if(started)entrar();else{st.p2=1;save();render()}};return}
+    app.innerHTML=`<section class="intro"><p class="ante" style="text-align:center;max-width:none;margin:8px 0 10px">Antes de empezar</p><h1>¿Qué vas a descubrir?</h1>
+    <div class="how" style="background:var(--euca)"><p style="margin:0"><b>Tus talentos.</b> Las habilidades innatas, que fluyen en ti con naturalidad, con poco esfuerzo, y que cuando las estás haciendo te olvidas del mundo porque te apasionan. Ken Robinson lo llama «tu Elemento». Cuando estás en él, el tiempo desaparece y te sientes tú.</p><p class="aviso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h14v11l-6 6H5zM13 20.5v-6h6M8.5 8h7M8.5 11.5h4"/></svg><span>Puede que ya lo vivas, o que aún no lo hayas descubierto.</span></p></div>
+    <div class="how" style="background:var(--perv)"><p><b>Tómate el tiempo que necesites.</b> Busca media hora para ti y silencia el móvil. Lee todas las opciones y siente cada pregunta antes de responder, sin contestar en automático. Cuanto más presente estés en tus respuestas, más fácil será hallar tus talentos innatos.</p>
+    <p style="margin:0">El test dura unos 30 minutos. Después podrás leer tu resultado y hacer algunos ejercicios de reflexión si te apetece.</p></div>
+    <div class="how" style="background:var(--eucaAz)"><p>Tus respuestas se guardan solo en este navegador.</p></div>
+    <button class="btn main" id="go" style="width:100%">Empezar</button><button class="lnk0" id="at0">Volver</button></section>`;
+    document.getElementById('go').onclick=entrar;document.getElementById('at0').onclick=()=>{st.p2=0;save();render()};return}
+  if(st.i===0&&!st.cv0){bar.hidden=true;nav.hidden=true;
+    app.innerHTML=`<section class="cover"><span class="ante">Antes de empezar</span><h1>Cómo responder</h1>
+    <p>Ante cada frase, pregúntate:</p>
+    <p class="big">¿Hacer esto me hace muy feliz?</p>
+    <p>O, aunque me salga bien, <i>no me apasiona, me deja apagado, frustrado o vacío.</i></p>
+    <div class="how exito" style="background:var(--euca);margin:6px 0;max-width:420px"><p style="margin:0"><b>Una pista:</b> fíjate en cómo terminas luego de hacerlo. Cuando algo es lo tuyo, puedes dedicarle horas y acabar sintiéndote lleno. Cuando no lo es, haces un poco y ya estás agotado.</p>
+    <blockquote>«Estar en tu Elemento te proporciona energía. Lo contrario te la arrebata.»<cite>Ken Robinson, <i>Encuentra tu Elemento</i></cite></blockquote></div>
+    <div class="how" style="background:var(--agua);text-align:left;margin:6px 0;max-width:420px"><p style="margin:0"><b>Si no sabes qué te apasiona,</b> no pasa nada: es más común de lo que parece. Responde por lo que te atrae, te da curiosidad o te despierta una envidia sana. Las situaciones te ayudarán a verlo.</p></div>
+    <button class="btn main" id="cv">Entendido</button><button class="lnk" id="cvb">Volver a la introducción</button></section>`;
+    document.getElementById('cv').onclick=()=>{st.cv0=1;save();render()};
+    document.getElementById('cvb').onclick=()=>{st.i=-1;st.p2=1;render()};return}
+  if(st.i===0&&!st.cv1){bar.hidden=true;nav.hidden=true;
+    app.innerHTML=`<section class="cover"><span class="ante">Parte 1 de 2 · Actividades</span><h1>Lo que te da vida</h1>
+    <p>Verás ${NA} actividades. En cada una, pregúntate qué es para ti.</p>
+    <p class="big">Selecciona una opción y presiona «Siguiente».</p>
+    <button class="btn main" id="cv">Empezar la parte 1</button><button class="lnk" id="cvb">Volver a «Cómo responder»</button></section>`;
+    document.getElementById('cv').onclick=()=>{st.cv1=1;save();render()};
+    document.getElementById('cvb').onclick=()=>{st.cv0=0;save();render()};return}
+  if(st.i===NA&&!st.cv2){bar.hidden=true;nav.hidden=true;
+    app.innerHTML=`<section class="cover"><span class="ante">Parte 2 de 2 · Situaciones</span><h1>Cuando tienes que elegir</h1>
+    <p>Verás ${NB} situaciones cotidianas, cada una con nueve opciones.</p>
+    <p class="big">Selecciona dos opciones en orden de importancia.</p>
+    <p>Primero, la que sientes más tuya; después, la segunda. Luego presiona «Siguiente».</p>
+    <p style="color:var(--soft);font-size:15px">Si ninguna te representa, podrás escribir tu propia respuesta.</p>
+    <button class="btn main" id="cv">Empezar la parte 2</button><button class="lnk" id="cvb">Volver a la parte 1</button></section>`;
+    document.getElementById('cv').onclick=()=>{st.cv2=1;save();render()};
+    document.getElementById('cvb').onclick=()=>{st.i=NA-1;save();render()};return}
+  bar.hidden=false;nav.hidden=false;back.disabled=false;
+  if(st.i<NA){const k=st.ordA[st.i],v=st.la[k]||[];prog(`Parte 1 · ${st.i+1} / ${NA}`);
+    app.innerHTML=`<section class="q"><div class="qn">Actividad ${st.i+1} de ${NA}</div><p class="hint" style="margin:0 0 6px">¿Qué es para ti…?</p><h2 style="margin-bottom:8px">${esc(RET[k][1])}</h2>
+    <p class="hint">Elige la opción que mejor describe tu relación con esto y pulsa «Siguiente».</p>
+    <div class="lk">${OP.map(([c,txt,lab])=>{const p=v.indexOf(c);return `<button class="opt ${p===0?'s1':p===1?'s2':''}" data-c="${c}"><span class="mk">${p===0?'✓':''}</span><span>${txt}</span></button>`}).join('')}</div></section>`;
+    app.querySelectorAll('.lk .opt').forEach(b=>b.onclick=()=>{st.la[k]=[b.dataset.c];save();render()});
+    next.disabled=!v.length;next.textContent='Siguiente';return}
+  if(st.i<NA+NB){const qi=st.i-NA,[q,o]=Qs[qi],sel=st.a[qi]||[],none=!!st.none[qi];prog(`Parte 2 · ${qi+1} / ${NB}`);
+    const hint=none?'Escribe con tus palabras lo que te nace en esta situación.':sel.length===0?'Toca la que sientes más tuya.':sel.length===1?'Ahora elige la segunda que más te resuena.':'Listo. Toca una para quitarla.';
+    app.innerHTML=`<section class="q"><div class="qn">Situación ${qi+1} de ${NB}</div><h2>${esc(q)}</h2>
+    <p class="hint">${hint}</p>
+    <div class="opts">${st.ordB[qi].map((t,j)=>{const p=sel.indexOf(t);return `<button class="opt ${p===0?'s1':p===1?'s2':''}" data-t="${t}"><span class="mk">${p===0?'1':p===1?'2':L[j]}</span><span>${esc(o[t])}</span></button>`}).join('')}
+    <button class="opt nn ${none?'s1':''}" id="none"><span class="mk">${none?'✓':'–'}</span><span>Ninguna me representa</span></button></div>
+    ${none?`<label class="nlab" for="own">Tu propia respuesta</label><textarea class="nota" id="own" placeholder="¿Qué harías o sentirías tú en esta situación?">${esc(st.own[qi]||'')}</textarea>`:''}
+    <label class="nlab" for="nota">Tus notas sobre esta pregunta</label>
+    <textarea class="nota" id="nota" placeholder="Lo que te ha costado, lo que echas en falta, cómo cambiarías la pregunta…">${esc(st.n[qi]||'')}</textarea></section>`;
+    document.getElementById('nota').oninput=e=>{st.n[qi]=e.target.value;save()};
+    const own=document.getElementById('own');
+    if(own)own.oninput=e=>{st.own[qi]=e.target.value;save();next.disabled=!e.target.value.trim()};
+    document.getElementById('none').onclick=()=>{st.none[qi]=!none;if(!none)st.a[qi]=[];save();render();const w=document.getElementById('own');if(w)w.focus()};
+    app.querySelectorAll('.opt[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;st.none[qi]=false;let s=(st.a[qi]||[]).slice();const p=s.indexOf(t);if(p>=0)s.splice(p,1);else if(s.length<2)s.push(t);else s[1]=t;st.a[qi]=s;save();render()});
+    next.disabled=none?!(st.own[qi]||'').trim():sel.length<2;next.textContent='Siguiente';return}
+  if(st.i===NA+NB){prog('Para terminar');
+    app.innerHTML=`<section class="ctx"><div class="qn">Tu momento actual</div><h2 style="font-size:clamp(23px,5vw,30px);margin-bottom:8px">Tres frases sobre cómo estás hoy</h2><p class="hint">No cambian tu resultado: ayudan a leerlo.</p>
+    ${CTX.map((c,k)=>`<p>${esc(c)}</p><div class="scale">${SC.map((s,v)=>`<button data-k="${k}" data-v="${v}" class="${st.ctx[k]===v?'on':''}">${s}</button>`).join('')}</div>`).join('')}
+    <p>¿Eres una persona neurodivergente, o lo sospechas? <span style="font-weight:400;color:var(--soft)">(autismo, TDAH, altas capacidades…) Opcional: si respondes, aparecerá en el resultado que guardes.</span></p><div class="scale">${ND.map((s,v)=>`<button data-nd="${v}" class="${st.nd===v?'on':''}">${s}</button>`).join('')}</div><p class="hint">Solo sirve para leer mejor tu resultado: algunas afinidades pueden reflejar cómo te regulas más que tu talento.</p></section>`;
+    app.querySelectorAll('.scale button').forEach(b=>b.onclick=()=>{if(b.dataset.nd!=null)st.nd=st.nd===+b.dataset.nd?null:+b.dataset.nd;else st.ctx[+b.dataset.k]=+b.dataset.v;save();render()});
+    next.disabled=st.ctx.some(v=>v===null);next.textContent='Ver mi resultado';return}
+  results()}
+
+function results(){
+  nav.hidden=true;bar.hidden=true;
+  const af={},mx={};ORDER.forEach(t=>{af[t]=0;mx[t]=0});
+  RET.forEach(([t],k)=>{const v=st.la[k]||[];af[t]+=(v.includes('G')||v.includes('D'))?3:v.includes('L')?2:0;mx[t]+=3});
+  ORDER.forEach(t=>af[t]=af[t]/mx[t]*100);
+  const pts={},ap={},f1={},f2={};ORDER.forEach(t=>{pts[t]=0;ap[t]=0;f1[t]=0;f2[t]=0});
+  Qs.forEach(([,o],k)=>{if(st.none[k])return;Object.keys(o).forEach(t=>ap[t]++);const s=st.a[k]||[];if(s[0]){pts[s[0]]+=2;f1[s[0]]++}if(s[1]){pts[s[1]]+=1;f2[s[1]]++}});
+  const el={},g={};ORDER.forEach(t=>{el[t]=ap[t]?pts[t]/(2*ap[t])*100:0;g[t]=WE*el[t]+WA*af[t]});
+  const rank=RANK=ORDER.slice().sort((a,b)=>g[b]-g[a]);
+  const kan={};for(const k in KANJI)kan[k]=KANJI[k].reduce((a,t)=>a+g[t],0)/3;
+  const cre={Conceptual:0,Artística:0,Intuitiva:0},cw={Conceptual:0,Artística:0,Intuitiva:0};ORDER.forEach(t=>{for(const c in CREA[t]){cre[c]+=g[t]*CREA[t][c];cw[c]+=CREA[t][c]}});for(const c in cre)cre[c]/=cw[c];
+  const n1=ORDER.slice().sort((a,b)=>f1[b]-f1[a]||f2[b]-f2[a]).filter(t=>f1[t]).slice(0,3),n2=ORDER.slice().sort((a,b)=>f2[b]-f2[a]).filter(t=>f2[t]).slice(0,3);
+  const coh=[];ORDER.forEach(t=>{const sel=f1[t]+f2[t];if(af[t]>=66&&ap[t]&&sel<=2)coh.push(`<b>${T[t]}</b>: lo marcas como pasión, pero casi no lo eliges en las situaciones. Puede ser una habilidad aprendida más que tu talento.`);if(af[t]<=33&&f1[t]>=3)coh.push(`<b>${T[t]}</b>: lo eliges a menudo, pero no lo marcas como pasión.`)});
+  const gl=RET.filter((_,i)=>(st.la[i]||[]).some(c=>c==='G'||c==='D'||c==='L')).length,dorm=gl<=1;
+  const ndOn=st.nd===0||st.nd===1,ndT=['Q','R','P','O','C','I'].filter(t=>rank.slice(0,4).includes(t));
+  const ND_T=['Q','R','P','O','C','I'];
+  const NDQ={C:'¿das desde el amor, o para que te acepten y evitar el conflicto?',Q:'¿esto te enciende o te calma?',R:'¿esto te enciende o te calma?',P:'¿es pasión por descubrir, o hiperfoco?',O:'¿es apertura a lo trascendente, o sensibilidad sensorial?',I:'¿es vocación de compartir, o un interés intenso que necesitas expresar?'};
+  const codes={};ORDER.forEach(t=>codes[t]=[]);RET.forEach(([t],i)=>codes[t].push(...(st.la[i]||[])));
+  const kind=t=>{const c=codes[t];if(c.includes('G')||c.includes('D'))return'activo';if(c.includes('L'))return'latente';if(c.includes('H'))return'herramienta';if(c.includes('C'))return'capacidad';if(c.includes('N'))return'necesidad';if(c.includes('M'))return'mascara';return''};
+  const has=(t,c)=>codes[t].includes(c)&&!codes[t].includes('G')&&!codes[t].includes('D');
+  const note=t=>{const A=af[t],E=el[t],n=[];const k=kind(t);
+    if(k==='activo'){const both=RET.filter(([tt],i)=>tt===t).every((_,j,arr)=>true)&&codes[t].filter(c=>c==='G'||c==='D').length>=2;n.push(!both?'Talento vivo en parte: una de sus dos actividades te apasiona.':codes[t].includes('G')?'Te apasiona y fluye: talento vivo.':'Despertó con el tiempo y hoy te apasiona: talento vivo.')}
+    else if(k==='latente')n.push('Te atrae, pero aún no lo has desarrollado: talento por despertar.');
+    else if(k==='herramienta')n.push('Te sale fácil, pero no te apasiona: es una herramienta al servicio de tu talento principal. Talento secundario.');
+    else if(k==='capacidad')n.push('Capacidad adquirida: lo haces bien, pero no te apasiona. Es una herramienta al servicio de tu talento principal. Talento secundario.');
+    else if(k==='necesidad')n.push('Te calma o te regula: más una necesidad que un talento.');
+    else if(k==='mascara')n.push('Lo haces para encajar o para que te acepten: más una máscara que un talento. En sesión: ¿qué pasaría si dejaras de hacerlo?');
+    if(A>=66&&E>=28)n.push('Coherente: te apasiona y lo eliges. Probablemente un talento vivo en ti.');
+    else if(A>=66&&(f1[t]+f2[t])<=2)n.push('Dices que te apasiona, pero casi no lo eliges. Puede ser una habilidad aprendida, un ideal o un talento que no te permites elegir. En sesión: ¿te sale solo o lo aprendiste?');
+    else if(A<=33&&E>=28)n.push('Lo eliges a menudo, pero no lo marcas como pasión. Puede ser un talento que aún no se nombra, o que las actividades no te describen. En sesión: ¿qué te atrae de esas respuestas?');
+    if(f1[t]>=4&&!(A>=66&&E>=28))n.push('Lo eliges a menudo en primer lugar: forma parte de tu núcleo.');
+    else if(f2[t]>=3&&f1[t]<=1)n.push('Aparece sobre todo como segunda opción: más un color que acompaña que el fondo.');
+    if(ndOn&&ND_T.includes(t)&&rank.slice(0,4).includes(t))n.push('Desde la neurodiversidad: '+NDQ[t]);
+    if(!n.length&&A<=33&&E<12)n.push('Poca presencia en las dos partes.');
+    return n.join(' ')};
+  const [a,b,c]=st.ctx;
+  let est;
+  if(c>=2&&b<=1)est='Hay algo tuyo pidiendo salir y tu vida actual le deja poco espacio. Tu talento parece <b>por despertar o bloqueado</b>: está ahí, y se nota su falta.';
+  else if(c>=2)est='Tu vida te deja espacio, y aun así sientes algo tuyo esperando. Tu talento parece estar <b>en expansión</b>: hay más por desplegar.';
+  else if(a>=2&&b>=2)est='Lo que haces nace de lo que sientes y tu vida te deja ser. Tu talento parece estar <b>vivo</b>.';
+  else est='Tus respuestas muestran un momento <b>de transición</b> entre lo que eres y cómo vives hoy. Conviene mirarlo con calma en sesión.';
+  const row=(lab,v,hi,sub)=>`<div class="row ${hi?'hi':''}"><span>${esc(lab)}</span><div class="tr"><i style="width:${Math.max(v,1).toFixed(1)}%"></i></div><b>${Math.round(v)} %</b></div>${sub?`<div style="font-size:13px;color:var(--soft);margin:-4px 0 8px">${sub}</div>`:''}`;
+  const maxK=Math.max(...Object.values(kan)),maxC=Math.max(...Object.values(cre));
+  const lst=(arr,f)=>arr.map(t=>`<b>${T[t]}</b> (${f[t]} de ${ap[t]})`).join(' · ')||'—';
+  const extra=k=>st.none[k]||(st.n[k]||'').trim();
+  const nn=Qs.map((_,k)=>k).filter(k=>st.none[k]),avisoN=nn.length>2;
+  const avK=`Ha respondido «Ninguna me representa» en ${nn.length} de ${NB} situaciones (${nn.map(k=>k+1).join(', ')}). No cuentan en los porcentajes, que se apoyan en las otras ${NB-nn.length}: valorar sus respuestas propias en sesión.`;
+  const txt=`Resultado Test de talentos v9 (60 % elección · 40 % actividades)\n`+(avisoN?`AVISO: ${avK}\n`:'')+rank.map(t=>`${T[t]}: ${Math.round(g[t])} % · actividades ${Math.round(af[t])} % · elección ${Math.round(el[t])} % (1.ª ${f1[t]} · 2.ª ${f2[t]} de ${ap[t]})`+(note(t)?`\n   → ${note(t)}`:'')).join('\n')
+   +(dorm?`\nPASIÓN DORMIDA: casi ninguna actividad marcada como pasión o atracción. En sesión: explorar desconexión, momento vital o dificultad para reconocer lo que se siente.`:'')+`\nNúcleo: ${n1.map(t=>T[t]).join(', ')} · Acompaña: ${n2.map(t=>T[t]).join(', ')}`
+   +`\nDesde dónde fluye: `+Object.entries(kan).map(([k,v])=>`${k} ${Math.round(v)} %`).join(', ')+`\nCreatividad: `+Object.entries(cre).map(([k,v])=>`${k} ${Math.round(v)} %`).join(', ')
+   +`\nContexto (0-3): ${st.ctx.join(', ')}`+(st.nd!=null?` · Neurodivergencia: ${ND[st.nd]}`:'')
+   +`\nActividades: `+st.ordA.map((k,j)=>[...RET[k],k,j]).map(([t,txt,k,j])=>`${j+1}. ${T[t]} «${txt}»: ${(st.la[k]||[]).map(c=>OPL[c]).join(' + ')||'-'}`).join(' · ')
+   +`\nSituaciones: `+Qs.map((q,k)=>`${k+1}:${st.none[k]?'NINGUNA':(st.a[k]||[]).map(t=>T[t]).join('+')}`).join(' · ')
+   +(Qs.some((q,k)=>extra(k))?`\nDetalle:\n`+Qs.map((q,k)=>extra(k)?`${k+1}. [${st.ordB[k].map((t,j)=>`${L[j]}=${T[t]}`).join(', ')}]`+(st.none[k]?`\n   Propia: ${(st.own[k]||'').trim()}`:'')+((st.n[k]||'').trim()?`\n   Nota: ${st.n[k].trim()}`:''):'').filter(Boolean).join('\n'):'');
+  app.innerHTML=`<section class="res"><h1>Descubre tu talento</h1>
+  <div class="pasos" id="pasos"><button class="paso" data-p="1" aria-expanded="false" aria-controls="v1"><i>✓</i><span><b>1. Test</b><small>Realizado · Ver tus respuestas</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div id="v1" class="cont" hidden>
+  <details class="sec resp"><summary><h3>Actividades</h3><span>${NA}</span></summary><ol>${st.ordA.map(k=>`<li><b>${RET[k][1]}</b>${(st.la[k]||[]).map(c=>`<span class="tx">${(OP.find(o=>o[0]===c)||[])[1]}</span>`).join('')}</li>`).join('')}</ol></details>
+  <details class="sec resp"><summary><h3>Situaciones</h3><span>${NB}</span></summary><ol>${Qs.map((q,k)=>`<li><b>${q[0]}</b>${st.none[k]?`<span class="tx">Con tus palabras: «${esc((st.own[k]||'').trim())}»</span>`:(st.a[k]||[]).map((t,j)=>`<span class="el"><i>${j+1}.ª</i>${q[1][t]}</span>`).join('')}${(st.n[k]||'').trim()?`<span class="nt">Tu nota: ${esc(st.n[k].trim())}</span>`:''}</li>`).join('')}</ol></details>
+  <details class="sec resp"><summary><h3>Tu momento</h3><span>${CTX.length}</span></summary><ol>${CTX.map((c,k)=>`<li><b>${c}</b><span class="tx">${SC[st.ctx[k]]||'Sin responder'}</span></li>`).join('')}</ol></details>
+  <button class="btn" id="rev" style="width:100%;margin-bottom:10px">Revisar mis respuestas</button><button class="btn" id="again" style="width:100%">Empezar de nuevo</button><button class="contraer" data-cerrar="1">Contraer <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
+  <button class="paso" data-p="2" aria-expanded="false" aria-controls="v2"><i>2</i><span><b>2. Lee tus resultados</b><small>15 min</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div id="v2" class="cont" hidden>
+  <div class="estado" style="background:var(--card);margin-bottom:18px"><b>Una pista, no una etiqueta.</b> Este resultado muestra hacia dónde apunta tu talento; cómo expresarlo lo eliges tú. Quédate con lo que reconozcas como tuyo.</div>
+  ${dorm?`<div class="estado" style="margin-bottom:18px"><b>Tu pasión parece dormida.</b> No significa que no tengas talento: puede estar esperando a despertar. Por eso tu resultado se apoya sobre todo en lo que elegiste en las situaciones.</div>`:''}${avisoN?`<div class="estado" id="avisoN"><b>Has respondido con tus propias palabras en ${nn.length} de las ${NB} situaciones.</b> Como en ellas no te has visto representado o representada, no se han tenido en cuenta en el cálculo de este resultado. Karina las valorará contigo en la sesión para incluirlas y ajustar tu resultado.</div>`:''}
+  <p class="ikq">Tus tres talentos más altos. Abre cada uno para ver su infografía.</p>
+  <div class="abre" style="margin-bottom:20px">${rank.slice(0,3).map((t,k)=>`<a href="#${SL[t]}"><span><small>${['Principal','Segundo','Tercero'][k]} · ${Math.round(g[t])} %</small><strong>${T[t]}</strong></span><span>Abrir</span></a>`).join('')}</div>
+  <div class="sec"><h3>Los nueve talentos</h3><p class="note" style="margin:0 0 10px">Puedes leer los nueve perfiles, no solo los tuyos. Toca el que quieras.</p>${rank.map((t,k)=>`<a class="fila" href="#${SL[t]}">${row(T[t],g[t],k<3)}<svg class="ir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`).join('')}</div>
+  <div class="sec" style="background:var(--ft)"><h3>Talentos secundarios: herramientas al servicio de tu talento principal</h3><p style="margin:0">Hay otras cosas que se te dan bien: unas te salen fácil y otras las aprendiste con la vida, pero no te apasionan. A esas habilidades o capacidades las llamaremos herramientas, y podrán estar al servicio de tu talento y tu propósito.</p>${(()=>{const li=(c)=>ORDER.filter(t=>has(t,c)).map(t=>T[t]);return [['Te salen fácil','H'],['Capacidades aprendidas','C'],['Te calman o te regulan','N']].map(([n,c])=>li(c).length?`<p style="margin:10px 0 0"><b>${n}</b>: ${li(c).join(' · ')}.</p>`:'').join('')})()}</div>
+  <div class="sec"><h3>¿Desde dónde fluye tu talento?</h3>${Object.keys(kan).map(k=>row(k,kan[k],kan[k]===maxK,kan[k]===maxK?FLUYE[k]:'')).join('')}</div>
+  <div class="sec"><h3>Tipo de creatividad</h3>${Object.keys(cre).map(k=>row(k,cre[k],cre[k]===maxC)).join('')}</div>
+    <details class="notas"><summary>Ver más detalle</summary><div class="det">
+  <div class="sec"><h3>Cuando tienes que elegir</h3><p style="margin:0 0 8px"><b style="color:var(--terra)">Núcleo</b>, lo que eliges primero: ${lst(n1,f1)}</p><p style="margin:0"><b style="color:var(--salvia)">Te acompaña</b>, lo que eliges en segundo lugar: ${lst(n2,f2)}</p><p class="note">Entre paréntesis, cuántas veces lo elegiste de las veces que apareció.</p></div>
+  <div class="sec"><h3>Tu momento</h3><div class="estado">${est}</div></div>
+  </div></details>
+  <div class="sec" style="background:var(--ft)"><p style="margin:0 0 12px">Los resultados de este test dan una primera aproximación. <b>¿Cuán identificado te sientes?</b></p><p style="margin:0">Si quieres, en el siguiente paso puedes reflexionar sobre ellos con calma.</p></div>
+  <button class="contraer" data-cerrar="2">Contraer <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
+  <button class="paso" data-p="3" aria-expanded="false" aria-controls="v3"><i>3</i><span><b>3. Reflexiona sobre tus resultados</b><small>20–30 min, a tu ritmo</small><small id="prog3"></small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div id="v3" class="cont" hidden>
+  <p class="lead" style="margin-top:-4px">Lo que escribas se guarda en este navegador.</p>
+  <div class="sec" style="background:var(--ft)"><h3>¿Desde dónde vives tu talento?</h3>
+  <p style="margin:0 0 12px">Ya sabes hacia dónde apunta tu talento. Ahora mira desde dónde lo vives. El mismo talento puede nacer de la necesidad de demostrar algo o de la alegría de ser quien eres. Por fuera puede parecer igual; por dentro, no.</p>
+  <p style="margin:0">Recuerda el orden: <b>ser, hacer, tener.</b></p></div>
+  <div class="sec"><h3>¿Cuál reconoces más en ti hoy?</h3><p class="note" style="margin:0 0 6px">En cada talento, toca una frase. Ninguna es mejor que la otra: solo mira con sinceridad dónde estás ahora.</p>
+  ${rank.slice(0,3).map(t=>`<div class="desde" role="group" aria-label="${T[t]}"><h4>${T[t]}</h4><div>${DESDE[t].map((f,j)=>`<button data-de="${t}" data-j="${j}" aria-pressed="${st.de[t]===j}">${f}</button>`).join('')}</div></div>`).join('')}</div>
+  <div class="sec"><label class="ikq" for="ik-nada">Si ya no tuvieras nada que demostrar, ¿qué harías igual?</label><textarea class="nota ik" id="ik-nada" data-ik="nada">${esc(st.ik.nada||'')}</textarea></div>
+  <div class="sec" style="background:var(--ft)"><h3>¿Hacia dónde lo llevas? Tu ikigai</h3><p style="margin:0 0 12px">Ikigai es una palabra japonesa que suele traducirse como «aquello por lo que vale la pena vivir» (Héctor García y Francesc Miralles). No tiene por qué ser un trabajo ni algo grande, y puede cambiar a lo largo de la vida.</p><p style="margin:0">Tu resultado ya te da pistas sobre dos de estas cuatro preguntas. Las otras dos solo puedes responderlas tú.</p></div>
+  ${IKQ.map(([k,ti,q,cs],j)=>{const li=cs?RET.filter((_,i)=>(st.la[i]||[]).some(c=>cs.includes(c))).map(r=>r[1]):[];return `<div class="sec"><h3>${j+1}. ${ti}</h3>${cs?(li.length?`<p class="note" style="margin:0 0 6px">En el test marcaste:</p><ul class="ikl">${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="note" style="margin:0 0 10px">En el test no marcaste ninguna actividad así. Escribe lo que te venga.</p>`):''}<label class="ikq" for="ik-${k}">${q}</label><textarea class="nota ik" id="ik-${k}" data-ik="${k}">${esc(st.ik[k]||'')}</textarea></div>`}).join('')}
+  <div class="sec" style="background:var(--ft)"><h3>Mi ikigai hoy</h3><label class="ikq" for="ik-hoy">Escribe en una frase lo que une tus respuestas.</label><textarea class="nota ik" id="ik-hoy" data-ik="hoy">${esc(st.ik.hoy||'')}</textarea>
+  <h3 style="margin-top:22px">Un primer paso</h3><label class="ikq" for="ik-paso">¿Qué pequeña acción puedes hacer esta semana?</label><textarea class="nota ik" id="ik-paso" data-ik="paso">${esc(st.ik.paso||'')}</textarea></div>
+  <div class="sec" style="background:var(--noche);color:#F5F8F7"><h3 style="color:var(--euca)">Llévate esto</h3><p style="margin:0">No tienes que convertirte en otra persona para que tu vida tenga éxito. Empieza por algo pequeño: hoy, reconoce de corazón algo bueno en alguien. Según Hawkins, lo que fortaleces en los demás también crece en ti.</p></div>
+  <button class="contraer" data-cerrar="3">Contraer <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
+  <button class="paso" data-p="4" aria-expanded="false" aria-controls="v4"><i>4</i><span><b>4. Profundiza</b><small>En sesión</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  <div id="v4" class="cont" hidden>
+  <div class="sec" style="background:var(--ft)"><h3>¿Para qué puede servirme revisar los resultados en una sesión?</h3><p style="margin:0 0 12px">El resultado del test muestra hacia dónde apunta tu talento. La sesión sirve para ver qué lo sostiene y qué lo frena.</p><p style="margin:0">Cada talento tiene su luz. También tiene una herida, unas necesidades y unas creencias que pueden apagarlo. Todo eso se vive de manera distinta en cada persona, y por eso lo miramos en sesión.</p></div>
+  <div class="sec"><h3>¿Qué trabajamos en la sesión?</h3><ul class="prof">
+  <li><b>La herida</b> que suele acompañar a cada talento y la máscara con la que te proteges.</li>
+  <li><b>Las creencias limitantes</b> que te impiden expresarlo.</li>
+  <li><b>Las emociones</b> que aprendiste a callar.</li>
+  <li><b>Lo que lo nutre</b> y lo que necesita para florecer.</li>
+  <li><b>Cómo se combinan</b> tus tres talentos más altos: ${rank.slice(0,3).map(t=>T[t]).join(', ').replace(/, ([^,]*)$/,' y $1')}.</li>
+  ${nn.length?`<li><b>Lo que respondiste con tus propias palabras,</b> para incluirlo en tu resultado.</li>`:''}<li><b>Un paso concreto</b> para llevar tu talento a tu vida de hoy.</li></ul></div>
+  <div class="sec" style="background:var(--ft)"><p style="margin:0 0 12px">Soy Karina Caldas Senin, terapeuta especializada en crecimiento y desarrollo personal. Podemos profundizar en tus resultados en una sesión individual si te apetece, para clarificar dudas e interpretarlos juntos.</p><div class="dos"><a class="btn main cita" href="https://calendar.google.com/calendar/appointments/AcZssZ2m1pKHKCUunxNl9VGVUsildb97V-X0VOLvL9w=" target="_blank" rel="noopener"><i>1</i><span>Reserva una sesión presencial u online</span></a><button class="btn main" id="envia2"><i>2</i><span>Guarda tu resultado y tráelo a la sesión</span></button></div></div><button class="contraer" data-cerrar="4">Contraer <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div></div>
+  <details class="sec autores"><summary><h3>Agradecimientos y fuentes</h3><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="au"><p style="margin:0 0 10px">Esta propuesta ha sido creada por Karina Caldas Senin a partir de su experiencia y de la obra de varios autores que han investigado el despliegue del potencial humano.</p><ul><li>David R. Hawkins, <i>El éxito es para ti</i> (El Grano de Mostaza, 2017)</li><li>Ken Robinson con Lou Aronica, <i>Encuentra tu Elemento</i> (Conecta, 2013)</li><li>Tony Estruch, <i>Geniotipo</i> (Planeta, 2022)</li><li>María Beltrán Ortega, <i>La luz en el talento</i> (2024)</li><li>John L. Holland, modelo RIASEC de intereses y profesiones</li><li>Héctor García y Francesc Miralles, <i>El método Ikigai</i> (Aguilar, 2017)</li><li>Andrés Zuzunaga, diagrama del propósito (2012)</li></ul><p class="note">Por orden de aparición. Síntesis y textos: Karina Caldas Senin.</p></div></details></section>`;
+  const dlg=document.getElementById('dlg');
+  dlg.innerHTML=`<div class="cab"><h2 id="dlgT">Guarda tu resultado</h2><button class="btn" id="cierra">Cerrar</button></div>
+  <p style="margin:0 0 16px">Guárdalo y tráelo a la sesión. Si más adelante añades tus reflexiones, vuelve a guardarlo.</p>
+  <label class="nlab" for="nm" style="margin-top:0">Tu nombre</label><input class="fld" id="nm" autocomplete="name" placeholder="Para que figure en tu resultado" value="${esc(st.name||'')}">
+  <div class="btns"><button class="btn main" id="pdf">Guardar en PDF</button><button class="btn" id="toMe" style="background:var(--card)">Guardar solo la imagen</button></div><p class="cap" id="msg" role="status" style="margin:10px 0 0"></p>
+  <img class="card-img" id="cimg" alt="Imagen con tu resultado">
+  <p style="font-size:14px;margin:8px 0 0">El PDF incluye tu resultado, tus respuestas, lo que hayas escrito y unas notas técnicas para la sesión${st.nd!=null?', y también lo que has indicado sobre neurodivergencia':''}. Se queda contigo: no se envía a nadie.</p>`;
+  const share=document.getElementById('share');share.hidden=false;
+  document.getElementById('envia2').onclick=()=>{prev();dlg.showModal();dlg.scrollTop=0};
+  document.getElementById('cierra').onclick=()=>dlg.close();
+  const hechas=()=>rank.slice(0,3).filter(t=>st.de[t]!=null).length+['nada','amo','bueno','mundo','pago','hoy','paso'].filter(k=>(st.ik[k]||'').trim()).length;
+  const estado3=()=>{const h=hechas();return h===0?'sin empezar':h===10?'completa':`a medias (${h} de 10)`};
+  const ver=(f,mover)=>{st.fase=f;save();app.querySelectorAll('.pasos button.paso').forEach(b=>{const on=+b.dataset.p===f;b.setAttribute('aria-expanded',on);document.getElementById('v'+b.dataset.p).hidden=!on;if(on&&mover)b.scrollIntoView({block:'start'})})};
+  app.querySelectorAll('button.paso').forEach(b=>b.onclick=()=>ver(st.fase===+b.dataset.p?0:+b.dataset.p,true));
+  app.querySelectorAll('[data-cerrar]').forEach(b=>b.onclick=()=>{const n=b.dataset.cerrar;ver(0);document.getElementById('pasos').scrollIntoView({block:'start'});app.querySelector(`button.paso[data-p="${n}"]`).focus({preventScroll:true})});ver([1,2,3,4].includes(st.fase)?st.fase:0);
+  app.querySelectorAll('[data-de]').forEach(b=>b.onclick=()=>{const t=b.dataset.de,j=+b.dataset.j;if(st.de[t]===j)delete st.de[t];else st.de[t]=j;save();app.querySelectorAll(`[data-de="${t}"]`).forEach(x=>x.setAttribute('aria-pressed',st.de[t]===+x.dataset.j));prev()});
+  document.getElementById('rev').onclick=()=>{st.i=0;save();render()};
+  const fecha=new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'});
+  const ikT=()=>{const de=rank.slice(0,3).filter(t=>st.de[t]!=null).map(t=>`${T[t]}, ${st.de[t]?'desde lo que soy':'desde la necesidad'}: «${DESDE[t][st.de[t]]}»`);
+    const l=[['nada','Si ya no tuviera nada que demostrar, haría igual'],...IKQ.map(q=>[q[0],q[1]]),['hoy','Mi ikigai hoy'],['paso','Un primer paso']].filter(([k])=>(st.ik[k]||'').trim()).map(([k,n])=>`${n}: ${st.ik[k].trim()}`);
+    return `\n\n— Fase 3, reflexión: ${estado3()} —`+(de.length?`\nDesde dónde lo vivo hoy:\n`+de.join('\n'):'')+(l.length?`\n`+l.join('\n'):'')};
+  const plano=h=>h.replace(/<[^>]+>/g,'');
+  const ses=`\n\n— Notas para la sesión —\n`+(coh.length?`Para mirar:\n${coh.map(plano).join('\n')}\n`:'')+`¿Entre qué personas se siente en su sitio?\n¿Qué le impide hacer lo que quiere, y qué cambiaría si lo superase?\nPara casa: escribir una carta sobre sí mismo o sí misma en tercera persona, como si alguien le recomendara.`;
+  const msg=m=>{document.getElementById('msg').textContent=m};
+  const prev=()=>{const h=hechas();document.getElementById('prog3').textContent=h?(h===10?'Completa':`${h} de 10 respuestas`):''};prev();
+  app.querySelectorAll('.ik').forEach(e=>e.oninput=()=>{st.ik[e.dataset.ik]=e.value;save();prev()});
+  let blob=null;
+  const draw=async()=>{try{await Promise.all(['300 80px "Cormorant Garamond"','400 50px "Cormorant Garamond"','italic 400 40px "Cormorant Garamond"','400 30px Inter','500 26px Inter'].map(f=>document.fonts.load(f)))}catch(e){}
+    const W=1080,H=1560,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+    const rr=(X,Y,w,h,r,col)=>{x.fillStyle=col;x.beginPath();x.roundRect(X,Y,w,h,r);x.fill()};
+    const sp=(t,X,Y,ls)=>{x.letterSpacing=ls+'px';x.fillText(t,X,Y);x.letterSpacing='0px'};
+    x.fillStyle='#F5F8F7';x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='alphabetic';
+    const lg=new Image();lg.src=LOGO;try{await lg.decode();x.drawImage(lg,W/2-60,60,120,120*lg.height/lg.width)}catch(e){}
+    x.fillStyle='#4E4878';x.font='500 22px Inter';sp('KARINA CALDAS SENIN',W/2,232,7);
+    x.fillStyle='#3B355A';x.font='300 92px "Cormorant Garamond",Georgia,serif';x.fillText('Tus talentos',W/2,345);
+    const nm=(st.name||'').trim();x.fillStyle='#5F5984';x.font='400 28px Inter';x.fillText((nm?nm+' · ':'')+fecha,W/2,398);
+    const cw=300,gp=24,y0=450;rank.slice(0,3).forEach((t,k)=>{const X=(W-3*cw-2*gp)/2+k*(cw+gp);rr(X,y0,cw,190,24,k?'#FFFFFF':'#B4BEDC');
+      x.fillStyle='#4E4878';x.font='500 20px Inter';sp(['PRINCIPAL','SEGUNDO','TERCERO'][k],X+cw/2,y0+50,5);
+      x.fillStyle='#3B355A';x.font='400 52px "Cormorant Garamond",Georgia,serif';x.fillText(T[t],X+cw/2,y0+118);
+      x.font='400 28px Inter';x.fillStyle=k?'#5F5984':'#3B355A';x.fillText(Math.round(g[t])+' %',X+cw/2,y0+162)});
+    rr(60,680,W-120,560,28,'#FFFFFF');x.textAlign='left';x.fillStyle='#3B355A';x.font='400 44px "Cormorant Garamond",Georgia,serif';x.fillText('Los nueve talentos',110,750);
+    rank.forEach((t,k)=>{const Y=810+k*50;x.fillStyle='#3B355A';x.font=(k<3?'500':'400')+' 26px Inter';x.textAlign='left';x.fillText(T[t],110,Y);
+      rr(330,Y-16,540,14,7,'#E0EEEB');rr(330,Y-16,Math.max(14,540*Math.min(g[t],100)/100),14,7,k<3?'#726BA3':'#9A95C6');
+      x.textAlign='right';x.fillText(Math.round(g[t])+' %',W-110,Y)});
+    x.textAlign='center';x.fillStyle='#5F5984';x.font='400 24px Inter';
+    x.fillText('Fluye desde: '+Object.entries(kan).sort((a,b)=>b[1]-a[1])[0][0]+'   ·   Creatividad: '+Object.entries(cre).sort((a,b)=>b[1]-a[1])[0][0].toLowerCase(),W/2,1290);
+    rr(60,1330,W-120,150,28,'#B3D0D2');x.fillStyle='#3B355A';x.font='italic 400 36px "Cormorant Garamond",Georgia,serif';
+    x.fillText('Es una primera aproximación:',W/2,1392);x.fillText('en la sesión se clarificarán y ajustarán los resultados.',W/2,1440);
+    x.fillStyle='#4E4878';x.font='500 20px Inter';sp('KARINACALDAS.COM',W/2,1525,5);
+    const im=document.getElementById('cimg');if(im)im.src=c.toDataURL('image/png');
+    blob=await new Promise(r=>c.toBlob(r,'image/png'))};
+  const file=()=>blob?new File([blob],`Mis talentos${(st.name||'').trim()?' - '+st.name.trim():''}.png`,{type:'image/png'}):null;
+  draw();
+  document.getElementById('nm').oninput=e=>{st.name=e.target.value;save();prev();clearTimeout(window._dt);window._dt=setTimeout(draw,400)};
+  const enMarco=window.top!==window,avisoMarco='Aquí, dentro de Claude, no se puede guardar. En la web sí funcionará.';
+  document.getElementById('pdf').onclick=async()=>{await draw();const b=(h,t)=>`<h2>${h}</h2><div class="tx">${esc(t.trim())}</div>`;
+    document.getElementById('imp').innerHTML=`<img src="${document.getElementById('cimg').src}" alt="">`+b('Mis reflexiones',ikT().replace(/^\s*— Fase 3, reflexión: (.*) —/,(m,e)=>`Fase 3: ${e}.`))+b('Detalle para la sesión',txt.replace(/ · (?=\d+\. )/g,'\n').replace('Actividades: 1.','Actividades:\n1.'))+b('Notas para la sesión',ses.replace(/^\s*— Notas para la sesión —/,''));
+    if(enMarco){msg(avisoMarco);return}
+    const im=document.querySelector('#imp img');try{await im.decode()}catch(e){}
+    const tt=document.title;document.title='Mi talento'+((st.name||'').trim()?' - '+st.name.trim():'');window.print();document.title=tt;msg('Elige «Guardar como PDF». En iPhone: Compartir y Guardar en Archivos.')};
+  document.getElementById('toMe').onclick=async()=>{await draw();const f=file();
+    try{if(f&&matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+    if(f&&!enMarco){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();msg('Imagen guardada en tus descargas.');return}
+    msg(enMarco?avisoMarco+' Puedes mantener pulsada la imagen para guardarla.':'Mantén pulsada la imagen para guardarla.')};
+  document.getElementById('again').onclick=e=>{if(!e.currentTarget.dataset.ok){e.currentTarget.dataset.ok=1;e.currentTarget.textContent='¿Borrar todo y empezar? Toca otra vez';return}try{localStorage.removeItem(KEY)}catch(e){}st=blank();history.replaceState(null,'','#inicio');location.reload()};
+}
+next.onclick=()=>{if(st.i<=NA+NB){st.i++;save();render()}};
+back.onclick=()=>{if(st.i===NA){st.cv2=0;save();render()}else if(st.i>0){st.i--;save();render()}else{st.cv1=0;save();render()}};
+render();
+// Infografías: solo se abren cuando hay un resultado. La dirección (#infinito…) permite volver con el botón Atrás.
+const guia=document.getElementById('guia'),NAME={};for(const k in SL)NAME[SL[k]]=T[k];
+let pos=0;
+function ruta(){
+  const h=location.hash.slice(1),ok=RANK&&st.i>NA+NB&&NAME[h];
+  if(!ok){if(NAME[h])history.replaceState(null,'','#inicio');if(!guia.hidden){guia.hidden=true;app.hidden=false;window.scrollTo({top:pos,behavior:'instant'})}return}
+  if(guia.hidden)pos=window.scrollY;
+  app.hidden=true;guia.hidden=false;
+  const ln=s=>`<a href="#${s}"${s===h?' aria-current="page"':''}>${NAME[s]}</a>`,top=RANK.slice(0,3).map(t=>SL[t]),rest=RANK.slice(3).map(t=>SL[t]);
+  document.getElementById('gnav').innerHTML='<a class="volver" href="#resultado">Volver a mi resultado</a>'+top.concat(rest).map(ln).join('');
+  {const g=document.getElementById('gnav'),c=g.querySelector('[aria-current]');if(c)g.scrollLeft=c.offsetLeft-(g.clientWidth-c.offsetWidth)/2}
+  guia.querySelectorAll('section').forEach(s=>{const on=s.dataset.p===h;s.hidden=!on;
+    if(on)s.querySelector('.mis').innerHTML=`<p>Tus tres talentos más altos</p><div class="pills">${top.map(ln).join('')}</div><details class="otros"><summary>Ver los otros seis perfiles</summary><div class="pills">${rest.map(ln).join('')}</div></details><a class="volver" href="#resultado">Volver a mi resultado</a>`});
+  window.scrollTo({top:0,behavior:'instant'})}
+window.addEventListener('hashchange',ruta);ruta();
+}
+</script>
+</body>
+</html>
