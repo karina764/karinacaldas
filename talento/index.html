@@ -6,6 +6,7 @@
 <title>Descubre tu talento</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
+<meta name="claude:search" content="Recorrido completo del test de talentos: introducción, 18 actividades, 21 situaciones, resultado con porcentajes y, al terminar, las infografías de los tres talentos más altos con una guía para interpretarlos y un ejercicio opcional de ikigai. Diseño sereno en eucalipto y lavanda, una pregunta por pantalla.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -94,7 +95,7 @@ button:focus-visible,.nota:focus-visible{outline:3px solid var(--lav);outline-of
 .paso i{background:var(--agua);color:var(--noche)}div.paso{background:var(--euca)}div.paso i{background:var(--noche);color:#fff}
 
 .paso i,.fase>i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:500;flex:none}.fase>i{background:var(--lavP);color:#fff}
-.fila{display:flex;align-items:center;gap:6px;color:inherit;text-decoration:none;border-radius:14px;background:var(--bg);padding:0 8px 0 14px;margin-bottom:6px}.fila:hover{background:var(--agua)}.fila .row{flex:1;min-width:0;min-height:48px;margin:0;grid-template-columns:6.4em minmax(0,1fr) 2.9em}.fila .row span{font-weight:500}.ir{flex:none;width:20px;fill:none;stroke:var(--lavP);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fila{display:flex;align-items:center;gap:6px;color:inherit;text-decoration:none;border-radius:14px;background:var(--bg);padding:0 8px 0 14px;margin-bottom:6px}.fila:hover{background:var(--agua)}.fila .row{flex:1;min-width:0;min-height:48px;margin:0;grid-template-columns:6.4em minmax(0,1fr) 2.9em}.fila .row span{font-weight:500}.ir{flex:none;width:30px;height:30px;padding:7px;box-sizing:border-box;border-radius:50%;background:#726BA3;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.ir.tx{width:24px;height:24px;padding:5px;vertical-align:-6px;margin:0 2px}
 button.paso i{background:var(--noche);color:#fff}button.paso small{color:var(--ink)}
 [data-p="1"]{background:var(--euca)}[data-p="2"]{background:var(--eucaAz)}[data-p="3"]{background:var(--perv)}button.paso[data-p="4"]{background:var(--noche);color:#F5F8F7}[data-p="4"] small,[data-p="4"] b{color:#F5F8F7!important}button.paso[data-p="4"] i{background:var(--bg);color:var(--noche)}[data-p="4"] .chev{stroke:#F5F8F7!important}
 .paso[aria-expanded=true]{border-radius:16px 16px 0 0}
@@ -1627,10 +1628,11 @@ function results(){
   <button class="btn" id="rev" style="width:100%;margin-bottom:10px">Revisar mis respuestas</button><button class="btn" id="again" style="width:100%">Empezar de nuevo</button><button class="contraer" data-cerrar="1">Contraer <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
   <button class="paso" data-p="2" aria-expanded="false" aria-controls="v2"><i>2</i><span><b>2. Lee tus resultados</b><small>15 min</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div id="v2" class="cont" hidden>
-  <div class="estado" style="background:var(--card);margin-bottom:18px"><b>Una pista, no una etiqueta.</b> Este resultado muestra hacia dónde apunta tu talento; cómo expresarlo lo eliges tú. Quédate con lo que reconozcas como tuyo.</div>
+  <div class="estado" style="background:var(--card);margin-bottom:18px"><b>Este resultado es una pista, no una etiqueta.</b> Este resultado muestra hacia dónde apunta tu talento; cómo expresarlo lo eliges tú. Quédate con lo que reconozcas como tuyo.</div>
   ${dorm?`<div class="estado" style="margin-bottom:18px"><b>Tu pasión parece dormida.</b> No significa que no tengas talento: puede estar esperando a despertar. Por eso tu resultado se apoya sobre todo en lo que elegiste en las situaciones.</div>`:''}${avisoN?`<div class="estado" id="avisoN"><b>Has respondido con tus propias palabras en ${nn.length} de las ${NB} situaciones.</b> Como en ellas no te has visto representado o representada, no se han tenido en cuenta en el cálculo de este resultado. Karina las valorará contigo en la sesión para incluirlas y ajustar tu resultado.</div>`:''}
-  <p class="ikq">Tus tres talentos más altos. Abre cada uno para ver su infografía.</p>
-  <div class="abre" style="margin-bottom:20px">${rank.slice(0,3).map((t,k)=>`<a href="#${SL[t]}"><span><small>${['Principal','Segundo','Tercero'][k]} · ${Math.round(g[t])} %</small><strong>${T[t]}</strong></span><span>Abrir</span></a>`).join('')}</div>
+  <p class="ikq">Tus tres talentos más altos.</p>
+  <div class="abre" style="margin-bottom:20px">${rank.slice(0,3).map((t,k)=>`<a href="#${SL[t]}"><span><small>${['Principal','Segundo','Tercero'][k]} · ${Math.round(g[t])} %</small><strong>${T[t]}</strong></span><svg class="ir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`).join('')}</div>
+  <div class="signif" style="margin:4px 0 22px"><h3 style="font-size:clamp(24px,5vw,28px);margin:0 0 6px">¿Y eso qué significa?</h3><p style="margin:0">Toca la flecha <svg class="ir tx" viewBox="0 0 24 24" role="img" aria-label="flecha"><path d="M9 6l6 6-6 6"/></svg> de cada perfil para conocer las habilidades de cada uno, lo que necesita para florecer, su sombra y mucho más.</p></div>
   <div class="sec"><h3>Los nueve talentos</h3><p class="note" style="margin:0 0 10px">Puedes leer los nueve perfiles, no solo los tuyos. Toca el que quieras.</p>${rank.map((t,k)=>`<a class="fila" href="#${SL[t]}">${row(T[t],g[t],k<3)}<svg class="ir" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`).join('')}</div>
   <div class="sec" style="background:var(--ft)"><h3>Talentos secundarios: herramientas al servicio de tu talento principal</h3><p style="margin:0">Hay otras cosas que se te dan bien: unas te salen fácil y otras las aprendiste con la vida, pero no te apasionan. A esas habilidades o capacidades las llamaremos herramientas, y podrán estar al servicio de tu talento y tu propósito.</p>${(()=>{const li=(c)=>ORDER.filter(t=>has(t,c)).map(t=>T[t]);return [['Te salen fácil','H'],['Capacidades aprendidas','C'],['Te calman o te regulan','N']].map(([n,c])=>li(c).length?`<p style="margin:10px 0 0"><b>${n}</b>: ${li(c).join(' · ')}.</p>`:'').join('')})()}</div>
   <div class="sec"><h3>¿Desde dónde fluye tu talento?</h3>${Object.keys(kan).map(k=>row(k,kan[k],kan[k]===maxK,kan[k]===maxK?FLUYE[k]:'')).join('')}</div>
@@ -1654,7 +1656,7 @@ function results(){
   ${IKQ.map(([k,ti,q,cs],j)=>{const li=cs?RET.filter((_,i)=>(st.la[i]||[]).some(c=>cs.includes(c))).map(r=>r[1]):[];return `<div class="sec"><h3>${j+1}. ${ti}</h3>${cs?(li.length?`<p class="note" style="margin:0 0 6px">En el test marcaste:</p><ul class="ikl">${li.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p class="note" style="margin:0 0 10px">En el test no marcaste ninguna actividad así. Escribe lo que te venga.</p>`):''}<label class="ikq" for="ik-${k}">${q}</label><textarea class="nota ik" id="ik-${k}" data-ik="${k}">${esc(st.ik[k]||'')}</textarea></div>`}).join('')}
   <div class="sec" style="background:var(--ft)"><h3>Mi ikigai hoy</h3><label class="ikq" for="ik-hoy">Escribe en una frase lo que une tus respuestas.</label><textarea class="nota ik" id="ik-hoy" data-ik="hoy">${esc(st.ik.hoy||'')}</textarea>
   <h3 style="margin-top:22px">Un primer paso</h3><label class="ikq" for="ik-paso">¿Qué pequeña acción puedes hacer esta semana?</label><textarea class="nota ik" id="ik-paso" data-ik="paso">${esc(st.ik.paso||'')}</textarea></div>
-  <div class="sec" style="background:var(--noche);color:#F5F8F7"><h3 style="color:var(--euca)">Llévate esto</h3><p style="margin:0">No tienes que convertirte en otra persona para que tu vida tenga éxito. Empieza por algo pequeño: hoy, reconoce de corazón algo bueno en alguien. Según Hawkins, lo que fortaleces en los demás también crece en ti.</p></div>
+  <div class="sec" style="background:var(--noche);color:#F5F8F7"><h3 style="color:var(--euca)">Llévate esto</h3><p style="margin:0">No tienes que convertirte en otra persona para que tu vida tenga éxito, sino descubrir y activar lo que ya está en ti.</p></div>
   <button class="contraer" data-cerrar="3">Contraer <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button></div>
   <button class="paso" data-p="4" aria-expanded="false" aria-controls="v4"><i>4</i><span><b>4. Profundiza</b><small>En sesión</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <div id="v4" class="cont" hidden>
@@ -1674,7 +1676,7 @@ function results(){
   <label class="nlab" for="nm" style="margin-top:0">Tu nombre</label><input class="fld" id="nm" autocomplete="name" placeholder="Para que figure en tu resultado" value="${esc(st.name||'')}">
   <div class="btns"><button class="btn main" id="pdf">Guardar en PDF</button><button class="btn" id="toMe" style="background:var(--card)">Guardar solo la imagen</button></div><a id="verpdf" target="_blank" rel="noopener" hidden style="display:block;text-align:center;padding:12px;color:var(--noche)">Abrir el PDF</a><p class="cap" id="msg" role="status" style="margin:10px 0 0"></p>
   <img class="card-img" id="cimg" alt="Imagen con tu resultado">
-  <p style="font-size:14px;margin:8px 0 0">El PDF incluye tu resultado, tus respuestas, lo que hayas escrito y unas notas técnicas para la sesión${st.nd!=null?', y también lo que has indicado sobre neurodivergencia':''}. Se queda contigo: no se envía a nadie.</p>`;
+  <p style="font-size:14px;margin:8px 0 0">El PDF incluye tu resultado, las infografías de tus nueve talentos (de mayor a menor), tus respuestas, lo que hayas escrito y unas notas técnicas para la sesión${st.nd!=null?', y también lo que has indicado sobre neurodivergencia':''}. Se queda contigo: no se envía a nadie.</p>`;
   const share=document.getElementById('share');share.hidden=false;
   document.getElementById('envia2').onclick=()=>{prev();dlg.showModal();dlg.scrollTop=0;msg('');preparar()};
   document.getElementById('cierra').onclick=()=>dlg.close();
@@ -1723,6 +1725,8 @@ function results(){
   document.getElementById('nm').oninput=e=>{st.name=e.target.value;save();prev();clearTimeout(window._dt);window._dt=setTimeout(preparar,500)};
   const enMarco=window.top!==window,avisoMarco='Aquí, dentro de Claude, no se puede guardar. En la web sí funcionará.';
   // El PDF se crea aquí mismo: cada página se dibuja en un lienzo A4 y se guarda como imagen dentro del archivo.
+  const INFM={"infinito":{"w":1080,"h":2818,"c":[48,426,649,1053,1663,2108,2410,2704,2818]},"cuadrado":{"w":1080,"h":2990,"c":[48,455,679,1133,1770,2289,2617,2876,2990]},"elipse":{"w":1080,"h":3182,"c":[48,426,649,1130,1791,2347,2743,3067,3182]},"triangulo":{"w":1080,"h":3011,"c":[48,426,701,1123,1759,2218,2546,2897,3011]},"circulo":{"w":1080,"h":3170,"c":[48,426,625,706,1188,1916,2354,2762,3056,3170]},"rectangulo":{"w":1080,"h":2900,"c":[48,455,679,1160,1669,2167,2494,2786,2900]},"pentagono":{"w":1080,"h":2954,"c":[48,426,649,1106,1716,2188,2515,2840,2954]},"rombo":{"w":1080,"h":3013,"c":[48,455,731,1159,1877,2336,2637,2898,3013]},"estrella":{"w":1080,"h":3046,"c":[48,455,679,1140,1803,2258,2586,2932,3046]}};
+  const cargaInf=()=>window._infP||(window._infP=Promise.all((RANK||[]).map(async t=>{try{const r=await fetch('inf/'+SL[t]+'.jpg');if(!r.ok)return null;const img=await createImageBitmap(await r.blob());return {s:SL[t],img}}catch(e){return null}})));
   const crearPDF=async port=>{const W=1240,H=1754,M=110,pags=[];let c,x,y;
     const nueva=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textBaseline='alphabetic';pags.push(c);y=190};
     nueva();const ph=H-190-70,pw=ph*port.width/port.height;x.drawImage(port,(W-pw)/2,190,pw,ph);
@@ -1732,12 +1736,23 @@ function results(){
       const neg=/^[^:]{3,40}: \d+ % ·/.test(q)||/^(Actividades|Situaciones|Detalle|Para mirar|Desde dónde lo vivo hoy):$/.test(q);x.font=(neg?'500':'400')+' 24px Inter,system-ui,sans-serif';
       parte(q,W-2*M-sg).forEach(z=>{if(y>H-110){nueva();x.font=(neg?'500':'400')+' 24px Inter,system-ui,sans-serif'}x.fillStyle=neg?'#4E4878':'#3B355A';x.fillText(z,M+sg,y);y+=36});y+=sub?10:4});
     nueva();tit('Mis reflexiones');cuerpo(ikT().replace(/^\s*— Fase 3, reflexión: (.*) —/,(m,e)=>`Fase 3: ${e}.`));
+    // Infografías de los nueve talentos, de mayor a menor (imágenes en la carpeta inf/).
+    const infs=(await cargaInf()).filter(Boolean);
+    if(infs.length){const MI=64,TOP=70,BOT=110,sc=(W-2*MI)/1080;let primera=true;
+      for(const o of infs){const m=INFM[o.s],D=o.img.width/m.w;let ini=0;
+        while(ini<m.h-4){nueva();let y0=TOP;
+          if(primera){x.fillStyle='#3B355A';x.font='400 46px "Cormorant Garamond",Georgia,serif';x.fillText('Tus nueve talentos, en detalle',MI,TOP+40);
+            x.fillStyle='#5F5984';x.font='400 22px Inter,system-ui,sans-serif';x.fillText('De mayor a menor, según tu resultado.',MI,TOP+80);y0=TOP+110;primera=false}
+          const lim=(H-y0-BOT)/sc;let fin=Math.min(ini+lim,m.h);
+          if(fin<m.h){const c=m.c.filter(v=>v>ini+lim*.3&&v<=fin).pop();if(c)fin=c}
+          x.drawImage(o.img,0,ini*D,o.img.width,(fin-ini)*D,MI,y0,W-2*MI,(fin-ini)*sc);ini=fin}}}
+    nueva();
     tit('Detalle para la sesión');cuerpo(txt.replace(/ · (?=\d+\. )/g,'\n').replace('Actividades: 1.','Actividades:\n1.').replace('Situaciones: ','Situaciones:\n'));
     tit('Notas para la sesión');cuerpo(ses.replace(/^\s*— Notas para la sesión —/,''));
     const nm=(st.name||'').trim();pags.slice(1).forEach((p,k)=>{const z=p.getContext('2d');z.fillStyle='#5F5984';z.font='400 20px Inter,system-ui,sans-serif';z.textAlign='left';z.fillText((nm?nm+' · ':'')+fecha+' · karinacaldas.com',M,H-56);z.textAlign='right';z.fillText(String(k+2),W-M,H-56)});
     const en=new TextEncoder(),tr=[],pos=[];let n=0;const add=d=>{const b=typeof d==='string'?en.encode(d):d;tr.push(b);n+=b.length},obj=(k,f)=>{pos[k]=n;add(k+' 0 obj\n');f();add('\nendobj\n')};
     add('%PDF-1.4\n');obj(1,()=>add('<</Type/Catalog/Pages 2 0 R>>'));obj(2,()=>add(`<</Type/Pages/Count ${pags.length}/Kids[${pags.map((p,k)=>`${3+k*3} 0 R`).join(' ')}]>>`));
-    for(let k=0;k<pags.length;k++){const a=3+k*3,jb=await new Promise(q=>pags[k].toBlob(q,'image/jpeg',.88)),u=new Uint8Array(await jb.arrayBuffer()),ct='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+    for(let k=0;k<pags.length;k++){const a=3+k*3,jb=await new Promise(q=>pags[k].toBlob(q,'image/jpeg',.85)),u=new Uint8Array(await jb.arrayBuffer()),ct='q 595.28 0 0 841.89 0 0 cm /I Do Q';
       obj(a,()=>add(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${a+2} 0 R>>>>/Contents ${a+1} 0 R>>`));
       obj(a+1,()=>add(`<</Length ${ct.length}>>stream\n${ct}\nendstream`));
       obj(a+2,()=>{add(`<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${u.length}>>stream\n`);add(u);add('\nendstream')})}
