@@ -2151,7 +2151,9 @@ function results(){
   // El PDF se crea aquí mismo: cada página se dibuja en un lienzo A4 y se guarda como imagen dentro del archivo.
   const INFM={"infinito":{"w":1080,"h":4840,"c":[419,642,967,1388,1815,2300,2522,2823,3295,3902,3979,4451,4684,4840]},"cuadrado":{"w":1080,"h":5120,"c":[389,665,956,1427,2035,2554,2775,3103,3602,4208,4286,4731,4965,5120]},"elipse":{"w":1080,"h":5354,"c":[389,612,952,1449,2084,2640,2888,3284,3783,4442,4520,4965,5198,5354]},"triangulo":{"w":1080,"h":5209,"c":[389,665,1005,1442,2131,2590,2812,3140,3691,4324,4402,4821,5054,5209]},"circulo":{"w":1080,"h":5165,"c":[389,600,645,971,1470,2133,2571,2792,3174,3620,4306,4383,4776,5009,5165]},"rectangulo":{"w":1080,"h":4892,"c":[389,612,875,1372,1881,2379,2600,2928,3427,3954,4032,4504,4737,4892]},"pentagono":{"w":1080,"h":5180,"c":[419,642,982,1453,2063,2535,2756,3084,3583,4268,4346,4791,5024,5180]},"rombo":{"w":1080,"h":5366,"c":[389,717,994,1439,2182,2641,2863,3270,3848,4480,4558,4977,5210,5366]},"estrella":{"w":1080,"h":5340,"c":[419,642,967,1445,2187,2642,2863,3217,3769,4375,4453,4951,5184,5340]}};
   const IMG={I:'mostrar-nuevos-caminos',Q:'pragmatismo-y-logica',E:'creador-de-suenos',A:'encender-el-entusiasmo',C:'amor-incondicional',R:'la-constancia-que-sostiene',P:'cuidar-y-sanar',O:'abrazar-lo-trascendente',S:'conmover-a-multitudes'};
-  const cargaInf=()=>window._infP||(window._infP=Promise.all((RANK||[]).map(async t=>{try{const r=await fetch('inf/'+IMG[t]+'.jpg');if(!r.ok)return null;return {s:SL[t],blob:await r.blob()}}catch(e){return null}})));
+  const infBases=(()=>{const p=location.pathname,b=[''];if(!p.endsWith('/')&&!/\.[a-z0-9]+$/i.test(p))b.unshift(p.split('/').pop()+'/');return b})();
+  const cargaInf=()=>window._infP||(window._infP=Promise.all((RANK||[]).map(async t=>{for(const b of infBases)for(const f of [IMG[t],SL[t]]){try{const r=await fetch(b+'inf/'+f+'.jpg',{cache:'no-cache'});if(r.ok&&/image/.test(r.headers.get('content-type')||'image'))return {s:SL[t],blob:await r.blob()}}catch(e){}}return null})).then(v=>{if(v.some(z=>!z))window._infP=null;return v}));
+  const decoImg=async bl=>{try{return await createImageBitmap(bl)}catch(e){return await new Promise((ok,ko)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=ko;im.src=URL.createObjectURL(bl)})}};
   const crearPDF=async port=>{const W=1240,H=1754,M=110,pags=[];let c=null,x,y,npag=0,ch=H;const pie=(st.name||'').trim();
     const cerrar=()=>{if(!c)return;if(npag>1){x.fillStyle='#5F5984';x.font='400 20px Inter,system-ui,sans-serif';x.textAlign='left';x.fillText((pie?pie+' · ':'')+fecha+' · karinacaldas.com',M,ch-56);x.textAlign='right';x.fillText(String(npag),W-M,ch-56);x.textAlign='left'}
       const d=c.toDataURL('image/jpeg',.85);if(!d||d.length<100)throw new Error('lienzo');const b=atob(d.slice(d.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);pags.push({u,h:ch});c.width=c.height=0;c=null};
@@ -2162,15 +2164,15 @@ function results(){
     const cuerpo=t=>t.trim().split('\n').forEach(li=>{const sub=/^\s{2,}/.test(li),q=li.trim(),sg=sub?30:0;if(!q){y+=16;return}
       const neg=/^[^:]{3,40}: \d+ % ·/.test(q)||/^(Actividades|Situaciones|Detalle|Para mirar|Desde dónde lo vivo hoy):$/.test(q);x.font=(neg?'500':'400')+' 24px Inter,system-ui,sans-serif';
       parte(q,W-2*M-sg).forEach(z=>{if(y>H-110){nueva();x.font=(neg?'500':'400')+' 24px Inter,system-ui,sans-serif'}x.fillStyle=neg?'#4E4878':'#3B355A';x.fillText(z,M+sg,y);y+=36});y+=sub?10:4});
-    nueva();tit('Mis reflexiones');cuerpo(ikT().replace(/^\s*— Fase 3, reflexión: (.*) —/,(m,e)=>`Fase 3: ${e}.`));
     // Infografías de los nueve talentos, de mayor a menor (imágenes en la carpeta inf/).
     const infs=(await cargaInf()).filter(Boolean);
     if(infs.length){const MI=64,TOP=70,BOT=110,sc=(W-2*MI)/1080;let primera=true;
-      for(const o of infs){let img;try{img=await createImageBitmap(o.blob)}catch(e){continue}const m=INFM[o.s],D=img.width/m.w;let y0=TOP;
+      for(const o of infs){let img;try{img=await decoImg(o.blob)}catch(e){continue}const m=INFM[o.s],D=img.width/m.w;let y0=TOP;
           nueva(Math.ceil(TOP+(primera?110:0)+m.h*sc+BOT));
           if(primera){x.fillStyle='#3B355A';x.font='400 46px "Cormorant Garamond",Georgia,serif';x.fillText('Tus nueve talentos, en detalle',MI,TOP+40);
             x.fillStyle='#5F5984';x.font='400 22px Inter,system-ui,sans-serif';x.fillText('De mayor a menor, según tu resultado.',MI,TOP+80);y0=TOP+110;primera=false}
           x.drawImage(img,0,0,img.width,Math.min(img.height,m.h*D),MI,y0,W-2*MI,Math.min(img.height/D,m.h)*sc);if(img.close)img.close()}}
+    nueva();tit('Mis reflexiones');cuerpo(ikT().replace(/^\s*— Fase 3, reflexión: (.*) —/,(m,e)=>`Fase 3: ${e}.`));
     nueva();
     tit('Detalle para la sesión');cuerpo(txt.replace(/ · (?=\d+\. )/g,'\n').replace('Actividades: 1.','Actividades:\n1.').replace('Situaciones: ','Situaciones:\n'));
     tit('Notas para la sesión');cuerpo(ses.replace(/^\s*— Notas para la sesión —/,''));
