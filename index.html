@@ -518,6 +518,7 @@
     .pc-more-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
     .pc-more-row .pc-new { margin-left: 0; }
     .pc-more-row .pc-more { margin-top: 0; }
+    .pc-start { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
   
     /* Recursos: 5 fichas en 3 columnas */
     @media (min-width: 900px) { .res-grid { display: flex !important; flex-wrap: wrap; justify-content: center; } .res-grid .res-card { flex: 0 0 calc((100% - 2.5rem) / 3); } }
@@ -639,7 +640,7 @@
         <div class="pc"><div class="pc-name">Noche Oscura del Alma</div><div class="pc-sub">Reconectar con tu propósito</div><div class="pc-tag">Adultos</div></div>
         <div class="pc"><div class="pc-name">Diagnóstico Difícil</div><div class="pc-sub">Aceptación y confianza en tu proceso</div><div class="pc-tag">Adultos</div></div>
         <div class="pc"><div class="pc-name">Soy hijo Adoptivo</div><div class="pc-sub">Sanar la herida de abandono y expandir tu vida</div><div class="pc-tag">Adultos que han sido adoptados</div></div>
-        <div class="pc"><div class="pc-name">Atípicas</div><div class="pc-sub">Descubrir la fortaleza de ser tú misma</div><div class="pc-tag">Mujeres con autismo</div><div class="pc-more-row"><span class="pc-new">Nuevo</span><a class="pc-more" href="/atipicas">Ver programa →</a></div></div>
+        <div class="pc"><div class="pc-name">Atípicas</div><div class="pc-sub">Descubrir la fortaleza de ser tú misma</div><div class="pc-tag">Mujeres con autismo</div><div class="pc-more-row"><span class="pc-new">Nuevo</span><span class="pc-start">Comienza Enero 2027</span><a class="pc-more" href="/atipicas">Ver programa →</a></div></div>
         <a class="col-cta" href="https://wa.me/34652111561?text=Hola%20Karina%2C%20te%20quiero%20contar%20mi%20caso%20en%20referencia%20a%20los%20programas%20de%20Desarrollo%20Personal" target="_blank" rel="noopener">Cuéntame tu caso →</a>
       </div>
       <div id="bienestar-familiar">
@@ -677,6 +678,13 @@
 
       <article class="testi-card" itemscope itemtype="https://schema.org/Review">
         <div class="testi-stars" aria-label="5 estrellas de 5" role="img">★★★★★</div>
+        <p itemprop="reviewBody">"Siempre he sido bastante agnóstica respecto a las terapias alternativas, pero lo cierto es que, al final, creo en aquello que me hace bien. Y, sin duda, las sesiones con Karina me han ayudado a sentirme mejor, a encontrar más paz interior, a volver a mi centro y a recuperar el equilibrio."</p>
+        <span class="testi-author" itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Victoria</span> — Mallorca</span>
+        <meta itemprop="reviewRating" content="5"/>
+      </article>
+
+      <article class="testi-card" itemscope itemtype="https://schema.org/Review">
+        <div class="testi-stars" aria-label="5 estrellas de 5" role="img">★★★★★</div>
         <p itemprop="reviewBody">"Estaba en momentos de dolor, miedo y limitación, y me ayudó con reprogramación a transformar las creencias que me impedían avanzar. Cuando constelé con ella, aun sin comprenderlo, cada cosa tomó su lugar, cambiándolo todo."</p>
         <span class="testi-author" itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Rita</span> — Alicante</span>
         <meta itemprop="reviewRating" content="5"/>
@@ -700,13 +708,6 @@
         <div class="testi-stars" aria-label="5 estrellas de 5" role="img">★★★★★</div>
         <p itemprop="reviewBody">"Tiene una vasta experiencia y sabe cómo tocar esos puntos invisibles para ayudarte a lograr una transformación permanente. Si estás dudando, no lo pienses más."</p>
         <span class="testi-author" itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Carlos Miguel</span> — Barcelona</span>
-        <meta itemprop="reviewRating" content="5"/>
-      </article>
-
-      <article class="testi-card" itemscope itemtype="https://schema.org/Review">
-        <div class="testi-stars" aria-label="5 estrellas de 5" role="img">★★★★★</div>
-        <p itemprop="reviewBody">"Recomiendo desde el alma entregarse a la experiencia de que Kari te guíe — saldrás transformado."</p>
-        <span class="testi-author" itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Ariana</span> — Buenos Aires</span>
         <meta itemprop="reviewRating" content="5"/>
       </article>
 
@@ -875,7 +876,12 @@
 
   /* ── ESPACIO DEJAR IR MODAL ── */
   try {
-    var ESPACIO_SHEET_URL = "https://docs.google.com/spreadsheets/d/1D6hKId-HuG35g2A2ahwPFZ79E5vZCKQaDHSC1cmXj2w/gviz/tq?tqx=out:json&sheet=Hoja%201";
+    var ACCESO_URL = "https://script.google.com/macros/s/AKfycby5nBtjg5RJLDzrU4FhSZBnoNaJcfL2cSn6ubcPUPAs8MbOQ5SAQIxoPP3dtevLbhHM/exec";
+    function comprobarAcceso(espacio, usuario, clave) {
+      return fetch(ACCESO_URL, { method: "POST", body: JSON.stringify({ espacio: espacio, usuario: usuario, clave: clave }) })
+        .then(function(res) { return res.json(); })
+        .then(function(r) { if (r.estado === "error") throw new Error("acceso"); return r; });
+    }
 
     var modal    = document.getElementById("espacioModal");
     var btnOpen  = document.getElementById("btnEspacio");
@@ -907,23 +913,12 @@
       submit.textContent = "Verificando...";
       submit.disabled = true;
 
-      fetch(ESPACIO_SHEET_URL)
-        .then(function(res) { return res.text(); })
-        .then(function(text) {
-          var json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/)[1]);
-          var rows = json.table.rows;
-          var found = false; var notionUrl = "";
-          for (var i = 0; i < rows.length; i++) {
-            var row = rows[i];
-            var u = (row.c[0] && row.c[0].v ? row.c[0].v : "").toString().trim().toLowerCase();
-            var p = (row.c[1] && row.c[1].v ? row.c[1].v : "").toString().trim();
-            var url = (row.c[2] && row.c[2].v ? row.c[2].v : "").toString().trim();
-            if (u === email && p === pass) { found = true; notionUrl = url; break; }
-          }
-          if (found && notionUrl) {
-            window.location.href = notionUrl;
+      comprobarAcceso("dejarir", email, pass)
+        .then(function(r) {
+          if (r.estado === "ok" && r.enlace) {
+            window.location.href = r.enlace;
           } else {
-            errMsg.textContent = "Correo o contraseña incorrectos.";
+            errMsg.textContent = r.estado === "espera" ? "Demasiados intentos. Espera 15 minutos y vuelve a probar." : "Correo o contraseña incorrectos.";
             errMsg.classList.add("show");
             passIn.value = ""; passIn.focus();
           }
@@ -946,8 +941,6 @@
 
   /* ── ACCESO CLIENTES MODAL ── */
   try {
-    var CLIENTES_SHEET_URL = "https://docs.google.com/spreadsheets/d/1UliGAnpP-mTDGpSvxwXGrMGKk0fAEoVSLdIFIsTcixM/gviz/tq?tqx=out:json&sheet=Hoja%201";
-
     var cModal    = document.getElementById("clientesModal");
     var btnC      = document.getElementById("btnClientes");
     var btnCClose = document.getElementById("clientesModalClose");
@@ -978,23 +971,12 @@
       cSubmit.textContent = "Verificando...";
       cSubmit.disabled = true;
 
-      fetch(CLIENTES_SHEET_URL)
-        .then(function(res) { return res.text(); })
-        .then(function(text) {
-          var json = JSON.parse(text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*?)\);/)[1]);
-          var rows = json.table.rows;
-          var found = null;
-          for (var i = 0; i < rows.length; i++) {
-            var row = rows[i];
-            var u = (row.c[0] && row.c[0].v ? row.c[0].v : "").toString().trim().toLowerCase();
-            var p = (row.c[1] && row.c[1].v ? row.c[1].v : "").toString().trim();
-            var url = (row.c[2] && row.c[2].v ? row.c[2].v : "").toString().trim();
-            if (u === usuario && p === clave) { found = url; break; }
-          }
-          if (found) {
-            window.location.href = found;
+      comprobarAcceso("clientes", usuario, clave)
+        .then(function(r) {
+          if (r.estado === "ok" && r.enlace) {
+            window.location.href = r.enlace;
           } else {
-            cErr.textContent = "Usuario o contraseña incorrectos.";
+            cErr.textContent = r.estado === "espera" ? "Demasiados intentos. Espera 15 minutos y vuelve a probar." : "Usuario o contraseña incorrectos.";
             cErr.classList.add("show");
             cPass.value = ""; cPass.focus();
           }
