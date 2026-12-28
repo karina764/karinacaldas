@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Tu blog de terapia</title>
+<link rel="preload" as="image" href="/mi-blog/cabecera.jpg">
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F3EDE5;color:#42354A;font:18px/1.6 Inter,system-ui,sans-serif;text-align:center}div{padding:24px;max-width:26rem}a{display:inline-block;background:#7C5F87;color:#fff;text-decoration:none;font-weight:600;font-size:16px;border-radius:99px;padding:12px 22px}</style></head>
 <body><div role="status"><p id="texto">Abriendo tu espacio… 🕊️</p><p id="volver" hidden><a href="https://www.karinacaldas.com/">Volver a entrar</a></p></div>
 <script>
@@ -18,7 +19,11 @@
     .then(function (r) {
       if (r.estado === "fin") { try { sessionStorage.removeItem("kcs_pase"); } catch (e) {} aviso("Tu sesión terminó. Entra de nuevo con tu usuario y tu clave."); return; }
       if (r.estado !== "ok" || !r.html) throw new Error("blog");
-      document.open(); document.write(r.html); document.close();
+      // Las dos fotos que son iguales para todos salen de esta web, en versión ligera
+      var html = r.html
+        .replace(/<img class="cab" src="[^"]*"/, '<img class="cab" src="/mi-blog/cabecera.jpg"')
+        .replace(/<img class="foto" src="[^"]*"/, '<img class="foto" src="/mi-blog/recursos.jpg"');
+      document.open(); document.write(html); document.close();
       document.addEventListener("click", function (e) {
         if (e.target.closest && e.target.closest(".salir")) { try { sessionStorage.removeItem("kcs_pase"); } catch (x) {} }
       });
